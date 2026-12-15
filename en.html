@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Solid-State Nanopores for Your Experiment · rxdage and Porespect</title>
+<meta name="description" content="Explore custom pores for optics, single-molecule sensing and parallel tests. Talk to rxdage or Porespect about chip design, fabrication and characterization.">
+<script>try { if (localStorage.getItem('nanopore-wiki-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) { }</script>
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div id="stage">
+<section class="slide cover" data-key="cover" data-part="0" data-title="Custom nanopores">
+  <img class="hero" src="img/cover_alpha_explode.jpg" alt="Exploded view of Spect Alpha">
+  <div class="veil"></div>
+  <div class="eyebrow"><b>WIKI</b><span>Solid-state nanopores · 2026</span></div>
+  <h1>Solid-state nanopores<br><em>for your experiment</em></h1>
+  <p class="sub">Need a pore at a precise location or a way to detect single molecules?<br>Let's work out the pore size, placement and readout together.</p>
+  <p class="by">rxdage<span>Porespect · Chip and instrument engineering</span></p>
+  <div class="links">
+    <span class="go" data-goto="aperture">Explore applications ›</span>
+    <span class="go talk" data-goto="end">Discuss your experiment ›</span>
+    <span class="go" data-goto="toc">Browse the wiki ›</span>
+  </div>
+  <div class="trace">
+    <canvas id="cv-trace"></canvas>
+    <div class="ax"><span>Open-pore current · Illustration</span><span>A dip marks a blockade. Its depth shows the change in current and its width shows the duration.</span></div>
+  </div>
+</section>
+
+<article class="slide og" data-key="org" data-part="0" data-title="Project map">
+  <div class="eyebrow"><b>Guide</b><span>Project map</span></div>
+  <h2>From your experiment to <em>chips and instruments</em></h2>
+  <div class="body">
+    <div class="top">
+      <div class="ceo">Single-molecule sensing</div>
+      <div class="dept past"><i>Application</i><b>Your experiment</b><span>What will you measure?<br>What do you hope to see?</span></div>
+      <div class="dept me"><i>Design</i><b>System design</b><span>Chip · Instrument · Software</span></div>
+      <div class="dept co"><i>Team</i><b>Validation</b><span>Compare samples and controls<br>Check the origin of the signal</span></div>
+      <div class="dept"><b>Project support</b></div>
+    </div>
+    <div class="mine">
+      <div class="cols">
+        <div class="col">
+          <h4><b>Engineering</b><em>Devices &amp; systems</em></h4>
+          <ul>
+            <li><b>Chip fabrication</b><span>Wafers, pores and process comparisons</span></li>
+            <li><b>Software</b><span>Acquisition, data and signal analysis</span></li>
+            <li><b>Testing</b><span>Chip tests, microscopy and samples</span></li>
+            <li><b>DNA sequencing</b><span>Signal and sequence analysis</span></li>
+          </ul>
+          <p class="nt">Engineers share tasks and records via agents.<span class="go" data-goto="harness">Agent tools ›</span></p>
+        </div>
+        <div class="col">
+          <h4><b>Partners</b><em>Design &amp; fab</em></h4>
+          <ul>
+            <li><b>Foundry</b><span>Wafer runs and process checks</span></li>
+            <li><b>Industrial design</b><span>Enclosures and mechanical parts</span></li>
+            <li><b>Electronics</b><span>Hardware and firmware</span></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4><b>External partners</b><em>Supply &amp; research</em></h4>
+          <ul>
+            <li><b>Suppliers</b><span>20+</span></li>
+            <li><b>Research partners</b><span>2</span></li>
+            <li><b>Research</b><span>Design, simulation and measurement</span></li>
+            <li><b>Verification</b><span>Documentation and product testing</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="proj">
+        <h4><b>Related topics</b><em>Browse by project</em></h4>
+        <div class="ps">
+          <div data-goto="timeline"><i>1</i><b>Instruments</b><span>Single channel<br>Multichannel in R&amp;D</span></div>
+          <div data-goto="tapeout"><i>2</i><b>Nanopore chips</b><span>Wafer processing<br>Suspended films</span></div>
+          <div data-goto="cbd"><i>3</i><b>Pore systems</b><span>Dielectric breakdown<br>Parallel processing</span></div>
+          <div data-goto="noise"><i>4</i><b>Acquisition</b><span>Analysis software<br>Noise spectrum</span></div>
+          <div data-goto="harness"><i>5</i><b>Agent tools</b><span>17 tools in 5 layers<br>Data and models</span></div>
+          <div data-goto="aperture"><i>6</i><b>Optics</b><span>Custom pores<br>Fabrication and testing</span></div>
+          <div data-goto="snr"><i>7</i><b>Signal analysis</b><span>Blockade events<br>Baseline noise</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Have a platform and need a chip that fits?<span class="go" data-goto="aperture">Explore custom nanopores ›</span></p>
+</article>
+
+<section class="slide toc" data-key="toc" data-part="0" data-title="Topic index">
+  <div class="eyebrow"><b>Index</b><span>3 themes · 19 topics</span></div>
+  <h2>Start with <em>your research question</em></h2>
+  <div class="body">
+    <div class="tier">
+      <div class="hd"><div class="no">I</div><h3>Devices</h3></div>
+      <div class="tx"><b>How do I build a sensing setup?</b><p>See how the chip, flow cell and instrument record a molecule passing through a pore.</p></div>
+      <ul>
+        <li data-goto="nanopore"><i data-pg="nanopore"></i>Nanopores and current blockades</li>
+        <li data-goto="timeline"><i data-pg="timeline"></i>Product history</li>
+        <li data-goto="tapeout"><i data-pg="tapeout"></i>Chip fabrication and windows</li>
+        <li data-goto="cbd"><i data-pg="cbd"></i>Breakdown and pore arrays</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="hd"><div class="no">II</div><h3>Signals</h3></div>
+      <div class="tx"><b>Is noise hiding the signal?</b><p>Zoom in on short blockades and use the spectrum to look for interference.</p></div>
+      <ul>
+        <li data-goto="snr"><i data-pg="snr"></i>Signal and noise</li>
+        <li data-goto="noise"><i data-pg="noise"></i>Spectrum and hardware</li>
+        <li data-goto="ultra"><i data-pg="ultra"></i>Spect Ultra and flow cells</li>
+        <li data-goto="app"><i data-pg="app"></i>PoreXspectApp waveforms</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="hd"><div class="no">III</div><h3>Tools</h3></div>
+      <div class="tx"><b>Why do batches differ?</b><p>Trace each chip from fabrication to testing and analysis, then compare batches.</p></div>
+      <ul>
+        <li data-goto="harness"><i data-pg="harness"></i>Engineering tools</li>
+        <li data-goto="route"><i data-pg="route"></i>Multi-agent review</li>
+        <li data-goto="platform"><i data-pg="platform"></i>Research data platform</li>
+        <li data-goto="registry"><i data-pg="registry"></i>File naming and registry</li>
+        <li data-goto="attr"><i data-pg="attr"></i>Physical models</li>
+        <li data-goto="tree"><i data-pg="tree"></i>Process tree and chip map</li>
+        <li data-goto="counts"><i data-pg="counts"></i>Event counts and chip map</li>
+        <li data-goto="mask"><i data-pg="mask"></i>Mask layout</li>
+        <li data-goto="aperture"><i data-pg="aperture"></i>Optics and custom nanopores</li>
+        <li data-goto="lab"><i data-pg="lab"></i>Automated bench testing</li>
+        <li data-goto="infra"><i data-pg="infra"></i>Agent Bus and remote access</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide np" data-key="nanopore" data-snr="nd" data-snr-note="Blockade depth ΔI and baseline noise σ" data-part="1" data-title="Nanopores and current blockades">
+  <div class="eyebrow"><b>01</b><span>Nanopores and current blockades</span></div>
+  <h2>How does a molecule <em>change the current?</em></h2>
+  <div class="body">
+    <div class="fig">
+      <div class="cap"><b>Principle</b>Ions carry current through a nanoscale opening in a solid membrane.</div>
+      <svg viewBox="0 0 720 470" role="img" aria-label="Nanopore sensing diagram">
+        <text x="40" y="34" class="t3">cis (−)</text>
+        <text x="40" y="196" class="t3">trans (+)</text>
+        <rect x="40" y="96" width="290" height="22" class="mem"/><rect x="390" y="96" width="290" height="22" class="mem"/>
+        <text x="680" y="88" text-anchor="end" class="t3">Silicon nitride</text>
+        <path d="M360,18 C338,40 384,58 360,80 C340,98 378,112 360,132 C344,150 380,166 362,190" class="mol"/>
+        <g class="ion"><circle cx="300" cy="50" r="4"/><circle cx="420" cy="62" r="4"/><circle cx="332" cy="168" r="4"/><circle cx="402" cy="180" r="4"/><circle cx="270" cy="72" r="4"/><circle cx="448" cy="36" r="4"/></g>
+        <line x1="330" y1="134" x2="390" y2="134" class="dim"/><line x1="330" y1="128" x2="330" y2="140" class="dim"/><line x1="390" y1="128" x2="390" y2="140" class="dim"/>
+        <text x="404" y="158" class="t2 am">Pore</text>
+        <text x="40" y="262" class="t3">Current over time · Horizontal line marks the open-pore baseline</text>
+        <path d="M40,300 h40 l6,-4 l6,7 l7,-6 l7,5 l8,-4 l7,6 l8,-5 l8,3 l8,-4 l8,5 l8,-3 l8,4 l8,-5 l8,4 l8,-3 l8,3 l6,-2 l6,3 v72 l8,-4 l8,5 l8,-4 l8,5 l8,-3 l8,4 l8,-5 l8,4 l8,-3 l6,2 v-73 l8,3 l8,-5 l8,4 l8,-4 l8,5 l8,-3 l8,4 l8,-5 l8,4 l8,-3 l8,4 l8,-5 l8,3 l8,-4 l8,5 l8,-3 l8,3 l8,-4 l6,3 h30" class="trace"/>
+        <path d="M213 377V394 M291 377V394 M296 375H455" class="dim" opacity=".62" stroke-dasharray="4 4" fill="none"/><line x1="462" y1="302" x2="462" y2="375" class="dim am"/><line x1="456" y1="302" x2="468" y2="302" class="dim am"/><line x1="456" y1="375" x2="468" y2="375" class="dim am"/>
+        <text x="476" y="334" class="t2 am">Blockade depth ΔI</text><text x="476" y="358" class="t3 am">Change from baseline</text>
+        <line x1="213" y1="400" x2="291" y2="400" class="dim"/><line x1="213" y1="394" x2="213" y2="406" class="dim"/><line x1="291" y1="394" x2="291" y2="406" class="dim"/>
+        <text x="252" y="426" text-anchor="middle" class="t2">Dwell time</text>
+        <text x="40" y="452" class="t3">Shape, orientation and speed can all alter the waveform.</text>
+      </svg>
+    </div>
+    <div class="hw">
+      <div class="cap"><b>Hardware</b>The chip separates two reservoirs. The instrument records ionic current.</div>
+      <div class="tiles">
+        <div class="stagebox"><img src="img/chip.webp" alt="Solid-state nanopore chip rendering"><div class="lab">① Nanopore chip<small>Suspended SiN film</small></div></div>
+        <div class="stagebox"><img src="img/cell_old_explode.webp" alt="Exploded flow cell"><div class="lab">② Flow cell<small>Holds chip and solution</small></div></div>
+        <div class="stagebox"><img src="img/alpha.webp" alt="Spect Alpha rendering"><div class="lab">③ Detector<small>Spect Alpha</small></div></div>
+      </div>
+      <svg class="sch" viewBox="0 0 810 196" role="img" aria-label="Connections from chip to flow cell, detector and computer">
+        <defs><marker id="np-a" viewBox="0 0 6 6" refX="5.4" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L6,3 L0,6z" class="ah"/></marker></defs>
+        
+        <rect x="20" y="52" width="118" height="112" rx="3" class="acr"/><rect x="152" y="52" width="118" height="112" rx="3" class="acr"/>
+        <rect x="44" y="84" width="94" height="52" class="liq"/><rect x="152" y="84" width="94" height="52" class="liq"/>
+        <rect x="138" y="74" width="5" height="72" class="gk"/><rect x="147" y="74" width="5" height="72" class="gk"/>
+        <rect x="143" y="62" width="4" height="46" class="chipb"/><rect x="143" y="112" width="4" height="46" class="chipb"/>
+        <line x1="92" y1="30" x2="92" y2="118" class="elec"/><line x1="198" y1="30" x2="198" y2="118" class="elec"/>
+        <rect x="84" y="44" width="16" height="12" rx="2" class="plug"/><rect x="190" y="44" width="16" height="12" rx="2" class="plug"/>
+        <circle cx="145" cy="110" r="9" class="ring"/>
+        <text x="145" y="184" text-anchor="middle" class="s2 am">① Nanopore chip</text>
+        <text x="58" y="158" text-anchor="middle" class="s3">cis side</text><text x="232" y="158" text-anchor="middle" class="s3">trans side</text>
+        <text x="20" y="18" class="s2">② Flow cell</text><text x="104" y="18" class="s3">One electrode in each reservoir</text>
+        
+        <polyline points="92,30 92,24 330,24 330,62 352,62" class="wire" marker-end="url(#np-a)"/>
+        <polyline points="198,30 198,36 310,36 310,128 352,128" class="wire"/>
+        
+        <rect x="340" y="40" width="300" height="124" rx="4" class="box"/>
+        <text x="352" y="184" class="s2">③ Detector</text><text x="474" y="184" class="s3">USB</text>
+        <rect x="354" y="46" width="84" height="34" rx="2" class="blk"/><text x="396" y="68" text-anchor="middle" class="s2">Bias</text>
+        <rect x="354" y="110" width="84" height="38" rx="2" class="blk hi"/><text x="396" y="127" text-anchor="middle" class="s2">Preamp</text><text x="396" y="143" text-anchor="middle" class="s3">Current → voltage</text>
+        <rect x="456" y="110" width="76" height="38" rx="2" class="blk"/><text x="494" y="127" text-anchor="middle" class="s2">ADC</text><text x="494" y="143" text-anchor="middle" class="s3">Digitizer</text>
+        <rect x="550" y="110" width="78" height="38" rx="2" class="blk"/><text x="589" y="127" text-anchor="middle" class="s2">FPGA</text><text x="589" y="143" text-anchor="middle" class="s3">USB</text>
+        <line x1="438" y1="129" x2="456" y2="129" class="wire" marker-end="url(#np-a)"/><line x1="532" y1="129" x2="550" y2="129" class="wire" marker-end="url(#np-a)"/>
+        
+        <line x1="640" y1="129" x2="672" y2="129" class="wire" marker-end="url(#np-a)"/>
+        <rect x="672" y="60" width="126" height="104" rx="4" class="box"/>
+        <path d="M684,96 h20 l4,-3 l4,5 l4,-4 l4,3 v26 l4,-3 l4,4 l4,-3 v-25 l4,3 l4,-4 l4,4 l4,-3 l4,3 h18" class="tr"/>
+        <text x="735" y="148" text-anchor="middle" class="s3">Display and analysis</text>
+        <text x="672" y="184" class="s2">④ Computer</text>
+      </svg>
+    </div>
+    <div class="apps">
+      <div class="cap"><b>Targets</b>Examples of how different targets affect current.</div>
+      <div class="bands">
+        <div><i>Molecules</i><b>Small molecules</b><span>Current fluctuations from pore wall interactions</span></div>
+        <div><i>Chains</i><b>DNA, RNA and peptides</b><span>Folded chains occupy more space</span></div>
+        <div><i>Shape</i><b>Proteins and complexes</b><span>Compare blockades across orientations</span></div>
+        <div><i>Particles</i><b>Nanoparticles</b><span>Measure pulse size and frequency</span></div>
+      </div>
+    </div>
+    <div class="adv">
+      <div class="cap"><b>Device</b>Solid film and electrical readout</div>
+      <ul>
+        <li><b>Geometry</b>Pore size and film thickness affect current</li>
+        <li><b>Membrane</b>A silicon frame supports the edges of the film</li>
+        <li><b>Fabrication</b>Many chips fit on one wafer</li>
+        <li><b>Readout</b>Record changes in ionic current directly</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="more">
+    <button class="btn x">Close</button>
+    <h3>How to read a blockade</h3>
+    <h4>Open-pore current</h4><p>When the molecule is far from the pore, ions flow through it at a fairly steady rate. The mean current in this interval gives the baseline.</p>
+    <h4>Blockade depth ΔI</h4><p>The drop from the baseline to the event plateau is the blockade depth. Picture a folded strand entering the pore. Two segments can occupy more of the opening than one.</p>
+    <h4>Dwell time</h4><p>Read along the time axis from the first deviation to the return to baseline. This interval is the dwell time. Recording bandwidth also affects the shape of brief events.</p>
+    <h4>What does a dip tell us?</h4><p>A molecule may enter and retreat, pause at the wall or cross the pore. A single trace rarely identifies the molecule or tells us where it went.</p>
+    <h4>Related topics</h4><p><span class="go" role="link" tabindex="0" data-goto="snr">Signal and noise ›</span><span class="go" role="link" tabindex="0" data-goto="app">Waveform display ›</span></p>
+  <h4>Further reading</h4><p><a href="https://pubs.rsc.org/en/content/articlehtml/2013/cs/c2cs35286a" target="_blank" rel="noopener noreferrer" class="ref">Solid-state nanopore sensing review · Miles et al. ↗</a></p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2998632/" target="_blank" rel="noopener noreferrer" class="ref">Blockade vs. translocation ↗</a></p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12582014/" target="_blank" rel="noopener noreferrer" class="ref">Chain folding and blockade signals ↗</a></p></aside>
+</section>
+
+<section class="slide tl" data-key="timeline" data-part="1" data-title="Product history">
+  <div class="eyebrow"><b>02</b><span>Product history</span></div>
+  <h2><em>Product history</em> and development timeline</h2>
+  <div class="solved">
+    <div><i>1</i><b>Dielectric breakdown</b><span>From studying one pore to multichannel equipment.</span></div>
+    <div><i>2</i><b>PoreOne chips</b><span>Compare films and windows across batches against a reference process.</span></div>
+    <div><i>3</i><b>Instruments</b><span>From an early prototype to Spect Alpha and the Spect Ultra project.</span></div>
+  </div>
+  <div class="body">
+    <div class="board">
+      <div class="zoom"><span>June–November 2026 · Monthly view at right</span></div>
+      <div class="lane"><div class="ln">Instruments</div><div class="track">
+        <i class="ev" style="--x:13%"><b>Spect Beta</b>One-channel prototype</i>
+        <i class="ev" style="--x:30.9%"><b>Spect Alpha</b>Production model</i>
+        <i class="ev g r" style="--x:85.6%"><b>Spect Alpha II</b>Signal and EMC studies</i>
+        <i class="ev g dn r" style="--x:100%"><b>Spect Ultra · R&amp;D</b>32 / 96 channels</i>
+      </div></div>
+      <div class="lane"><div class="ln">Chips &amp; pores</div><div class="track">
+        <i class="ev" style="--x:3.3%"><b>CBD prototype</b>Breakdown in solution</i>
+        <i class="ev" style="--x:22.8%"><b>Pore systems</b>Early 32-channel unit</i>
+        <i class="ev dn" style="--x:29.3%"><b>PoreOne chips</b>Solid-state device</i>
+        <i class="ev g" style="--x:61.6%"><b>Gen 2 cell and pore system</b>In use since July 2026</i>
+        <i class="ev g dn" style="--x:74%"><b>Optics</b>Pore design and fabrication</i>
+      </div></div>
+      <div class="lane"><div class="ln">Software</div><div class="track">
+        <i class="ev" style="--x:35.8%"><b>PoreXspectApp</b>Live event analysis</i>
+        <i class="ev g dn r" style="--x:80.8%"><b>EMC study</b>Interference spectra</i>
+        <i class="ev g dn r" style="--x:96.4%"><b>Test bench</b>Scope and device</i>
+        <i class="ev g r" style="--x:97%"><b>Traces and data</b>Firmware and acquisition</i>
+      </div></div>
+      <div class="lane"><div class="ln">R&amp;D tools</div><div class="track">
+        <i class="ev g dn" style="--x:64.5%"><b>Bus · Masks · Models</b>Early tools</i>
+        <i class="ev g" style="--x:75%"><b>AI4S data project</b>1,592 files in first archive</i>
+        <i class="ev g dn r" style="--x:96.5%"><b>Microscopy · Rendering</b>Sep–Oct</i>
+      </div></div>
+      <div class="axis"><div class="ln"></div><div class="track">
+        <span style="--x:0%">2023.10</span><span style="--x:13%">2024.06</span><span style="--x:24.4%">2025.01</span><span style="--x:35.8%">2025.08</span>
+        <span class="g" style="--x:52%">Jun</span><span class="g" style="--x:61.6%">Jul</span><span class="g" style="--x:71.2%">Aug</span><span class="g" style="--x:80.8%">Sep</span><span class="g" style="--x:90.4%">Oct</span><span class="g r" style="--x:100%">Nov</span>
+      </div></div>
+    </div>
+  </div>
+  <div class="lev">
+    <b>Project totals</b>
+    <div><em>155 days</em>17 tools, 599 commits, 796 test functions</div>
+    <div><em>4 areas</em>Instruments, chips, software and tools</div>
+    <div><em>Team</em>Engineers working with agents</div>
+  </div>
+  <p class="foot">Dates are approximate. Figures run through November 2026. Spect Ultra is in development.<span class="go" role="link" tabindex="0" data-goto="harness">Engineering tools ›</span></p>
+</section>
+
+<section class="slide tp" data-key="tapeout" data-snr="nd" data-snr-note="Window and film properties affect capacitance and signal" data-part="1" data-title="Chip fabrication and windows">
+  <div class="eyebrow"><b>03</b><span>Chip fabrication and windows</span></div>
+  <h2>Chip fabrication and <em>suspended windows</em></h2>
+  <p class="lede">A silicon frame supports the membrane. The window exposes both faces to solution.</p>
+  <div class="body" id="tp">
+    <svg id="tp-flow" viewBox="0 0 1416 114" role="img" aria-label="Twelve cross sections"></svg>
+    <div class="row">
+      <div class="figs">
+        <div class="pair">
+          <figure><svg id="tp-xs" viewBox="0 0 600 352" role="img" aria-label="Cross section"></svg><figcaption>2D cross section</figcaption></figure>
+          <figure><svg id="tp-3d" viewBox="0 0 600 352" role="img" aria-label="3D model"></svg><figcaption>3D cutaway through the window center</figcaption></figure>
+        </div>
+        <div class="capline"><span id="tp-cap"></span><span class="nav"><button class="btn" id="tp-prev" aria-label="Previous">‹</button><button class="btn" id="tp-next" aria-label="Next">›</button></span></div>
+      </div>
+      <div class="info" id="tp-info"></div>
+    </div>
+  </div>
+  <div class="flowx" id="tp-flowx" hidden></div>
+  <p class="foot">Select a step to see both views. Diagrams are schematic.<span class="go" data-flowx>Sample records ›</span><span class="go" role="link" tabindex="0" data-goto="tree">Process tree ›</span><span class="go" role="link" tabindex="0" data-goto="platform">Research data ›</span></p>
+  <aside class="more">
+    <button class="btn x">Close</button>
+    <h3>From wafer to chip</h3>
+    <h4>Wafers, chips and windows</h4><p>A wafer contains many copies of a chip. After dicing, each chip retains a frame around a central membrane window.</p>
+    <h4>Window and nanopore</h4><p>The window spans the unsupported region of the film. The pore is much smaller and passes through the film. The drawing enlarges it for clarity.</p>
+    <h4>Cross section and cutaway</h4><p>The left view shows the layers through the thickness. The right view shows how the window sits within the silicon frame. Both follow the selected step.</p>
+    <h4>Fabrication records</h4><p>Film thickness often belongs to a wafer record, while a pore measurement belongs to a chip. The chip's position on the wafer links the two.</p>
+    <h4>Related topics</h4><p><span class="go" role="link" tabindex="0" data-goto="mask">Mask layout ›</span><span class="go" role="link" tabindex="0" data-goto="tree">Process tree and chip map ›</span></p>
+  </aside>
+</section>
+
+<section class="slide cbd" data-key="cbd" data-snr="nd" data-snr-note="Pore geometry and surface properties both affect current" data-part="1" data-title="Breakdown and pore arrays">
+  <div class="eyebrow"><b>04</b><span>Breakdown and pore arrays</span></div>
+  <h2><em>Parallel pore formation</em> across multiple chips</h2>
+  <div class="body">
+    <div class="stagebox">
+      <img src="img/cbd_white_c.webp" alt="Rendering of a 96-channel pore formation system">
+      <div class="lab">96-channel pore formation system<small>The open lid reveals rows of chip holders.</small></div>
+    </div>
+    <div class="side">
+      <div class="eq">
+        <div><b>Membrane</b><span>A suspended film separates two solutions. Local dielectric breakdown can open a pore through the film.</span></div>
+        <div><b>Instrument</b><span>The system connects each chip electrically and records current before and after a pore forms. The array holds multiple chips.</span></div>
+        <div><b>Electrolyte</b><span>Ions in solution carry current. Interactions between the electrolyte and the pore wall can affect current stability.</span></div>
+      </div>
+      <div class="kpis" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="kpi amber"><div class="k">Model shown</div><div class="v">96<small>channels</small></div><div class="s">Process chips in parallel</div></div>
+        <div class="kpi"><div class="k">Method</div><div class="v">CBD<small></small></div><div class="s">Controlled breakdown</div></div>
+        <div class="kpi"><div class="k">Electrical test</div><div class="v">I–V<small></small></div><div class="s">Current versus voltage</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="more">
+    <button class="btn x">Close</button>
+    <h3>Controlled dielectric breakdown</h3>
+    <h4>Dielectric breakdown</h4><p>An electric field can create a local conducting path in an insulating film. Controlled breakdown (CBD) uses this effect to form a nanopore in a solid membrane.</p>
+    <h4>Geometric and electrical diameters</h4><p>An electron micrograph shows the outline of the opening. A conductance model estimates an equivalent electrical diameter, which depends on shape, film thickness and solution properties.</p>
+    <h4>Why equal conductance can hide differences</h4><p>Two pores can carry similar open-pore currents yet differ in baseline noise, surface properties and blockade shapes. Diameter describes only one aspect of a pore.</p>
+    <h4>Related topics</h4><p><span class="go" role="link" tabindex="0" data-goto="tapeout">Membrane windows ›</span><span class="go" role="link" tabindex="0" data-goto="snr">Signal and noise ›</span></p>
+  </aside>
+</section>
+
+<section class="slide snr" data-key="snr" data-part="2" data-title="Signal and noise">
+  <div class="eyebrow"><b>05</b><span>Signal and noise</span></div>
+  <h2>Blockade signals and <em>baseline noise</em></h2>
+  <div class="body">
+    <div class="scr">
+      <div class="cap"><b>Time domain</b>Each measure describes a feature of the trace.</div>
+      <svg class="tr" viewBox="0 0 660 292" role="img" aria-label="What the metrics measure in a current trace">
+        <rect x="28" y="84" width="140" height="16" class="band"/>
+        <path d="M28.0,90.2L30.0,93.9L32.0,93.8L34.0,96.0L36.0,91.0L38.0,94.0L40.0,92.1L42.0,88.9L44.0,87.3L46.0,92.8L48.0,95.7L50.0,94.3L52.0,92.9L54.0,92.8L56.0,93.2L58.0,94.6L60.0,95.4L62.0,93.3L64.0,92.5L66.0,94.8L68.0,92.6L70.0,92.2L72.0,89.2L74.0,92.2L76.0,94.5L78.0,92.4L80.0,90.0L82.0,94.2L84.0,90.6L86.0,90.9L88.0,91.1L90.0,88.8L92.0,87.5L94.0,90.4L96.0,93.0L96.0,150.0L103.0,148.8L103.0,93.0L105.0,93.3L107.0,95.7L109.0,92.4L111.0,92.9L113.0,91.4L115.0,90.4L117.0,91.2L119.0,93.0L121.0,91.2L123.0,89.2L125.0,93.1L127.0,93.5L129.0,92.0L131.0,95.5L133.0,93.8L135.0,90.7L137.0,89.6L139.0,93.6L140.0,93.5L140.0,136.0L145.0,136.0L145.0,93.5L147.0,90.6L149.0,90.7L151.0,89.1L153.0,86.9L155.0,90.5L157.0,93.0L159.0,90.1L161.0,91.2L163.0,93.3L165.0,95.4L167.0,93.0L169.0,91.9L171.0,92.9L173.0,94.8L175.0,93.6L177.0,92.7L179.0,94.4L181.0,96.5L183.0,93.3L185.0,95.4L187.0,91.8L189.0,90.3L191.0,94.2L193.0,94.7L195.0,91.5L197.0,72.6L199.0,72.7L201.0,76.5L203.0,78.1L205.0,75.1L207.0,75.6L209.0,77.6L211.0,76.3L213.0,75.0L215.0,74.4L217.0,73.1L219.0,77.0L221.0,74.5L223.0,76.4L225.0,77.6L227.0,76.5L229.0,74.6L231.0,75.4L233.0,74.5L235.0,72.4L236.0,73.2L236.0,126.0L242.0,125.9L242.0,73.2L244.0,76.2L246.0,78.7L248.0,79.4L250.0,76.0L252.0,77.3L254.0,77.3L256.0,73.7L258.0,76.5L260.0,78.5L262.0,77.8L264.0,79.5L266.0,74.8L268.0,77.1L270.0,76.1L270.0,138.0L277.0,139.5L277.0,76.1L279.0,79.0L281.0,75.5L283.0,74.2L285.0,77.4L287.0,79.0L289.0,81.0L291.0,81.9L293.0,76.0L295.0,78.7L297.0,75.6L299.0,79.2L300.0,75.9L300.0,116.0L305.0,117.3L305.0,75.9L307.0,78.3L309.0,78.3L311.0,77.7L313.0,76.0L315.0,73.8L317.0,71.5L319.0,70.1L321.0,70.2L323.0,74.7L325.0,72.4L327.0,73.1L329.0,74.3L331.0,94.5L333.0,91.2L335.0,91.9L337.0,92.0L338.0,92.0L340.0,18.0L362.0,18.0L364.0,92.0L366.0,91.4L368.0,91.9L370.0,88.9L372.0,91.5L374.0,89.9L376.0,90.4L378.0,88.9L380.0,92.0L382.0,93.8L384.0,92.5L386.0,89.6L388.0,93.6L390.0,89.9L392.0,91.5L394.0,89.3L396.0,92.9L398.0,91.6L400.0,92.8L402.0,92.2L404.0,90.5L406.0,90.1L408.0,92.2L410.0,90.7L412.0,87.9L414.0,91.8L416.0,92.3L418.0,92.9L418.0,144.0L424.0,144.8L424.0,92.9L426.0,92.7L428.0,90.9L430.0,89.3L432.0,93.7L434.0,95.0L436.0,90.3L438.0,89.9L440.0,91.0L442.0,88.3L444.0,90.2L446.0,93.9L448.0,92.5L450.0,95.2L452.0,90.3L452.0,158.0L461.0,159.5L461.0,90.3L463.0,89.3L465.0,90.0L467.0,94.0L469.0,91.3L471.0,89.1L473.0,93.5L475.0,90.3L477.0,89.9L479.0,87.6L481.0,89.9L483.0,88.6L485.0,91.4L487.0,94.6L489.0,93.0L491.0,89.5L493.0,93.2L495.0,92.3L497.0,88.8L499.0,90.3L501.0,92.8L503.0,91.0L505.0,90.7L507.0,91.8L509.0,94.4L511.0,96.6L512.0,95.4L512.0,138.0L518.0,136.8L518.0,95.4L520.0,90.5L522.0,89.0L524.0,93.4L526.0,93.4L528.0,94.9L530.0,95.0L532.0,95.3L534.0,91.4L536.0,92.8L538.0,90.5L540.0,88.1L542.0,92.7L544.0,92.8L546.0,91.5L548.0,94.3L550.0,95.6L552.0,94.4L554.0,89.9L556.0,90.2L558.0,93.3L560.0,95.6L560.0,150.0L567.0,150.9L567.0,95.6L569.0,92.5L571.0,95.6L573.0,90.5L575.0,94.5L577.0,91.5L579.0,91.9L581.0,94.6L583.0,92.8L585.0,93.5L587.0,94.4L589.0,95.8L591.0,93.9L593.0,91.4L595.0,90.0L596.0,90.1L596.0,134.0L601.0,133.7L601.0,90.1L603.0,92.4L605.0,94.6L607.0,92.8L609.0,89.8L611.0,92.3L613.0,91.6L615.0,92.9L617.0,94.6L619.0,91.2L621.0,94.2L623.0,95.1L625.0,93.4L627.0,92.2L629.0,91.0L631.0,88.6" class="cur"/>
+        
+        <line x1="34" y1="62" x2="34" y2="84" class="nz"/><text x="40" y="60" class="n">RMS noise</text><text x="40" y="44" class="q">Short-term variation</text>
+        <path d="M184,92 h8 M184,76 h8 M188,92 V76" class="nz"/><text x="200" y="56" class="n">Baseline jump</text><text x="200" y="40" class="q">Abrupt shift in mean</text>
+        <path d="M644,70 h8 M644,100 h8 M648,70 V100" class="nz"/><text x="638" y="56" text-anchor="end" class="n">Drift</text><text x="638" y="40" text-anchor="end" class="q">Slow baseline shifts</text>
+        <text x="374" y="48" class="n">Gap</text><text x="374" y="32" class="q">Recording paused</text>
+        
+        <line x1="99.5" y1="178" x2="99.5" y2="186" class="sg"/><line x1="142.5" y1="178" x2="142.5" y2="186" class="sg"/><line x1="239" y1="178" x2="239" y2="186" class="sg"/><line x1="273.5" y1="178" x2="273.5" y2="186" class="sg"/><line x1="302.5" y1="178" x2="302.5" y2="186" class="sg"/><line x1="421" y1="178" x2="421" y2="186" class="sg"/><line x1="456.5" y1="178" x2="456.5" y2="186" class="sg"/><line x1="515" y1="178" x2="515" y2="186" class="sg"/><line x1="563.5" y1="178" x2="563.5" y2="186" class="sg"/><line x1="598.5" y1="178" x2="598.5" y2="186" class="sg"/>
+        <path d="M92,190 V196 H604 V190" class="sg"/><text x="100" y="222" class="s">Rate E</text><text x="100" y="240" class="q">Events per unit time</text>
+        <rect x="444" y="86" width="26" height="78" class="zoom"/><path d="M470,164 L486,204" class="sg dash"/>
+        <g transform="translate(456,204)"><rect x="0" y="0" width="190" height="84" rx="3" class="inset"/>
+          <text x="10" y="19" class="s">Shape</text><text x="78" y="19" class="q">Depth / time</text>
+          <path d="M10,34 h36 v32 h48 v-32 h36" class="cur big"/>
+          <path d="M140,34 h8 M140,66 h8 M144,34 V66" class="sg"/><text x="152" y="55" class="s">ΔI</text>
+          <path d="M46,72 v6 M94,72 v6 M46,75 H94" class="sg"/><text x="100" y="80" class="q2">Dwell</text>
+        </g>
+      </svg>
+      <div class="two">
+        <div class="sg"><b>Event features</b><p><span>Event count</span><span>Rate E</span><span>Event shape</span><span>Pore size d</span></p></div>
+        <div class="nz"><b>Baseline</b><p><span>Drift</span><span>Data gaps</span><span>Baseline jump</span><span>RMS noise</span></p></div>
+      </div>
+      <div class="pipe"><span>Current trace</span><i></i><span class="on">Extract features</span><i></i><span>Compare chips</span><a class="go" data-goto="counts">Chip map ›</a></div>
+    </div>
+    <div class="mth">
+      <div class="cap"><b>What affects the signal?</b>Local conditions affect event rate and shape.</div>
+      <div class="cards">
+        <figure><svg viewBox="0 0 220 170" role="img" aria-label="Concentration difference"><rect x="10" y="8" width="200" height="66" class="thin"/><rect x="10" y="84" width="200" height="34" class="thick"/><circle cx="73.5" cy="38.1" r="1.8" class="ion"/><circle cx="58.0" cy="51.5" r="1.8" class="ion"/><circle cx="27.2" cy="59.2" r="1.8" class="ion"/><circle cx="201.2" cy="52.2" r="1.8" class="ion"/><circle cx="20.3" cy="46.8" r="1.8" class="ion"/><circle cx="180.4" cy="23.5" r="1.8" class="ion"/><circle cx="164.8" cy="33.4" r="1.8" class="ion"/><circle cx="81.6" cy="92.0" r="1.8" class="ion"/><circle cx="168.6" cy="97.5" r="1.8" class="ion"/><circle cx="17.0" cy="98.8" r="1.8" class="ion"/><circle cx="91.7" cy="100.7" r="1.8" class="ion"/><circle cx="174.8" cy="96.2" r="1.8" class="ion"/><circle cx="149.3" cy="90.0" r="1.8" class="ion"/><circle cx="121.5" cy="100.4" r="1.8" class="ion"/><circle cx="128.9" cy="93.0" r="1.8" class="ion"/><circle cx="59.1" cy="99.4" r="1.8" class="ion"/><circle cx="188.2" cy="110.6" r="1.8" class="ion"/><circle cx="69.9" cy="99.3" r="1.8" class="ion"/><circle cx="49.0" cy="94.5" r="1.8" class="ion"/><circle cx="145.1" cy="110.1" r="1.8" class="ion"/><circle cx="178.0" cy="107.9" r="1.8" class="ion"/><circle cx="199.4" cy="91.6" r="1.8" class="ion"/><circle cx="145.8" cy="106.6" r="1.8" class="ion"/><circle cx="84.3" cy="93.3" r="1.8" class="ion"/><circle cx="154.2" cy="112.3" r="1.8" class="ion"/><circle cx="47.5" cy="100.6" r="1.8" class="ion"/><circle cx="60.4" cy="98.6" r="1.8" class="ion"/><circle cx="22.6" cy="96.4" r="1.8" class="ion"/><circle cx="62.9" cy="113.0" r="1.8" class="ion"/><circle cx="18.4" cy="95.6" r="1.8" class="ion"/><circle cx="162.8" cy="100.4" r="1.8" class="ion"/><circle cx="88.5" cy="103.6" r="1.8" class="ion"/><circle cx="164.6" cy="92.9" r="1.8" class="ion"/><rect x="10" y="74" width="88" height="10" class="mem"/><rect x="122" y="74" width="88" height="10" class="mem"/>
+          <path d="M70,22 C86,40 100,56 108,72 M150,22 C134,40 120,56 112,72 M110,14 V70" class="pull"/>
+          <path d="M110,26 C100,36 120,44 110,54 C102,62 116,70 110,82 C106,90 114,96 110,104" class="mol"/>
+          <text x="16" y="24" class="q2">Low</text><text x="16" y="112" class="q2">High</text>
+          <line x1="10" y1="128" x2="210" y2="128" class="ax"/><path d="M10,140 h14 v14 h4 v-14 h10 v18 h4 v-18 h8 v12 h4 v-12 h10 v16 h4 v-16 h8 v14 h4 v-14 h10 v18 h4 v-18 h8 v12 h4 v-12 h10 v16 h4 v-16 h8 v14 h4 v-14 h10 v18 h4 v-18 h8 v12 h4 v-12 h12" class="cur "/></svg><figcaption><i>Electrochemistry</i><b>Gradient</b><span>Unequal ion concentrations can alter the field near the pore.</span></figcaption></figure>
+        <figure><svg viewBox="0 0 220 170" role="img" aria-label="Aptamer binding"><rect x="10" y="8" width="200" height="110" class="thin"/><rect x="10" y="74" width="88" height="10" class="mem"/><rect x="122" y="74" width="88" height="10" class="mem"/>
+          <circle cx="46" cy="34" r="9" class="tgt"/><path d="M78,22 c10,0 10,12 0,12 c-10,0 -10,12 0,12" class="apt"/><text x="62" y="39" text-anchor="middle" class="q2">＋</text>
+          <path d="M94,34 H104" class="pull"/>
+          <circle cx="110" cy="50" r="9" class="tgt"/><path d="M110,36 c16,0 18,20 4,26 c-8,4 -6,12 -4,20 c2,8 -2,14 0,22" class="apt"/>
+          <text x="16" y="112" class="q2">Selective binding</text>
+          <line x1="10" y1="128" x2="210" y2="128" class="ax"/><path d="M10,140 h34 v8 h10 v12 h18 v-12 h10 v-8 h46 v8 h10 v12 h18 v-12 h10 v-8 h34" class="cur sig"/></svg><figcaption><i>Biology</i><b>Aptamer</b><span>Binding a target can change the shape and charge distribution of the complex.</span></figcaption></figure>
+        <figure><svg viewBox="0 0 220 170" role="img" aria-label="Selective surface modification"><rect x="10" y="8" width="200" height="110" class="thin"/><rect x="10" y="74" width="88" height="10" class="mem"/><rect x="122" y="74" width="88" height="10" class="mem"/>
+          <path d="M30,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M50,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M70,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M88,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M132,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M150,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M170,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M190,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/>
+          <path d="M98,77 l6,0 m0,0 l3,-3 m0,3 l3,3" class="mod"/><path d="M98,82 l6,0 m0,0 l3,-3 m0,3 l3,3" class="mod"/><path d="M122,77 l-6,0 m0,0 l-3,-3 m0,3 l-3,3" class="mod"/><path d="M122,82 l-6,0 m0,0 l-3,-3 m0,3 l-3,3" class="mod"/>
+          <circle cx="110" cy="62" r="9" class="tgt"/><path d="M110,20 V46" class="pull"/>
+          <text x="16" y="112" class="q2">Pore wall</text>
+          <line x1="10" y1="128" x2="210" y2="128" class="ax"/><path d="M10,140 h30 v16 h6 v-16 h34 v16 h62 v-16 h34 v16 h6 v-16 h18" class="cur sig"/><text x="123" y="168" text-anchor="middle" class="q3">Brief interaction</text></svg><figcaption><i>Surface chemistry</i><b>Pore surface</b><span>Interactions at the wall can increase dwell time.</span></figcaption></figure>
+      </div>
+      <div class="cap" style="margin-top:20px"><b class="bl">Sources of noise</b>Consider frequency, connections and capacitance.</div>
+      <div class="nzm">
+        <div data-goto="noise"><svg viewBox="0 0 48 32"><path d="M2,26 h8 v-14 h3 v14 h9 v-20 h3 v20 h9 v-9 h3 v9 h9" class="ic"/><path d="M19,3 l9,9 m0,-9 l-9,9" class="ic x"/></svg><b>Periodic noise</b><span>Repeated fluctuations often appear as narrow spectral peaks.</span><i>Noise spectrum ›</i></div>
+        <div data-goto="ultra"><svg viewBox="0 0 48 32"><rect x="3" y="3" width="42" height="26" rx="3" class="ic"/><rect x="11" y="9" width="26" height="14" rx="2" class="ic"/><path d="M20,16 h8" class="ic"/></svg><b>Connections</b><span>The cell and electrodes form the instrument input.</span><i>Ultra and flow cell ›</i></div>
+        <div data-goto="noise"><svg viewBox="0 0 48 32"><path d="M4,16 h14 M30,16 h14 M18,5 v22 M30,5 v22" class="ic"/><path d="M38,4 v9 m-4,-4 l4,4 l4,-4" class="ic x"/></svg><b>Chip capacitance</b><span>Capacitance couples changes in voltage into the current readout.</span><i>Capacitance and noise ›</i></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Illustrative traces. One measure of signal-to-noise ratio is blockade depth ΔI divided by baseline standard deviation σ. Report the bandwidth when comparing measurements.</p>
+</section>
+
+<section class="slide nz" data-key="noise" data-snr="d" data-snr-note="Spectra reveal which frequencies dominate the baseline" data-part="2" data-title="Spectrum and hardware">
+  <div class="eyebrow"><b>06</b><span>Spectrum and hardware</span></div>
+  <h2>Use the <em>noise spectrum</em> to trace interference</h2>
+  <div class="body" id="nz">
+    <div class="left">
+      <div class="stagebox ex" id="nz-ex">
+        <div class="in" id="nz-in"><img src="img/alpha_explode.webp" alt="Exploded view of Spect Alpha"><div class="hl" id="nz-hl"></div></div>
+        <div class="lab" id="nz-part">Hardware map<small>Spect Alpha · Exploded view</small></div>
+      </div>
+      <svg id="nz-chain" viewBox="0 0 128.4 35" role="img" aria-label="Signal chain"></svg>
+      <div class="legend"><span><i style="background:var(--fw)"></i>Firmware</span><span><i style="background:var(--hw)"></i>Hardware</span><span><i style="background:var(--sw)"></i>Software</span><span><i style="background:var(--chip)"></i>Chip</span></div>
+    </div>
+    <div class="right">
+      <div class="tabs" id="nz-tabs">
+        <div class="seg"><button data-v="raw" class="on">Full band</button><button data-v="qc">Low band</button></div>
+        <span style="flex:1"></span>
+        <button class="btn on" data-c="before">Original</button><button class="btn" data-c="fw">Reduce narrow peak</button><button class="btn on" data-c="sw">Also reduce comb</button>
+      </div>
+      <svg id="nz-spec" viewBox="0 0 136 66" role="img" aria-label="Noise spectrum"></svg>
+      <p class="src">Simulated curves. Select a peak, signal block or part number to learn more.</p>
+      <div class="info" id="nz-info"></div>
+    </div>
+  </div>
+  <p class="agent"><b>Reading the spectrum</b>A narrow peak indicates strong fluctuations near one frequency. Evenly spaced peaks form a comb. Different processes can produce similar spectra.<span class="go" data-goto="lab">Test bench ›</span></p>
+</section>
+
+<section class="slide ul" data-key="ultra" data-snr="nd" data-snr-note="Multichannel readout and electrical connections" data-part="2" data-title="Spect Ultra and flow cells">
+  <div class="eyebrow"><b>07</b><span>Spect Ultra and flow cells</span><span class="tag">In development</span></div>
+  <h2><em>Spect Ultra</em> multichannel platform and flow cell</h2>
+  <div class="body">
+    <figure class="dev">
+      <div class="stagebox" id="ul-dev"><img src="img/frames/ultra/f_47.webp" alt="Exploded Spect Ultra U96"><div class="lab">Spect Ultra U96<small>Enclosure rendering · In development</small></div></div>
+      <figcaption><b>Top to bottom</b>Cell → Acquisition module → Controller → Enclosure</figcaption>
+    </figure>
+    <figure class="cell">
+      <div class="stagebox" id="ul-cell"><img src="img/frames/cell/f_47.webp" alt="Exploded CELL-I flow cell"><div class="lab">CELL-I flow cell<small>Two chambers grip the chip</small></div></div>
+      <figcaption><b>Connection</b>Plug-in electrodes connect the cell to the instrument.</figcaption>
+    </figure>
+    <div class="txt">
+      <div class="cap"><b>Instrument</b>Alpha → Ultra</div>
+      <dl>
+        <dt>Channels</dt><dd><span>1</span><b>32 / 96 planned</b></dd>
+        <dt>Design</dt><dd><span>Integrated</span><b>Modular</b></dd>
+        <dt>Records</dt><dd><b>Separate trace per channel</b></dd>
+        <dt>Readout</dt><dd><span>One input</span><b>Multiple inputs</b></dd>
+        <dt>Data</dt><dd><span>One trace</span><b>By channel</b></dd>
+      </dl>
+      <div class="cap" style="margin-top:20px"><b>Flow cell</b>First → Next generation</div>
+      <dl>
+        <dt>Body</dt><dd><span>Two plates</span><b>Compact cell</b></dd>
+        <dt>Clamp</dt><dd><span>Screws</span><b>Two halves</b></dd>
+        <dt>Electrodes</dt><dd><span>Separate</span><b>Plug-in</b></dd>
+      </dl>
+    </div>
+  </div>
+  <p class="foot">Drag the sliders to separate or assemble the parts. Channel counts are design targets. The renderings show a system in development.</p>
+</section>
+
+<section class="slide app" data-key="app" data-snr="n" data-snr-note="Display resolution affects visibility of brief events" data-part="2" data-title="PoreXspectApp waveforms">
+  <div class="eyebrow"><b>08</b><span>PoreXspectApp waveforms</span></div>
+  <h2><em>PoreXspectApp</em> event detection and trace display</h2>
+  <div class="body">
+    <svg class="loop" viewBox="0 0 1416 206" role="img" aria-label="Data flow between acquisition software and database">
+      <defs><marker id="ap-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ah"/></marker></defs>
+      
+      <g class="nd"><rect x="1" y="8" width="296" height="124" rx="4"/>
+        <text x="20" y="38" class="k">Naming service</text><text x="20" y="66" class="t">Standard file names</text>
+        <text x="20" y="92" class="s">Select the chip, test and</text><text x="20" y="112" class="s">conditions from a catalog</text></g>
+      <g class="nd hi"><rect x="373" y="8" width="296" height="124" rx="4"/>
+        <text x="392" y="38" class="k">Acquisition</text><text x="392" y="66" class="t">Link files to records</text>
+        <rect x="392" y="78" width="258" height="22" rx="2" class="fn"/><text x="400" y="94" class="m">Chip · Test · Conditions · Time</text>
+        <text x="392" y="120" class="s">Metadata describe the trace</text></g>
+      <g class="nd"><rect x="745" y="8" width="296" height="124" rx="4"/>
+        <text x="764" y="38" class="k">R&amp;D database</text><text x="764" y="66" class="t">Find by chip</text>
+        <text x="764" y="92" class="s">Link raw files to measurements</text><text x="764" y="112" class="s">and check them on import</text></g>
+      <g class="nd"><rect x="1117" y="8" width="296" height="124" rx="4"/>
+        <text x="1136" y="38" class="k">Server analysis</text><text x="1136" y="66" class="t">Analyze current traces</text>
+        <text x="1136" y="92" class="s">Extract events and baselines,</text><text x="1136" y="112" class="s">then group by chip</text></g>
+      
+      <line x1="297" y1="70" x2="369" y2="70" class="ln" marker-end="url(#ap-a)"/><text x="333" y="60" text-anchor="middle" class="lb">Options</text>
+      <line x1="669" y1="70" x2="741" y2="70" class="ln" marker-end="url(#ap-a)"/><text x="705" y="60" text-anchor="middle" class="lb">Data</text>
+      <line x1="1041" y1="70" x2="1113" y2="70" class="ln" marker-end="url(#ap-a)"/><text x="1077" y="60" text-anchor="middle" class="lb">Fetch</text>
+      
+      <path d="M1265,132 V172 H521 V138" class="ln back" marker-end="url(#ap-a)"/>
+      <rect x="640" y="158" width="506" height="28" rx="14" class="pill"/>
+      <text x="893" y="177" text-anchor="middle" class="bk">Each event stores its time so you can return to the waveform.</text>
+    </svg>
+    <div class="row">
+      <div class="demo" id="dm">
+        <div class="scope"><canvas id="dm-cv"></canvas></div>
+        <div class="ctl">
+          <div class="seg"><button data-m="mm" class="on">First / Min / Max / Last per pixel</button><button data-m="pick">Every Nth sample</button></div>
+          <label>Zoom<input id="dm-zoom" type="range" min="0" max="3" step="0.05" value="0"></label>
+          <button class="btn" id="dm-next">Next event ›</button><button class="btn on" id="dm-mk">Mark events</button>
+        </div>
+        <div class="stat">
+          <div><div class="v" id="dm-n">—</div><div class="k">Raw samples</div></div>
+          <div><div class="v" id="dm-per">—</div><div class="k">Samples / pixel</div></div>
+          <div><div class="v" id="dm-draw">—</div><div class="k">Points plotted</div></div>
+          <div><div class="v" id="dm-vis">—</div><div class="k">Visible / total events</div></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="cap"><b>Recording details</b>File name links to the experiment</div>
+        <ul class="pts">
+          <li><b>Acquisition</b>Range and filters stay with the trace</li>
+          <li><b>Electrical test</b>Current versus voltage reveals conductance</li>
+          <li><b>Valid duration</b>Event rate uses only valid recording time</li>
+          <li><b>Display vs. detection</b>Detection can use the entire trace even when the display has fewer pixels.</li>
+        </ul>
+        <p class="hint">Select “Every Nth sample” to flag hidden events with red triangles. The simulation contains   <b id="dm-det">—</b>   events.<span class="go" data-goto="platform">Research data ›</span></p>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Zoom in to compare how the two views display the same short pulse. The browser generates the trace.</p>
+  <aside class="more">
+    <button class="btn x">Close</button>
+    <h3>Downsampling for display</h3>
+    <h4>Pixels and samples</h4><p>A column of pixels can represent many samples and a small interval of time.</p>
+    <h4>Uniform subsampling</h4><p>Keeping only the first sample in each group can hide a pulse that falls between samples.</p>
+    <h4>Preserving extremes</h4><p>Keeping the first, lowest, highest and last values per column makes short dips visible. Zoom in to see the order of events within a column.</p>
+    <h4>Mark events</h4><p>A timestamp or sample index links the event table to the raw recording. Zoom changes only the view.</p>
+    <h4>Related topics</h4><p><span class="go" role="link" tabindex="0" data-goto="snr">Event features ›</span><span class="go" role="link" tabindex="0" data-goto="registry">Record names ›</span></p>
+  </aside>
+</section>
+
+<section class="slide hn" data-key="harness" data-part="3" data-title="Engineering tools">
+  <div class="eyebrow"><b>09</b><span>Engineering tools</span></div>
+  <h2>Engineering tools and <em>AI agents</em></h2>
+  <div class="body">
+    <div class="layers">
+      <div class="grp-t">Applications</div>
+      <div class="ly"><div class="l"><b>L5</b>Delivery<small>Product views and projects</small></div><div class="chips">
+        <span class="chip">Rendering</span><span class="chip">Project management</span><span class="chip go" data-goto="infra">Remote setup</span></div></div>
+      <div class="ly"><div class="l"><b>L4</b>Data<small>Records and evidence</small></div><div class="chips">
+        <span class="chip go" data-goto="platform">Research data platform</span><span class="chip go" data-goto="attr">Physical models</span></div></div>
+      <div class="ly"><div class="l"><b>L3</b>Compute<small>Device calculations</small></div><div class="chips">
+        <span class="chip go" data-goto="mask">Mask layout</span><span class="chip go" data-goto="lab">Instrument tools</span><span class="chip go" data-goto="aperture">Pore fabrication and testing</span><span class="chip">Remote simulation</span><span class="chip">Thin-film optics</span></div></div>
+      <div class="grp-t" style="margin-top:14px">Collaboration</div>
+      <div class="ly own"><div class="l"><b>L2</b>Team<small>Tasks and logs</small></div><div class="chips">
+        <span class="chip go" data-goto="infra">Agent Bus</span><span class="chip">Skills library</span><span class="chip">Collaboration logs</span><span class="chip">Model evaluation</span></div></div>
+      <div class="ly own"><div class="l"><b>L1</b>Access<small>Remote access and status</small></div><div class="chips">
+        <span class="chip go" data-goto="infra">Network dashboard</span></div></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi amber"><div class="v">17</div><div class="k">tools · 5 layers</div></div>
+      <div class="kpi"><div class="v">599</div><div class="k">commits</div></div>
+      <div class="kpi"><div class="v">796</div><div class="k">test functions</div></div>
+      <div class="kpi"><div class="v">155</div><div class="k">days · to Nov 16, 2026</div></div>
+    </div>
+  </div>
+  <div class="xag">
+    <b>Review roles</b>
+    <div class="lanes"><span><i>Rules</i>Agent A</span><span><i>Evidence</i>Agent B</span><span><i>Numbers</i>Agent C</span><span><i>Decisions</i>Owner</span></div>
+    <p>One agent drafts and two review independently. The owner and reviewers check open issues before closing the review.</p>
+    <span class="go" data-goto="route">Review process ›</span>
+  </div>
+  <p class="foot">June 15 to November 16, 2026. Totals cover commits and checked-in test functions across 17 tools. Select entries marked › for details.</p>
+  <aside class="more">
+    <button class="btn x">Close</button>
+    <h3>Agents and tools in R&amp;D</h3>
+    <h4>Agent</h4><p>An agent can read documents, use tools and act on results. In a review, it can organize evidence, run checks or draft text.</p>
+    <h4>Harness</h4><p>Tools, logs and constraints form the harness around an agent. For example, a program verifies file hashes and a review log links each comment to a document version.</p>
+    <h4>Reading the layers</h4><p>The base handles communication and task assignment. Higher layers support simulation, layout, metrology, data and presentation. One project can span several layers.</p>
+    <h4>Example</h4><p>For an unusual peak, the instrument saves the trace, the data platform records its source, software computes the spectrum and a reviewer checks the explanation.</p>
+    <h4>Related topics</h4><p><span class="go" role="link" tabindex="0" data-goto="infra">Agent Bus ›</span><span class="go" role="link" tabindex="0" data-goto="lab">Test bench ›</span><span class="go" role="link" tabindex="0" data-goto="route">Document review ›</span></p>
+  </aside>
+</section>
+
+<section class="slide cr" data-key="route" data-part="3" data-title="Multi-agent review">
+  <div class="eyebrow"><b>10</b><span>Multi-agent review</span></div>
+  <h2>Multi-agent review and <em>when to stop</em></h2>
+  <div class="body">
+    <div class="rt">
+      <div class="cap"><b>Routing</b>Assign work by document and stage.</div>
+      <div class="q3"><span><i>Input</i></span><span>Item<small>Document type</small></span><span>Stage<small>Progress</small></span><span>Output<small>Draft or decision</small></span></div>
+      <div class="lay">
+        <div><b>①</b><strong>Process</strong><span>Discuss, draft, review, revise and confirm</span></div>
+        <div><b>②</b><strong>Roles</strong><span>Author, reviewers and owner</span></div>
+        <div><b>③</b><strong>Mode</strong><span>Live, delegated or batch review</span></div>
+        <div><b>④</b><strong>Setup</strong><span>Models and tools</span></div>
+      </div>
+      <p class="inv">Check primary sources for factual disputes. Editorial issues can go straight to revision.</p>
+      <div class="who">
+        <div><i>Rules</i><b>Agent A</b><span>Check consistency</span></div>
+        <div><i>Evidence</i><b>Agent B</b><span>Index and run checks</span></div>
+        <div><i>Numbers</i><b>Agent C</b><span>Recalculate and edit</span></div>
+        <div><i>Decisions</i><b>Owner</b><span>Resolve disputes</span></div>
+      </div>
+      <div class="gates"><i>Authority</i><span>Release</span><span>Sign</span><span>Audit</span><small>Tools log findings. The owner signs and releases the document.</small></div>
+    </div>
+    <div class="lp">
+      <div class="cap"><b>Review cycle</b>Two examples of how issues change over successive revisions.</div>
+      <div class="figs">
+      <svg viewBox="0 0 400 318" role="img" aria-label="Four steps in each review cycle">
+        <defs><marker id="cr-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ah"/></marker></defs>
+        <path d="M184,62 H214" class="ln" marker-end="url(#cr-a)"/><path d="M298,100 V152" class="ln" marker-end="url(#cr-a)"/>
+        <path d="M216,190 H186" class="ln" marker-end="url(#cr-a)"/><path d="M100,152 V102" class="ln back" marker-end="url(#cr-a)"/>
+        <text x="108" y="131" class="bk">Issues remain</text>
+        <g class="nd"><rect x="14" y="24" width="170" height="76" rx="5"/><text x="28" y="52" class="t"><tspan class="k">A</tspan> Review</text><text x="28" y="74" class="s">Two reviewers</text><text x="28" y="91" class="s">Notes by section</text></g>
+        <g class="nd"><rect x="216" y="24" width="170" height="76" rx="5"/><text x="230" y="52" class="t"><tspan class="k">B</tspan> Revise</text><text x="230" y="74" class="s">Address issues</text><text x="230" y="91" class="s">Log changes</text></g>
+        <g class="nd"><rect x="216" y="154" width="170" height="76" rx="5"/><text x="230" y="182" class="t"><tspan class="k">C</tspan> Verify</text><text x="230" y="204" class="s">Independent check</text><text x="230" y="221" class="s">Record outcomes</text></g>
+        <g class="nd pg"><rect x="14" y="154" width="170" height="76" rx="5"/><text x="28" y="182" class="t"><tspan class="k">D</tspan> Decide</text><text x="28" y="204" class="s">Check criteria</text><text x="28" y="221" class="s">Review open issues</text></g>
+        <path d="M100,232 V262" class="ln ok" marker-end="url(#cr-a)"/><text x="110" y="252" class="okt">Criteria met</text>
+        <g class="stop"><rect x="14" y="264" width="372" height="46" rx="5"/><text x="200" y="284" class="t2">Reviewers and owner confirm completion.</text><text x="200" y="301" class="s2">List open issues if time or rounds run out.</text></g>
+      </svg>
+      <svg viewBox="0 0 380 322" role="img" aria-label="Two completed reviews">
+        <text x="120" y="16" class="lg"><tspan class="ka">━</tspan> Report · issues left</text><text x="120" y="36" class="lg"><tspan class="kb">━</tspan> Spec · new issues</text>
+        <line x1="40" x2="362" y1="246" y2="246" class="gr"/><text x="34" y="250" class="ax" text-anchor="end">0</text><line x1="40" x2="362" y1="204" y2="204" class="gr"/><text x="34" y="208" class="ax" text-anchor="end">5</text><line x1="40" x2="362" y1="162" y2="162" class="gr"/><text x="34" y="166" class="ax" text-anchor="end">10</text><line x1="40" x2="362" y1="120" y2="120" class="gr"/><text x="34" y="124" class="ax" text-anchor="end">15</text><line x1="40" x2="362" y1="78" y2="78" class="gr"/><text x="34" y="82" class="ax" text-anchor="end">20</text><text x="46" y="264" class="ax" text-anchor="middle">1</text><text x="96" y="264" class="ax" text-anchor="middle">2</text><text x="146" y="264" class="ax" text-anchor="middle">3</text><text x="196" y="264" class="ax" text-anchor="middle">4</text><text x="246" y="264" class="ax" text-anchor="middle">5</text><text x="296" y="264" class="ax" text-anchor="middle">6</text><text x="346" y="264" class="ax" text-anchor="middle">7</text><text x="362" y="282" class="ax" text-anchor="end">Round →</text><rect x="278" y="224.16" width="86" height="27.840000000000003" rx="4" class="clean"/><text x="321" y="217.16" class="cl" text-anchor="middle">No edits for two rounds</text><polyline points="46,69.6 96,178.8 146,229.2 196,246.0 246,246.0" class="sb"/><polyline points="46,162.0 96,178.8 146,220.8 196,237.6 246,237.6 296,246.0 346,246.0" class="sa"/><circle cx="46" cy="69.6" r="3.6" class="db"/><text x="55" y="74.6" class="vb">21</text><circle cx="96" cy="178.8" r="3.6" class="db"/><circle cx="146" cy="229.2" r="3.6" class="db"/><text x="139" y="244.2" class="vb" text-anchor="end">2</text><circle cx="196" cy="246" r="3.6" class="db"/><circle cx="246" cy="246" r="3.6" class="db"/><circle cx="46" cy="162" r="3.6" class="da"/><text x="53" y="154" class="va">10</text><circle cx="96" cy="178.8" r="3.6" class="da"/><text x="103" y="170.8" class="va">8</text><circle cx="146" cy="220.8" r="3.6" class="da"/><text x="153" y="212.8" class="va">3</text><circle cx="196" cy="237.6" r="3.6" class="da"/><text x="203" y="229.6" class="va">1</text><circle cx="246" cy="237.6" r="3.6" class="da"/><text x="253" y="229.6" class="va">1</text><circle cx="296" cy="246" r="3.6" class="da"/><circle cx="346" cy="246" r="3.6" class="da"/>
+        <text x="40" y="300" class="nt"><tspan class="ka">Gold</tspan> 7 rounds, open issues 10 → 0</text><text x="40" y="318" class="nt"><tspan class="kb">Blue</tspan> 5 rounds, new issues 21 → 0</text>
+      </svg>
+      </div>
+      <div class="rules">
+        <div><b>Separation</b><span>Authors defer sign-off on their own edits</span></div>
+        <div><b>Cross-check</b><span>A second party checks each fix</span></div>
+        <div><b>Sign-off</b><span>Reviewers confirm the version</span></div>
+        <div><b>Evidence</b><span>Keep locations and sources</span></div>
+        <div><b>Versions</b><span>Log the file hash and models used</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="lesson"><b>Routing and stopping</b>Wording can stabilize while evidence remains disputed. Routing defines the decision. The stopping rules tell reviewers when the round ends.</p>
+  <p class="foot">The gold line counts outstanding issues. The blue line counts new issues in each round. The roles shown are one example.</p>
+  <aside class="more">
+    <button class="btn x">Close</button>
+    <h3>Reading a review log</h3>
+    <h4>Issue list</h4><p>For each comment, record the location, observation, evidence and status. Track factual issues separately from style preferences.</p>
+    <h4>Independent review</h4><p>Reviewers check edits against original material. Relying on the same summary can lead everyone to repeat the same error.</p>
+    <h4>Version tracking</h4><p>Each sign-off refers to a specific file version. After an edit, recheck earlier conclusions against the new version.</p>
+    <h4>when to stop</h4><p>Resolve substantive issues and record decisions on disputes. Checks and independent reviews should refer to the same version. Several unchanged rounds are one sign of stability.</p>
+    <h4>Scope</h4><p>These curves describe two document reviews. They cannot establish how models rank.</p>
+  <h4>Further reading</h4><p><a href="https://github.com/rxdage/convergent-review-loop" target="_blank" rel="noopener noreferrer" class="ref">Convergent Review Loop ↗</a></p></aside>
+</section>
+
+<section class="slide pf" data-key="platform" data-snr="m" data-snr-note="Link signal and noise to individual chips" data-part="3" data-title="Research data platform">
+  <div class="eyebrow"><b>11</b><span>Research data platform</span></div>
+  <h2>Research data and <em>experiment archives</em></h2>
+  <div class="body">
+    <div class="team">
+      <div class="cap"><b>Data sources</b>Records and dictionary entries · Nov 4, 2026</div>
+      <div class="ppl">
+        <div class="p"><div class="h"><b>Fabrication</b><i>Process</i></div><p>Wafer process, film thickness and window metrology</p>
+          <div class="r"><span>Type<b>5</b></span><span>Class<b>32</b></span><span>Code<b>102</b></span></div><small>Process records follow each wafer</small></div>
+        <div class="p"><div class="h"><b>Electrical tests</b><i>Device</i></div><p>Pore formation, current and noise statistics</p>
+          <div class="r"><span>Type<b>14</b></span><span>Class<b>4</b></span><span>Code<b>8</b></span></div><small>Chip IDs link to channels</small></div>
+        <div class="p"><div class="h"><b>Wet lab</b><i>Use</i></div><p>Samples and analysis</p>
+          <div class="r"><span>Type<b>9</b></span><span>Class<b>4</b></span><span>Code<b>21</b></span></div><small>Shared codes for samples and conditions</small></div>
+        <div class="p"><div class="h"><b>Chip quality</b><i>QC</i></div><p>Checks and operating procedures</p>
+          <div class="r"><span>Type<b>0</b></span><span>Class<b>2</b></span><span>Code<b>7</b></span></div><small>Some terms also appear in test logs</small></div>
+        <div class="p"><div class="h"><b>Software</b><i>Analysis</i></div><p>Results reference raw records</p>
+          <div class="r nil"><span>Maintenance</span></div><small>Track processing and output versions</small></div>
+        <div class="p me"><div class="h"><b>Metrology</b><i>Tests</i></div><p>Electron microscopy, spectra and surfaces</p>
+          <div class="r"><span>Type<b>13</b></span><span>Class<b>5</b></span><span>Code<b>7</b></span></div><small>Link measurements to samples</small></div>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="cap"><b>Archive</b>From files to searchable records</div>
+      <div class="pipe">
+        <div><b>Workspace</b><span>Separate raw data, results and drafts</span></div>
+        <div class="ai"><b>Check files</b><span>Check names and codes, then create a manifest</span></div>
+        <div class="ai"><b>Import</b><span>Accept batches that pass checks</span></div>
+        <div class="hu"><b>Review</b><span>Investigate exceptions and log each decision</span></div>
+        <div class="db"><b>Main archive</b><span>Read-only files with a hash for each entry</span></div>
+      </div>
+      <div class="key"><span><i class="ai"></i>Agent or script</span><span><i class="hu"></i>Human review</span><span class="go" data-goto="registry">File registry ›</span></div>
+    </div>
+    <div class="side">
+      <div class="cap"><b>Automation and review</b></div>
+      <dl class="who">
+        <dt class="ai">Agent checks</dt><dd>Check names against the dictionary and flag duplicates or unknown codes. Store suggested edits separately from raw files.</dd>
+        <dt class="no">Raw records</dt><dd>Keep the original measurements and track derived files separately.</dd>
+        <dt class="bot">Import</dt><dd>Check the manifest, hashes and dictionary version. Names help locate experiments. Hashes reveal changes in file content.</dd>
+        <dt class="hu">Human review</dt><dd>An owner confirms the meaning of new codes and decides whether exceptions have enough supporting evidence for archiving.</dd>
+      </dl>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Initial inventory</div><div class="v">1.75<small>M files</small></div><div class="s">17,909 raw records</div></div>
+        <div class="kpi amber"><div class="k">First import</div><div class="v">1,592<small> files</small></div><div class="s">6,765 files in the archive on Nov 4, 2026</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="more">
+    <button class="btn x">Close</button>
+    <h3>Data dictionary and archive</h3>
+    <h4>Raw records</h4><p>Raw records include instrument traces, measurement tables and images. A chip may have several files, each from one measurement.</p>
+    <h4>Derived records</h4><p>Event tables, spectra and charts come from raw data. Input files and software versions help distinguish sample differences from processing effects.</p>
+    <h4>File hashes</h4><p>SHA-256 produces a digest of file contents. Identical files with different names have the same digest.</p>
+    <h4>Dictionary versions</h4><p>Terminology evolves. Linking a record to the dictionary in use at the time preserves the meaning of each field.</p>
+    <h4>Related topics</h4><p><span class="go" role="link" tabindex="0" data-goto="registry">Code registry ›</span><span class="go" role="link" tabindex="0" data-goto="attr">Physical models ›</span></p>
+  <h4>Further reading</h4><p><a href="https://github.com/rxdage/ai4s-governance" target="_blank" rel="noopener noreferrer" class="ref">AI4S Governance ↗</a></p></aside>
+</section>
+
+<article class="slide reg" data-key="registry" data-part="3" data-title="File naming and registry">
+  <div class="eyebrow"><b>12</b><span>File naming and registry</span></div>
+  <h2>Experiment files and <em>naming conventions</em></h2>
+  <div class="body">
+    <svg class="arch" viewBox="0 0 1416 610" role="img" aria-label="Sample file name, code registry and archive">
+      <defs><marker id="rg-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ah"/></marker></defs>
+
+      
+      <g class="hier">
+        <rect x="150" y="12" width="58" height="32" rx="5"/><text x="179" y="34">Lot</text>
+        <text x="217" y="34" class="gt">›</text>
+        <rect x="226" y="12" width="58" height="32" rx="5"/><text x="255" y="34">Wafer</text>
+        <text x="293" y="34" class="gt">›</text>
+        <rect x="302" y="12" width="58" height="32" rx="5" class="k"/><text x="331" y="34" class="k">Chip</text>
+        <text x="372" y="34" class="tag">= ID</text>
+      </g>
+      <path d="M275,46 V78" class="cn"/>
+      <g class="clock"><circle cx="932" cy="28" r="14"/><path d="M932,19 V28 L939,32"/></g>
+      <text x="956" y="34" class="anno">Time and run number</text>
+      <path d="M1033,46 V78" class="cn"/>
+
+      
+      <g class="blk z1"><rect x="110" y="80" width="330" height="56" rx="6"/><text x="275" y="117" class="mono">LOT_A_W01_D001</text></g>
+      <text x="463" y="117" class="mono sep">__</text>
+      <g class="blk z2"><rect x="486" y="80" width="150" height="56" rx="6"/><text x="561" y="117" class="mono">TRACE</text></g>
+      <text x="659" y="117" class="mono sep">__</text>
+      <g class="blk z3"><rect x="682" y="80" width="110" height="56" rx="6"/><text x="737" y="117" class="mono"><tspan>SET</tspan><tspan class="n1">A</tspan></text></g>
+      <text x="815" y="117" class="mono sep">__</text>
+      <g class="blk z4"><rect x="838" y="80" width="390" height="56" rx="6"/><text x="1033" y="117" class="mono">DAY01_RUN02</text></g>
+      <text x="1271" y="117" class="mono sep">.csv</text>
+
+      
+      <text x="275" y="166" class="zl a">① ID</text>
+      <text x="561" y="166" class="zl b">② Type</text>
+      <text x="737" y="166" class="zl b">③ Setup</text>
+      <text x="1033" y="166" class="zl">④ Order</text>
+      <path d="M561,138 V148 M561,174 V194" class="cn"/>
+      <path d="M722,138 V148 M737,174 V194" class="cn"/>
+      <path d="M786,138 V180 H927 V194" class="cn"/>
+
+      
+      <g class="card"><rect x="486" y="196" width="150" height="86" rx="6" class="bg"/>
+        <g class="ico"><ellipse cx="514" cy="219" rx="11" ry="4"/><path d="M503,219 V237 A11,4 0 0 0 525,237 V219"/></g>
+        <text x="538" y="226" class="t">Types</text><text x="538" y="266" class="v num">41</text></g>
+      <g class="card"><rect x="662" y="196" width="150" height="86" rx="6" class="bg"/>
+        <g class="ico"><ellipse cx="690" cy="219" rx="11" ry="4"/><path d="M679,219 V237 A11,4 0 0 0 701,237 V219"/></g>
+        <text x="714" y="226" class="t">Classes</text><text x="714" y="266" class="v num">47</text></g>
+      <path d="M813,239 H849" class="ar" marker-end="url(#rg-a)"/><text x="831" y="229" class="sm">to</text>
+      <g class="card"><rect x="852" y="196" width="150" height="86" rx="6" class="bg"/>
+        <g class="ico"><ellipse cx="880" cy="219" rx="11" ry="4"/><path d="M869,219 V237 A11,4 0 0 0 891,237 V219"/></g>
+        <text x="904" y="226" class="t">Codes</text><text x="904" y="266" class="v num">145</text></g>
+      <path d="M1003,239 H1039" class="ar" marker-end="url(#rg-a)"/><text x="1021" y="229" class="sm">to</text>
+      <g class="card pa"><rect x="1042" y="196" width="150" height="86" rx="6" class="bg"/>
+        <g class="ico"><path d="M1060,212 H1074 L1082,220 V242 H1060 Z M1074,212 V220 H1082"/></g>
+        <text x="1094" y="226" class="t">References</text><text x="1094" y="266" class="v num">112</text></g>
+      <path d="M486,292 V300 H1192 V292" class="brk"/>
+      <text x="839" y="322" class="note">Data dictionary · Nov 2026</text>
+
+      
+      <g class="ppl">
+        <path d="M63 459H47V376H109L118 385M80 471H63V389H124L134 399"/>
+        <g class="me"><path d="M80 402H130L149 421V481H80Z M130 402V421H149 M94 434H135 M94 448H135 M94 462H119"/></g>
+      </g>
+      <text x="98" y="500" class="pl">Engineering</text>
+      <text x="98" y="522" class="pl b">Work logs</text>
+      <path d="M190,446 H228" class="ar" marker-end="url(#rg-a)"/>
+
+      <g class="fold"><rect x="232" y="340" width="96" height="20" rx="5"/><rect x="232" y="352" width="264" height="248" rx="8"/></g>
+      <text x="250" y="384" class="ft">My files</text>
+      <g class="chip rg"><rect x="250" y="398" width="228" height="42" rx="5"/><text x="266" y="425" class="nm">New terms</text><text x="466" y="425" class="ds">Propose</text></g>
+      <g class="chip on"><rect x="250" y="448" width="228" height="42" rx="5"/><text x="266" y="475" class="nm">Test data</text><text x="466" y="475" class="ds">Delivery</text></g>
+      <g class="chip dim"><rect x="250" y="498" width="228" height="42" rx="5"/><text x="266" y="525" class="nm">Work files</text><text x="466" y="525" class="ds">Skip</text></g>
+      <g class="chip dim"><rect x="250" y="548" width="228" height="42" rx="5"/><text x="266" y="575" class="nm">Drafts</text><text x="466" y="575" class="ds">Skip</text></g>
+
+      
+      <path d="M479,419 H532" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st"><rect x="536" y="394" width="100" height="52" rx="5"/><text x="586" y="417" class="k">Check</text><text x="586" y="436" class="w">Tool</text></g>
+      <path d="M637,420 H652" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st hu"><rect x="656" y="394" width="100" height="52" rx="5"/><text x="706" y="417" class="k">Review</text><text x="706" y="436" class="w">Lead</text></g>
+      <path d="M757,420 H772" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st"><rect x="776" y="394" width="100" height="52" rx="5"/><text x="826" y="417" class="k">Merge</text><text x="826" y="436" class="w">Tool</text></g>
+      <path d="M877,420 H892" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st hu"><rect x="896" y="394" width="100" height="52" rx="5"/><text x="946" y="417" class="k">Sign</text><text x="946" y="436" class="w">Lead</text></g>
+      <path d="M997,420 H1012" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st"><rect x="1016" y="394" width="100" height="52" rx="5"/><text x="1066" y="417" class="k">Release</text><text x="1066" y="436" class="w">Tool</text></g>
+      <path d="M1066,392 V306" class="ar up" marker-end="url(#rg-a)"/>
+      <text x="1078" y="356" class="sync">Sync versions</text>
+
+      
+      <path d="M479,469 H502 V546 H532" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st"><rect x="536" y="520" width="150" height="52" rx="5"/><text x="611" y="543" class="k">Check</text><text x="611" y="562" class="w">Match file names</text></g>
+      <path d="M687,546 H722" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st"><rect x="726" y="520" width="150" height="52" rx="5"/><text x="801" y="543" class="k">Archive</text><text x="801" y="562" class="w">Review exceptions</text></g>
+      <path d="M877,546 H1146" class="ar" marker-end="url(#rg-a)"/>
+      <g class="db"><path d="M1150,482 A120,12 0 0 1 1390,482 V588 A120,12 0 0 1 1150,588 Z" class="body"/><path d="M1150,482 A120,12 0 0 0 1390,482" class="rim"/>
+        <text x="1270" y="514" class="dt">Archive · read only</text>
+        <text x="1172" y="542" class="dm">Records</text><text x="1368" y="542" class="dr">Raw</text>
+        <text x="1172" y="564" class="dm">Results</text><text x="1368" y="564" class="dr">Link to source</text>
+        <text x="1172" y="586" class="dm">Manifest</text><text x="1368" y="586" class="dr">Hashes</text></g>
+    </svg>
+  </div>
+  <p class="foot">The fictional file name encodes the sample, record type, conditions and sequence.<span class="go" role="link" tabindex="0" data-goto="platform">Research data ›</span></p>
+  <aside class="more">
+    <button class="btn x">Close</button>
+    <h3>File names and dictionary</h3>
+    <h4>Identity</h4><p>LOT_A, W01 and D001 identify a sample lot, wafer and die. All measurements on a chip can share this prefix.</p>
+    <h4>Type</h4><p>TRACE denotes current over time. The type indicates the contents and the extension indicates the file format.</p>
+    <h4>Conditions</h4><p>SETA refers to a set of conditions in the dictionary. Sharing definitions keeps terms consistent across records.</p>
+    <h4>Sequence</h4><p>DAY01_RUN02 means the second run on day one. Run numbers distinguish repeat measurements on the same chip under the same conditions.</p>
+    <h4>Registration</h4><p>Each new entry needs a name, definition and scope. After review it joins the dictionary. Historic definitions stay available.</p>
+  </aside>
+</article>
+
+<section class="slide at" data-key="attr" data-snr="m" data-snr-note="Physical models relate structure to current" data-part="3" data-title="Physical models">
+  <div class="eyebrow"><b>13</b><span>Physical models</span></div>
+  <h2>Chip history and <em>physical models</em></h2>
+  <div class="body">
+    <div class="flow">
+      <div class="in">
+        <div><b>Inference from chip records</b><span>Compare batches for factors that vary with electrical behavior.</span></div>
+        <div><b>Forward modeling</b><span>Predict observable changes and compare them with measurements.</span></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="cand"><b>Hypotheses</b><span>Correlation or cause?</span></div>
+      <div class="arrow">→</div>
+      <div class="gates">
+        <div><i>1</i><b>Evidence</b><span>Find earlier explanations and exceptions</span></div>
+        <div><i>2</i><b>Model tests</b><span>Check against known counterexamples</span></div>
+        <div><i>3</i><b>Independent review</b><span>Recalculate from raw data and check assumptions</span></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="out"><b>Assessment</b><span>State scope, counterexamples and open questions</span></div>
+    </div>
+    <div class="fam">
+      <div class="cap"><b>Governing equations</b>37 finite element models in four families</div>
+      <div class="cols">
+        <div><div class="h"><b>Capacitance and impedance</b><i>18</i></div>
+          <code>∇·[(σ + jωε)∇V] = 0</code>
+          <span>Frequency-domain current conservation describes how a chip and its surroundings respond to varying voltage.</span></div>
+        <div><div class="h"><b>Conductance and blockade</b><i>6</i></div>
+          <code>∇·(σ∇V) = 0</code>
+          <span>Steady-state current conservation relates pore shape and conducting volume to current.</span></div>
+        <div><div class="h"><b>Transport and capture</b><i>9</i></div>
+          <code>∇·(ε∇V) = −ρ<br>∇·(−D∇c − zμc∇V + uc) = 0<br>∇p = η∇²u + ρE</code>
+          <span>Poisson–Nernst–Planck and Stokes equations couple the field, ion distribution and flow.</span></div>
+        <div><div class="h"><b>Membrane mechanics</b><i>4</i></div>
+          <code>∇·σ + f = 0<br>(K + λK<sub>σ</sub>)φ = 0</code>
+          <span>Elastic equilibrium and buckling describe how stress bends or destabilizes the membrane.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="next"><span class="tg">Model scope</span><p>Several factors may explain a current difference. Models predict what each would produce. Measurements help assess which explanations can be distinguished.</p></div>
+  <p class="foot">These model families illustrate the approach. Calibration against measurements from project chips remains incomplete.<span class="go" role="link" tabindex="0" data-goto="tree">Process tree ›</span><span class="go" role="link" tabindex="0" data-goto="counts">Event counts ›</span></p>
+  <aside class="more">
+    <button class="btn x">Close</button>
+    <h3>Models, evidence and attribution</h3>
+    <h4>Forward model</h4><p>Given materials, geometry and boundary conditions, a model predicts an observable quantity. For instance, narrowing a conducting path generally increases resistance, all else equal.</p>
+    <h4>Inverse inference</h4><p>Pore diameter, film thickness or solution properties can produce similar changes in current. A single value rarely identifies the cause.</p>
+    <h4>Symbols</h4><p>In the electrical equations σ denotes conductivity, ε permittivity and V potential. In mechanics σ is stress. In trace analysis it often denotes the standard deviation of noise.</p>
+    <h4>Validation and calibration</h4><p>Checking known limiting cases helps test an implementation. To model a specific device, compare its actual inputs with independent measurements.</p>
+    <h4>Related topics</h4><p><span class="go" role="link" tabindex="0" data-goto="nanopore">Blockade current ›</span><span class="go" role="link" tabindex="0" data-goto="snr">Signal and noise ›</span></p>
+  </aside>
+</section>
+
+<section class="slide tr" data-key="tree" data-snr="m" data-snr-note="Compare results by batch and location" data-part="3" data-title="Process tree and chip map">
+  <div class="eyebrow"><b>14</b><span>Process tree and chip map</span></div>
+  <h2><em>Process tree</em> and chip positions</h2>
+  <div class="body">
+    <div class="left">
+      <div class="cap"><b>Process tree</b>Branches group wafers with similar records. Colors denote batches.</div>
+      <svg id="wt" viewBox="0 0 840 500" role="img" aria-label="Wafer process tree"></svg>
+      <div class="under">
+        <div class="legend" id="wt-legend"></div>
+        <div class="say" id="wt-say">Hover over or select a branch for wafer and batch counts.</div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="cap"><b>Chip positions</b>The map links each chip to its location on the wafer.</div>
+      <div class="paper"><img src="img/positions.svg" alt="Illustrative chip positions"></div>
+      <div class="rows">
+        <div style="grid-template-columns:118px 1fr"><b>Wafer and die</b><span>Each square represents a chip. The circle marks the wafer edge.</span></div>
+        <div style="grid-template-columns:118px 1fr"><b>Position labels</b><span>Labels retain the grid so neighbors remain easy to find after dicing.</span></div>
+        <div style="grid-template-columns:118px 1fr"><b>Sampling sites</b><span>Yellow squares mark sample sites for comparisons across wafers.</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Branches show similarity of records. They do not imply chronology or causality. The position map is illustrative.</p>
+</section>
+
+<section class="slide bp" data-key="counts" data-snr="m" data-snr-note="Interpret counts in light of valid recording time" data-part="3" data-title="Event counts and chip map">
+  <div class="eyebrow"><b>15</b><span>Event counts and chip map</span></div>
+  <h2><em>Event counts</em> and chip map</h2>
+  <div class="body">
+    <div class="calc" id="counts">
+      <div class="cap"><b>Count changes</b>Adjust the sliders to compare three simulated recordings of equal length.</div>
+      <div class="grid">
+        <div class="ins">
+          <label><span><b>A</b>Reference</span><input id="counts-b" type="range" min="0" max="100" step="1"><output id="counts-bv"></output></label>
+          <label><span><b>B</b>Trace B</span><input id="counts-p" type="range" min="0" max="100" step="1"><output id="counts-pv"></output></label>
+          <label><span><b>C</b>Trace C</span><input id="counts-n" type="range" min="0" max="100" step="1"><output id="counts-nv"></output></label>
+          <div class="presets" id="counts-presets">
+            <button class="btn" data-v="15,30,45">Rising</button><button class="btn" data-v="15,45,45">Plateau</button><button class="btn" data-v="30,30,30">Equal</button><button class="btn" data-v="25,10,55">Dip, then rise</button>
+          </div>
+        </div>
+        <div class="gates">
+          <div class="gate"><div class="nm"><b>B vs. A</b>B − A</div><div class="bar"><i id="counts-g1"></i></div><output id="counts-s1"></output></div>
+          <div class="gate"><div class="nm"><b>C vs. B</b>C − B</div><div class="bar"><i id="counts-g2"></i></div><output id="counts-s2"></output></div>
+          <div class="gate"><div class="nm"><b>C vs. A</b>C − A</div><div class="bar"><i id="counts-g3"></i></div><output id="counts-s3"></output></div>
+          <div class="scale"><span>−100 events</span><span>0</span><span>+100 events</span></div>
+        </div>
+        <div class="out">
+          <div class="k">Net change</div>
+          <div class="v" id="counts-s">—</div>
+          <div class="g" id="counts-grade">—</div>
+          <div class="w" id="counts-weak"></div>
+        </div>
+      </div>
+      <p class="hint">The same net change <b>can hide different paths.</b> If C has 30 more events than A, the counts might rise throughout or dip in B before rising. Keep all three counts to tell the difference.</p>
+      <div class="fx"><span>Difference = C − A</span><span>Event rate = count ÷ valid duration</span><i></i><small>The difference alone cannot establish chip quality. Compare rates for unequal durations.</small></div>
+    </div>
+    <div class="board">
+      <div class="cap"><b>Chip map</b>One square per chip</div>
+      <div class="paper"><img src="img/diemap.png" alt="One wafer in the chip dashboard"></div>
+      <div class="lg"><span><i style="background:#2E7D5B"></i>Class 1</span><span><i style="background:#C57A1D"></i>Class 2</span><span><i style="background:#B34430"></i>Class 3</span><span><i class="w"></i>Unclassified</span></div>
+      <div class="mini"><span><b>25</b>wafers</span><span><b>709</b>with data</span><span><b>108</b>classified</span></div>
+    </div>
+  </div>
+  <p class="foot">Left, simulated counts. Right, an independent project snapshot as of Nov 6, 2026. The two displays use separate data.</p>
+</section>
+
+<section class="slide mk" data-key="mask" data-snr="d" data-snr-note="Window area affects capacitance" data-part="3" data-title="Mask layout">
+  <div class="eyebrow"><b>16</b><span>Mask layout</span></div>
+  <h2><em>Mask layout</em> and wafer placement</h2>
+  <div class="body">
+    <div class="figs">
+      <figure class="big"><img src="img/mask_render.jpg" alt="Full wafer layout rendering"><figcaption>Full wafer view · Bright spots show repeated windows</figcaption></figure>
+      
+    </div>
+    <div class="side">
+      <div class="cap"><b>Design cycle</b>Design → Mask → Fabrication → Measurement → Archive</div>
+      <div class="steps">
+        <div><i>1</i><div><b>Inputs</b><span>Wafer specifications define usable area. Die and window geometry determine the repeated pattern.</span></div></div>
+        <div><i>2</i><div><b>Layout</b><span>The platform tiles dies across a circular wafer. Fewer whole dies fit near the edge.</span></div></div>
+        <div><i>3</i><div><b>Mask files</b><span>The layout defines patterns and the specification gives mask requirements. Both refer to one design revision.</span></div></div>
+        <div><i>4</i><div><b>Measurement</b><span>Store data by wafer and die position to compare the finished chips with the layout.</span></div></div>
+      </div>
+      <div class="kpis" style="grid-template-columns:1fr 1fr">
+        <div class="kpi amber"><div class="v">6</div><div class="k">in · Example wafer diameter</div></div>
+        <div class="kpi"><div class="v">1,778</div><div class="k">chips in this layout</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">A photomask carries the pattern for lithography. Explore the full wafer here or see the cross section in <span class="go" role="link" tabindex="0" data-goto="tapeout">Chip fabrication ›</span><span class="go" role="link" tabindex="0" data-goto="tree">Chip positions ›</span></p>
+</section>
+
+<section class="slide op" data-key="aperture" data-part="3" data-title="Optics and custom nanopores">
+  <div class="eyebrow"><b>17</b><span>Optics and custom nanopores</span></div>
+  <h2>Which nanopore <em>fits your experiment?</em></h2>
+  <p class="lede">I'm rxdage. At Porespect I design chips, fabricate pores and check the results by electron microscopy or electrical testing.</p>
+  <div class="body">
+    <figure id="op-figure" data-view="light" aria-live="polite">
+      <div class="illustration">
+        <svg viewBox="0 0 700 440" aria-hidden="true">
+          <defs>
+            <linearGradient id="op-top" x1="0" y1=".1" x2=".83" y2=".92">
+              <stop stop-color="#a2b7cf"/><stop offset=".3" stop-color="#58748c"/><stop offset=".68" stop-color="#334959"/><stop offset="1" stop-color="#536b7d"/>
+            </linearGradient>
+            <linearGradient id="op-left" x1="0" x2="1">
+              <stop stop-color="#3c5267"/><stop offset="1" stop-color="#172637"/>
+            </linearGradient>
+            <linearGradient id="op-right" x1="0" x2="1">
+              <stop stop-color="#0d1826"/><stop offset="1" stop-color="#283e53"/>
+            </linearGradient>
+            <linearGradient id="op-film" x1=".1" y1=".14" x2=".65" y2="1">
+              <stop stop-color="#162534"/><stop offset=".55" stop-color="#34495c"/><stop offset="1" stop-color="#152534"/>
+            </linearGradient>
+            <linearGradient id="op-beam">
+              <stop stop-color="#ffb137" stop-opacity="0"/><stop offset=".25" stop-color="#ffc25e" stop-opacity=".18"/><stop offset=".5" stop-color="#fff6bf" stop-opacity=".93"/><stop offset=".75" stop-color="#ffc25e" stop-opacity=".18"/><stop offset="1" stop-color="#ffb137" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="op-fade" x2="0" y2="1">
+              <stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="white"/><stop offset="1" stop-color="white"/>
+            </linearGradient>
+            <mask id="op-beammask"><rect x="240" y="12" width="220" height="201" fill="url(#op-fade)"/></mask>
+            <radialGradient id="op-glint">
+              <stop stop-color="#fffadf"/><stop offset=".16" stop-color="#ffcf73" stop-opacity=".88"/><stop offset=".5" stop-color="#ffae3b" stop-opacity=".18"/><stop offset="1" stop-color="#ffad38" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="op-ball" cx=".34" cy=".26" r=".73">
+              <stop stop-color="#e5f9ff"/><stop offset=".45" stop-color="#8edbff"/><stop offset="1" stop-color="#2f7fc0"/>
+            </radialGradient>
+            <g id="op-chip" stroke-linejoin="round">
+              <path d="M68 208L350 340L632 208L632 235L350 367L68 235Z" fill="#050b12" transform="translate(0 11)" opacity=".35"/>
+              <path d="M68 208L350 340V366L68 234Z" fill="url(#op-left)" stroke="#3d5369"/>
+              <path d="M350 340L632 208V234L350 366Z" fill="url(#op-right)" stroke="#334354"/>
+              <path d="M68 208L350 76L632 208L350 340Z" fill="url(#op-top)" stroke="#91a5b9" stroke-width="1.6"/>
+              <path d="M159 208L350 119L541 208L350 297Z" fill="url(#op-film)" stroke="#9baebf" stroke-width="1.3"/>
+              <path d="M159 208L350 119L541 208L527 208L350 127L173 208Z" fill="#102031" opacity=".85"/>
+              <path d="M164 210L350 297L536 210" fill="none" stroke="#b5cadb" stroke-width="1.7"/>
+              <ellipse cx="350" cy="208" rx="27" ry="12.6" fill="#07111b" stroke="#ebac4e" stroke-width="3"/>
+              <path d="M325 206Q350 196 375 206" fill="none" stroke="#d89139" opacity=".58" stroke-width="3"/>
+            </g>
+          </defs>
+          <g class="v-light">
+            <use href="#op-chip"/>
+            <ellipse cx="350" cy="208" rx="146" ry="66" fill="url(#op-glint)"/>
+            <g mask="url(#op-beammask)">
+              <path d="M294 12H406L389 208H311Z" fill="url(#op-beam)"/>
+              <path d="M349 12V208M337 12L343 208M362 12L357 208" stroke="#fff2ba" stroke-width="1.4" opacity=".7"/>
+            </g>
+            <ellipse cx="350" cy="208" rx="26" ry="11.5" fill="#ffe0a0" opacity=".65" stroke="#fff2bf" stroke-width="2"/>
+            <ellipse cx="350" cy="207" rx="13" ry="6" fill="#fffae4"/>
+            <g fill="none" stroke="#f2c47b" stroke-width="1.4"><path d="M370 202L484 100H580"/><circle cx="370" cy="202" r="3" fill="#ffe1ae"/></g>
+            <text x="580" y="88" text-anchor="end">Pore</text>
+            <path d="M290 235L184 322H96" fill="none" stroke="#c3d0dc" stroke-width="1.4"/>
+            <circle cx="290" cy="235" r="3" fill="#c3d0dc"/>
+            <text x="96" y="351">Membrane</text>
+          </g>
+          <g class="v-ion">
+            <use href="#op-chip" transform="translate(0 -30)"/>
+            <g stroke="#9fdfff" stroke-width="2" stroke-dasharray="5 7" fill="none">
+              <path d="M250 46Q350 59 350 178V379"/>
+            </g>
+            <path d="M342 373L350 386L358 373" fill="none" stroke="#9fdfff" stroke-width="2.5"/>
+            <g fill="url(#op-ball)">
+              <circle cx="248" cy="46" r="10"/><circle cx="311" cy="71" r="9"/><circle cx="341" cy="112" r="9"/><circle cx="350" cy="165" r="8"/>
+              <circle cx="433" cy="121" r="9"/><circle cx="221" cy="133" r="8"/><circle cx="285" cy="153" r="7"/><circle cx="396" cy="55" r="7"/>
+              <circle cx="350" cy="220" r="7" opacity=".5"/><circle cx="350" cy="279" r="7" opacity=".5"/><circle cx="350" cy="349" r="9"/>
+              <circle cx="447" cy="327" r="9"/><circle cx="282" cy="357" r="8"/><circle cx="497" cy="287" r="7"/><circle cx="209" cy="306" r="7"/>
+            </g>
+            <path d="M444 115L507 63H586M362 351H521" fill="none" stroke="#9fdfff" stroke-width="1.4"/>
+            <text x="586" y="51" text-anchor="end">Ions</text><text x="521" y="379" text-anchor="end">Ionic current</text>
+          </g>
+          <g class="v-multi">
+            <g fill="none" stroke="#7494b2" stroke-dasharray="4 7" stroke-width="1.4">
+              <path d="M350 123L169 208L350 293L531 208Z"/>
+              
+            </g>
+            <use href="#op-chip" transform="translate(175 19) scale(.5)"/>
+            <use href="#op-chip" transform="translate(-6 104) scale(.5)"/>
+            <use href="#op-chip" transform="translate(356 104) scale(.5)"/>
+            <use href="#op-chip" transform="translate(175 189) scale(.5)"/>
+            <g fill="url(#op-glint)">
+              <ellipse cx="350" cy="123" rx="44" ry="20"/><ellipse cx="169" cy="208" rx="44" ry="20"/>
+              <ellipse cx="531" cy="208" rx="44" ry="20"/><ellipse cx="350" cy="293" rx="44" ry="20"/>
+            </g>
+            <path d="M533 203L566 125H648" fill="none" stroke="#ebbd75" stroke-width="1.4"/>
+            <text x="648" y="113" text-anchor="end">One chip</text>
+          </g>
+        </svg>
+        <small>Schematic · Not to scale</small>
+      </div>
+      <figcaption class="v-light"><b>Where should the pore go?</b><span>Even pores with the same diameter can transmit different amounts of light. Moving a pore off the beam center may reduce how much light enters.</span></figcaption>
+      <figcaption class="v-ion"><b>How steady is the current?</b><span>The pore connects solutions across the membrane. Open-pore current and its fluctuations help us judge whether brief molecular signals will stand out.</span></figcaption>
+      <figcaption class="v-multi"><b>How can you compare chips in parallel?</b><span>Each channel connects to a separate chip. Mapping traces back to chips reveals differences within a batch.</span></figcaption>
+    </figure>
+    <div class="choices" role="group" aria-label="Choose a diagram by application">
+      <div class="op-head"><b>Choose an application</b><span>Select to change the diagram</span></div>
+      <button type="button" aria-pressed="true" aria-controls="op-figure" data-scene="light">
+        <i>01</i><b>Optical experiments</b><span>Need a pore aligned with an existing beam? A focused ion beam (FIB) can place it at a chosen site. Electron microscopy checks the position.</span>
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="op-figure" data-scene="ion">
+        <i>02</i><b>Single-molecule sensing</b><span>Looking for brief signals? We can form a pore by controlled breakdown (CBD), then measure conductance and noise to assess its suitability.</span>
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="op-figure" data-scene="multi">
+        <i>03</i><b>Parallel measurements</b><span>Comparing chips on your platform? We can design the chip to fit, fabricate membrane windows using MEMS processes and form pores in parallel.</span>
+      </button>
+    </div>
+  </div>
+  <div class="foot"><span class="go talk" data-goto="end">Discuss your chip design ›</span><span class="go" data-goto="tapeout">Chip fabrication ›</span><span class="go" data-goto="cbd">Parallel pore formation ›</span><span class="go" data-goto="nanopore">Sensing principle ›</span></div>
+</section>
+
+<section class="slide lb" data-key="lab" data-snr="d" data-snr-note="Different instruments capture different aspects of noise" data-part="3" data-title="Automated bench testing">
+  <div class="eyebrow"><b>18</b><span>Automated bench testing</span></div>
+  <h2>Test benches and <em>automated testing</em></h2>
+  <div class="body">
+    <div class="half">
+      <div class="cap"><b>Equipment</b>Each device records a different quantity in the same test.</div>
+      <svg viewBox="0 0 640 532" role="img" aria-label="Instruments and functions">
+        <defs><marker id="lb-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ah"/></marker></defs>
+        <g class="cl"><rect x="196" y="8" width="248" height="78" rx="6"/><text x="320" y="42" class="t">Lab agent</text><text x="320" y="68" class="s">Research · Tasks · Results</text></g>
+        <path d="M320,86 V128" class="ln"/><path d="M68.5,128 H572.5" class="bus"/>
+        <text x="68.5" y="116" class="bt">Interface · Records linked by test</text>
+        <path d="M68.5,128 V156" class="ln"/><circle cx="68.5" cy="128" r="3.4" class="jt"/>
+        <g class="dv"><rect x="9" y="156" width="119" height="150" rx="5"/><g transform="translate(68.5,194) scale(1.25)"><path d="M-17,-10 h34 v20 h-34z" class="ic"/><path d="M-13,2 c4,-14 7,-14 10,0 s6,14 10,0 s3,-8 6,-6" class="ic sg"/></g>
+          <text x="68.5" y="244" class="n">Scope</text><text x="68.5" y="268" class="s">Voltage trace</text><text x="68.5" y="288" class="s">Timing and ripple</text></g>
+        <path d="M194.5,128 V156" class="ln"/><circle cx="194.5" cy="128" r="3.4" class="jt"/>
+        <g class="dv"><rect x="135" y="156" width="119" height="150" rx="5"/><g transform="translate(194.5,194) scale(1.25)"><path d="M-17,-10 h34 v20 h-34z" class="ic"/><path d="M-11,-4 l4,9 l4,-9 M4,-4 v9 M1,-4 h6 M1,5 h6" class="ic sg"/></g>
+          <text x="194.5" y="244" class="n">Source meter</text><text x="194.5" y="268" class="s">Reference</text><text x="194.5" y="288" class="s">Check readings</text></g>
+        <path d="M320.5,128 V156" class="ln"/><circle cx="320.5" cy="128" r="3.4" class="jt"/>
+        <g class="dv"><rect x="261" y="156" width="119" height="150" rx="5"/><g transform="translate(320.5,194) scale(1.25)"><path d="M-10,-10 h20 v20 h-20z" class="ic"/><path d="M-10,-5 h-6 M-10,0 h-6 M-10,5 h-6 M10,-5 h6 M10,0 h6 M10,5 h6" class="ic"/><path d="M-4,-1 l4,5 l5,-8" class="ic sg"/></g>
+          <text x="320.5" y="244" class="n">Dev tools</text><text x="320.5" y="268" class="s">Version and setup</text><text x="320.5" y="288" class="s">Test logs</text></g>
+        <path d="M446.5,128 V156" class="ln"/><circle cx="446.5" cy="128" r="3.4" class="jt"/>
+        <g class="dv"><rect x="387" y="156" width="119" height="150" rx="5"/><g transform="translate(446.5,194) scale(1.25)"><path d="M-18,-8 h36 v16 h-36z" class="ic"/><circle cx="-10" cy="0" r="2.6" class="ic sg"/><path d="M-2,3 h4 l2,-7 l3,10 l2,-6 h5" class="ic sg"/></g>
+          <text x="446.5" y="244" class="n">Spect Alpha</text><text x="446.5" y="268" class="s">Prototype</text><text x="446.5" y="288" class="s">Current trace</text></g>
+        <path d="M572.5,128 V156" class="ln"/><circle cx="572.5" cy="128" r="3.4" class="jt"/>
+        <g class="dv"><rect x="513" y="156" width="119" height="150" rx="5"/><g transform="translate(572.5,194) scale(1.25)"><path d="M-18,0 h6 l3,-8 l5,16 l5,-16 l5,16 l3,-8 h9" class="ic sg"/><path d="M-18,-12 v24 M18,-12 v24" class="ic"/></g>
+          <text x="572.5" y="244" class="n">Test load</text><text x="572.5" y="268" class="s">Known input</text><text x="572.5" y="288" class="s">Repeat trials</text></g>
+        <path d="M162,308 V346" class="ln" marker-end="url(#lb-a)"/><path d="M478,308 V346" class="ln" marker-end="url(#lb-a)"/>
+        <g class="out"><rect x="9" y="348" width="306" height="176" rx="5"/><text x="27" y="386" class="t">Reference readings</text>
+          <text x="27" y="420" class="s">A source meter supplies a reference.</text><text x="27" y="444" class="s">Compare readings across the instrument range.</text>
+          <text x="27" y="492" class="k">A scope tracks voltage over time.</text></g>
+        <g class="out am"><rect x="325" y="348" width="306" height="176" rx="5"/><text x="343" y="386" class="t">Automated testing</text>
+          <text x="343" y="420" class="s">View the same readings in time or frequency.</text><text x="343" y="444" class="s">Software gathers the records.</text>
+          <text x="343" y="492" class="k">Check connections to explain differences.</text></g>
+      </svg>
+    </div>
+    <div class="half">
+      <div class="cap"><b>Test records</b>Link sources, versions, equipment and readings</div>
+      <div class="loop">
+        <div><i>1</i><b>Sources</b><span>Log device, range and target</span></div>
+        <div><i>2</i><b>Versions</b><span>Match software to prototype</span></div>
+        <div><i>3</i><b>Test setup</b><span>Pair device and reference traces</span></div>
+        <div><i>4</i><b>Traces</b><span>Compare repeated runs</span></div>
+      </div>
+      <div class="back">A repeating fluctuation in time appears as a narrow peak in frequency.</div>
+      <div class="one"><div class="v">2<small>views</small></div><p>The waveform shows timing. The spectrum highlights periodic signals.<span class="go" data-goto="noise">Noise spectrum ›</span></p></div>
+      <div class="lessons">
+        <div class="cap"><b>Tips</b></div>
+        <ul>
+          <li><b>Time scale</b><span>A long time span can hide several brief changes in a single pixel.</span></li>
+          <li><b>Versions</b><span>Files can share names. Verify the source before comparing.</span></li>
+          <li><b>Test conditions</b><span>Connections and shielding can affect spectra.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="foot">The diagram groups records by the role of each instrument.<span class="go" role="link" tabindex="0" data-goto="app">Waveform display ›</span></p>
+  <aside class="more">
+    <button class="btn x">Close</button>
+    <h3>Test bench terminology</h3>
+    <h4>Scope</h4><p>An oscilloscope displays voltage over time. Use it to locate abrupt changes or measure the period of a repeating signal.</p>
+    <h4>Source meter</h4><p>A source meter supplies voltage or current and measures the resulting electrical response. It can serve as a reference.</p>
+    <h4>Test load</h4><p>A repeatable electrical response helps separate instrument fluctuations from changes in the sample.</p>
+    <h4>Comparability</h4><p>Sampling time, display bandwidth and connections affect what is visible. Check these conditions before comparing traces.</p>
+  </aside>
+</section>
+
+<section class="slide inf" data-key="infra" data-part="3" data-title="Agent Bus and remote access">
+  <div class="eyebrow"><b>19</b><span>Agent Bus and remote access</span></div>
+  <h2><em>Agent Bus</em> and remote collaboration</h2>
+  <div class="body">
+    <div class="half">
+      <div class="cap"><b>Agent Bus</b>Agents share messages and task records.</div>
+      <svg viewBox="0 0 640 346" role="img" aria-label="Agent Bus diagram">
+        <defs><marker id="if-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ah"/></marker></defs>
+        <g class="pa"><rect x="14" y="8" width="170" height="76" rx="5"/><circle cx="40" cy="34" r="8" class="hd"/><path d="M26,66 c0,-16 28,-16 28,0" class="hd"/>
+          <text x="64" y="38" class="n">Engineer A</text><text x="64" y="62" class="a">Agent A</text></g>
+        <path d="M89,86 V128" class="ln" marker-end="url(#if-a)"/><path d="M109,128 V86" class="ln" marker-end="url(#if-a)"/>
+        <g class="pa"><rect x="198" y="8" width="170" height="76" rx="5"/><circle cx="224" cy="34" r="8" class="hd"/><path d="M210,66 c0,-16 28,-16 28,0" class="hd"/>
+          <text x="248" y="38" class="n">Engineer B</text><text x="248" y="62" class="a">Agent C</text></g>
+        <path d="M273,86 V128" class="ln" marker-end="url(#if-a)"/><path d="M293,128 V86" class="ln" marker-end="url(#if-a)"/>
+        <g class="pa"><rect x="382" y="8" width="170" height="76" rx="5"/><circle cx="408" cy="34" r="8" class="hd"/><path d="M394,66 c0,-16 28,-16 28,0" class="hd"/>
+          <text x="432" y="38" class="n">Engineer C</text><text x="432" y="62" class="a">Agent B</text></g>
+        <path d="M457,86 V128" class="ln" marker-end="url(#if-a)"/><path d="M477,128 V86" class="ln" marker-end="url(#if-a)"/>
+        <text x="564" y="40" class="etc">Others</text><text x="564" y="62" class="etc">Collaboration</text>
+        <text x="120" y="112" class="lb">MCP</text>
+        <g class="bx"><rect x="14" y="130" width="612" height="126" rx="6"/><text x="26" y="150" class="bt">Agent Bus · Collaboration</text></g>
+        <g class="cp"><rect x="26" y="160" width="113" height="84" rx="4"/><text x="82.5" y="186" class="n">Inbox</text><text x="82.5" y="209" class="s">Messages</text><text x="82.5" y="228" class="s">Channels</text></g>
+        <g class="cp"><rect x="145" y="160" width="113" height="84" rx="4"/><text x="201.5" y="186" class="n">Tasks</text><text x="201.5" y="209" class="s">Assign and track</text><text x="201.5" y="228" class="s">Current owner</text></g>
+        <g class="cp"><rect x="264" y="160" width="113" height="84" rx="4"/><text x="320.5" y="186" class="n">Registry</text><text x="320.5" y="209" class="s">Active agents</text><text x="320.5" y="228" class="s">Tools and models</text></g>
+        <g class="cp ap"><rect x="383" y="160" width="113" height="84" rx="4"/><text x="439.5" y="186" class="n">Approvals</text><text x="439.5" y="209" class="s">Pending actions</text><text x="439.5" y="228" class="s">Owner review</text></g>
+        <g class="cp"><rect x="502" y="160" width="113" height="84" rx="4"/><text x="558.5" y="186" class="n">Audit</text><text x="558.5" y="209" class="s">Actions and times</text><text x="558.5" y="228" class="s">Results</text></g>
+        <path d="M429.5,246 V292" class="ln am" marker-end="url(#if-a)"/><path d="M449.5,292 V246" class="ln am" marker-end="url(#if-a)"/>
+        <g class="hm"><rect x="230" y="294" width="396" height="46" rx="5"/><text x="246" y="323" class="n">Dashboard</text><text x="330" y="323" class="s">Task status and actions awaiting review</text></g>
+      </svg>
+      <p>The bus tracks messages, tasks and approvals.</p>
+      <div class="use"><div><b>Messages</b><span>Group by channel to keep task context.</span></div><div><b>Tasks</b><span>Track the owner and link the completed work.</span></div><div><b>Review</b><span>The dashboard lists decisions awaiting a person.</span></div></div>
+      <div class="mini"><span><b>17</b>MCP tools</span><span><b>215</b>tests</span><span><b>3</b>record types</span></div>
+    </div>
+    <div class="half">
+      <div class="cap"><b>Remote access</b>Two sites illustrate four connection types.</div>
+      <svg viewBox="0 0 640 296" role="img" aria-label="Four routes for remote collaboration">
+        <path d="M142,128 L250,44 M390,44 L498,128" class="l1"/>
+        <path d="M142,158 L230,244 M410,244 L498,158" class="l2"/>
+        <path d="M142,143 H498" class="l3"/>
+        <path d="M104,174 L230,268 M410,268 L536,174" class="l4"/>
+        <g class="vps"><rect x="250" y="10" width="140" height="62" rx="5"/><text x="320" y="36" class="n">Node A</text><text x="320" y="57" class="s">Main service</text></g>
+        <g class="vps"><rect x="230" y="224" width="180" height="62" rx="5"/><text x="320" y="250" class="n">Node B</text><text x="320" y="271" class="s">Backup</text></g>
+        <g class="site"><rect x="14" y="112" width="128" height="62" rx="5"/><text x="78" y="139" class="n">Site A</text><text x="78" y="160" class="s">Requester</text></g>
+        <g class="site"><rect x="498" y="112" width="128" height="62" rx="5"/><text x="562" y="139" class="n">Site B</text><text x="562" y="160" class="s">Worker</text></g>
+        <text x="184" y="70" class="t1" text-anchor="end">① Service</text><text x="320" y="134" class="t3">③ Site link</text>
+        <text x="204" y="192" class="t2">② Backup</text><text x="148" y="246" class="t4" text-anchor="end">④ Relay</text>
+      </svg>
+      <div class="lgd"><span><i class="k1"></i>① Service · Main collaboration service</span><span><i class="k2"></i>② Backup · Alternate path</span><span><i class="k3"></i>③ Site link · Connect workspaces</span><span><i class="k4"></i>④ Relay · Forward via another node</span></div>
+      <table>
+        <tr><td>Availability</td><td>Does the service respond?</td></tr>
+        <tr><td>Latency</td><td>Time from request to response</td></tr>
+        <tr><td>Stability</td><td>Connection changes over time</td></tr>
+      </table>
+      <div class="panel"><b>Link status</b><span><i class="on"></i>Service</span><span><i class="on"></i>Backup</span><span><i class="on"></i>Site link</span><span><i></i>Relay</span><small>View availability and latency by route. Service responses, connectivity and task status are logged separately.</small></div>
+    </div>
+  </div>
+  <p class="foot">Left, who handles each task. Right, how the tools connect across sites. Both diagrams are conceptual.</p>
+</section>
+
+<section class="slide end" data-key="end" data-part="4" data-title="Contact">
+  <div class="eyebrow"><b>WIKI</b><span>Solid-state nanopores · Contact</span></div>
+  <div class="end-wrap">
+    <div class="people">
+      <h2>Let's talk about <em>your experiment</em></h2>
+      <p>Still deciding on a pore size? Tell me what you want to measure, the equipment you have and where you need help.</p>
+      <div class="invite">Contact rxdage directly or reach out to Porespect.</div>
+      <div class="direct">
+        <a href="mailto:rxdage@gmail.com"><span>Email</span><strong>rxdage@gmail.com</strong></a>
+        <a href="tel:+8613710042117"><span>Mobile</span><strong>+86 137 1004 2117</strong></a>
+      </div>
+      <a href="https://github.com/rxdage" target="_blank" rel="noopener noreferrer">
+        <b>rxdage</b><span>Pore fabrication, signal analysis and open-source tools</span>
+        <small>github.com/rxdage</small><i aria-hidden="true">↗</i>
+      </a>
+      <a href="https://www.porespect.com/" target="_blank" rel="noopener noreferrer">
+        <b>Porespect</b><span>Custom chips, instruments and research partnerships</span>
+        <small>www.porespect.com</small><i aria-hidden="true">↗</i>
+      </a>
+    </div>
+    <figure>
+      <img src="img/chip.webp" alt="Solid-state nanopore chip with a central membrane window">
+      <figcaption>Nanopore chips<span>Porespect</span></figcaption>
+    </figure>
+  </div>
+  <nav aria-label="Keep reading"><span class="go" data-goto="toc">Topic index ›</span><span class="go" data-goto="aperture">Optics and custom pores ›</span><span class="go" data-goto="cover">Back to cover ›</span></nav>
+</section>
+</div>
+<div id="rail">
+  <div class="where" id="where"></div>
+  <div id="ticks"></div>
+  <div class="ver" title="Solid-state nanopores">WIKI</div>
+  <div class="cnt" id="cnt"></div>
+  <div class="ctl">
+    <button id="b-prev" aria-label="Previous page">‹</button><button id="b-next" aria-label="Next page">›</button>
+    <button id="lang-switch" lang="zh-CN" aria-label="Switch to Chinese">中文</button><button id="b-index" title="Topic index">Index</button><button id="b-more">Details<kbd>D</kbd></button><button id="b-ov">Overview<kbd>O</kbd></button><button id="b-theme">Light<kbd>T</kbd></button>
+  </div>
+</div>
+<script src="js/deck.js"></script>
+<script src="js/cover.js"></script>
+<script src="js/spectra_data.js"></script>
+<script src="js/explode.js"></script>
+<script src="js/noise.js"></script>
+<script src="js/ultra.js"></script>
+<script src="js/decim.js"></script>
+<script src="js/tapeout.js"></script>
+<script src="js/tree_data.js"></script>
+<script src="js/attr.js"></script>
+</body>
+</html>

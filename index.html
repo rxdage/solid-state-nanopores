@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为你的实验定制固态纳米孔 · rxdage 与洞察科技</title>
+<meta name="description" content="了解光学定点制孔、单分子电学检测和多通道实验，结合交互图解选择芯片与检测方法。欢迎联系 rxdage 或洞察科技，讨论纳米孔定制与科研合作。">
+<script>try { if (localStorage.getItem('nanopore-wiki-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) { }</script>
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div id="stage">
+<section class="slide cover" data-key="cover" data-part="0" data-title="为你的实验定制固态纳米孔">
+  <img class="hero" src="img/cover_alpha_explode.jpg" alt="Spect Alpha 拆解渲染">
+  <div class="veil"></div>
+  <div class="eyebrow"><b>WIKI</b><span>固态纳米孔工程　·　2026</span></div>
+  <h1>为你的实验<br><em>定制</em>固态纳米孔</h1>
+  <p class="sub">需要在指定位置开孔，还是想从电流变化中识别单分子事件？<br>我们可以一起评估孔的位置、尺寸和检测方式。</p>
+  <p class="by">rxdage<span>广州洞察科技 · 芯片与检测系统研发</span></p>
+  <div class="links">
+    <span class="go" data-goto="aperture">查看应用场景 ›</span>
+    <span class="go talk" data-goto="end">聊聊实验需求 ›</span>
+    <span class="go" data-goto="toc">查阅 Wiki ›</span>
+  </div>
+  <div class="trace">
+    <canvas id="cv-trace"></canvas>
+    <div class="ax"><span>开孔电流 · 示意</span><span>曲线向下的短暂偏移称为阻断事件。深度表示电流变化，宽度表示持续时间。</span></div>
+  </div>
+</section>
+
+<article class="slide og" data-key="org" data-part="0" data-title="项目关系图">
+  <div class="eyebrow"><b>导读</b><span>项目关系图</span></div>
+  <h2>从你的实验需求到<em>芯片与检测系统</em></h2>
+  <div class="body">
+    <div class="top">
+      <div class="ceo">单分子检测</div>
+      <div class="dept past"><i>应用场景</i><b>实验目标</b><span>你希望测什么？<br>想从数据里看到什么？</span></div>
+      <div class="dept me"><i>核心</i><b>方案设计</b><span>芯片 · 仪器 · 软件</span></div>
+      <div class="dept co"><i>协作</i><b>实验验证</b><span>比较样品与对照<br>判断信号是否来自目标分子</span></div>
+      <div class="dept"><b>项目支持</b></div>
+    </div>
+    <div class="mine">
+      <div class="cols">
+        <div class="col">
+          <h4><b>研发团队</b><em>器件与系统</em></h4>
+          <ul>
+            <li><b>芯片工艺与流片</b><span>流片、造孔与工艺分组比较</span></li>
+            <li><b>软件与算法</b><span>上位机、数据平台、信号算法</span></li>
+            <li><b>实验与测试</b><span>芯片测试、电镜量测、样品实验</span></li>
+            <li><b>DNA 测序</b><span>核酸信号与序列分析</span></li>
+          </ul>
+          <p class="nt">工程师通过智能体共享任务和记录。<span class="go" data-goto="harness">Agent 协作 ›</span></p>
+        </div>
+        <div class="col">
+          <h4><b>工程协作</b><em>制造与设计</em></h4>
+          <ul>
+            <li><b>晶圆制造</b><span>流片服务与工艺验证</span></li>
+            <li><b>工业设计与结构</b><span>仪器外观与结构件</span></li>
+            <li><b>电路与固件</b><span>仪器硬件与嵌入式</span></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4><b>外部协作</b><em>供应与研究</em></h4>
+          <ul>
+            <li><b>供应商</b><span>20 余家</span></li>
+            <li><b>合作科研机构</b><span>2 家</span></li>
+            <li><b>科研项目</b><span>器件设计、仿真与测量</span></li>
+            <li><b>成果与检验</b><span>技术文档与产品检测</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="proj">
+        <h4><b>相关条目</b><em>按项目查阅</em></h4>
+        <div class="ps">
+          <div data-goto="timeline"><i>1</i><b>单分子检测仪</b><span>单通道仪器<br>多通道平台研发中</span></div>
+          <div data-goto="tapeout"><i>2</i><b>固态纳米孔芯片</b><span>晶圆加工<br>悬空薄膜</span></div>
+          <div data-goto="cbd"><i>3</i><b>阵列打孔机</b><span>介电击穿<br>并行造孔</span></div>
+          <div data-goto="noise"><i>4</i><b>上位机与信号</b><span>采集分析软件<br>噪声频谱</span></div>
+          <div data-goto="harness"><i>5</i><b>Agent 研发工具</b><span>五层 17 个工具<br>数据治理与归因</span></div>
+          <div data-goto="aperture"><i>6</i><b>光学应用</b><span>纳米孔定制<br>制备与表征</span></div>
+          <div data-goto="snr"><i>7</i><b>信号分析</b><span>阻断事件<br>基线与噪声</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">已有实验平台，只缺一颗合适的芯片？<span class="go" data-goto="aperture">看看纳米孔怎么定制 ›</span></p>
+</article>
+
+<section class="slide toc" data-key="toc" data-part="0" data-title="条目索引">
+  <div class="eyebrow"><b>索引</b><span>三个主题 · 19 个条目</span></div>
+  <h2>从你关心的<em>实验问题</em>开始</h2>
+  <div class="body">
+    <div class="tier">
+      <div class="hd"><div class="no">一</div><h3>器件原理</h3></div>
+      <div class="tx"><b>怎样搭建单分子检测系统？</b><p>看看芯片、流道池和检测仪怎样配合，把分子通过纳米孔的瞬间记录下来。</p></div>
+      <ul>
+        <li data-goto="nanopore"><i data-pg="nanopore"></i>固态纳米孔与阻断电流</li>
+        <li data-goto="timeline"><i data-pg="timeline"></i>产品沿革</li>
+        <li data-goto="tapeout"><i data-pg="tapeout"></i>芯片流片与悬空窗口</li>
+        <li data-goto="cbd"><i data-pg="cbd"></i>介电击穿与阵列打孔机</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="hd"><div class="no">二</div><h3>信号质量</h3></div>
+      <div class="tx"><b>微弱信号被噪声淹没了？</b><p>放大波形看短暂的阻断事件，再对照频谱，排查可能的干扰来源。</p></div>
+      <ul>
+        <li data-goto="snr"><i data-pg="snr"></i>信号与噪声</li>
+        <li data-goto="noise"><i data-pg="noise"></i>噪声频谱与仪器部件</li>
+        <li data-goto="ultra"><i data-pg="ultra"></i>Spect Ultra 与流道池</li>
+        <li data-goto="app"><i data-pg="app"></i>PoreXspectApp 与波形显示</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="hd"><div class="no">三</div><h3>研发工具</h3></div>
+      <div class="tx"><b>换一批芯片，结果为什么变了？</b><p>把同一颗芯片的工艺、测试和分析记录放在一起，比较不同批次的差异。</p></div>
+      <ul>
+        <li data-goto="harness"><i data-pg="harness"></i>研发工具总览</li>
+        <li data-goto="route"><i data-pg="route"></i>多 Agent 文档复核</li>
+        <li data-goto="platform"><i data-pg="platform"></i>研发数据平台</li>
+        <li data-goto="registry"><i data-pg="registry"></i>实验文件与编码注册</li>
+        <li data-goto="attr"><i data-pg="attr"></i>物理模型与归因</li>
+        <li data-goto="tree"><i data-pg="tree"></i>工艺树与芯片定位</li>
+        <li data-goto="counts"><i data-pg="counts"></i>事件计数与芯片看板</li>
+        <li data-goto="mask"><i data-pg="mask"></i>光罩版图平台</li>
+        <li data-goto="aperture"><i data-pg="aperture"></i>光学应用与纳米孔定制</li>
+        <li data-goto="lab"><i data-pg="lab"></i>仪器台架与自动化测试</li>
+        <li data-goto="infra"><i data-pg="infra"></i>Agent Bus 与远程接入</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide np" data-key="nanopore" data-snr="nd" data-snr-note="阻断深度 ΔI 与基线噪声 σ" data-part="1" data-title="固态纳米孔与阻断电流">
+  <div class="eyebrow"><b>01</b><span>固态纳米孔与阻断电流</span></div>
+  <h2>单个分子经过时，<em>电流会怎样变化？</em></h2>
+  <div class="body">
+    <div class="fig">
+      <div class="cap"><b>原理</b>固态纳米孔是固体薄膜上的纳米级通孔。离子通过孔道形成电流。</div>
+      <svg viewBox="0 0 720 470" role="img" aria-label="纳米孔传感原理示意">
+        <text x="40" y="34" class="t3">顺侧 cis（−）</text>
+        <text x="40" y="196" class="t3">反侧 trans（＋）</text>
+        <rect x="40" y="96" width="290" height="22" class="mem"/><rect x="390" y="96" width="290" height="22" class="mem"/>
+        <text x="680" y="88" text-anchor="end" class="t3">氮化硅薄膜</text>
+        <path d="M360,18 C338,40 384,58 360,80 C340,98 378,112 360,132 C344,150 380,166 362,190" class="mol"/>
+        <g class="ion"><circle cx="300" cy="50" r="4"/><circle cx="420" cy="62" r="4"/><circle cx="332" cy="168" r="4"/><circle cx="402" cy="180" r="4"/><circle cx="270" cy="72" r="4"/><circle cx="448" cy="36" r="4"/></g>
+        <line x1="330" y1="134" x2="390" y2="134" class="dim"/><line x1="330" y1="128" x2="330" y2="140" class="dim"/><line x1="390" y1="128" x2="390" y2="140" class="dim"/>
+        <text x="404" y="158" class="t2 am">纳米孔</text>
+        <text x="40" y="262" class="t3">电流随时间的变化 · 图中水平线为开孔基线</text>
+        <path d="M40,300 h40 l6,-4 l6,7 l7,-6 l7,5 l8,-4 l7,6 l8,-5 l8,3 l8,-4 l8,5 l8,-3 l8,4 l8,-5 l8,4 l8,-3 l8,3 l6,-2 l6,3 v72 l8,-4 l8,5 l8,-4 l8,5 l8,-3 l8,4 l8,-5 l8,4 l8,-3 l6,2 v-73 l8,3 l8,-5 l8,4 l8,-4 l8,5 l8,-3 l8,4 l8,-5 l8,4 l8,-3 l8,4 l8,-5 l8,3 l8,-4 l8,5 l8,-3 l8,3 l8,-4 l6,3 h30" class="trace"/>
+        <path d="M213 377V394 M291 377V394 M296 375H455" class="dim" opacity=".62" stroke-dasharray="4 4" fill="none"/><line x1="462" y1="302" x2="462" y2="375" class="dim am"/><line x1="456" y1="302" x2="468" y2="302" class="dim am"/><line x1="456" y1="375" x2="468" y2="375" class="dim am"/>
+        <text x="476" y="334" class="t2 am">阻断深度 ΔI</text><text x="476" y="358" class="t3 am">相对基线的电流变化</text>
+        <line x1="213" y1="400" x2="291" y2="400" class="dim"/><line x1="213" y1="394" x2="213" y2="406" class="dim"/><line x1="291" y1="394" x2="291" y2="406" class="dim"/>
+        <text x="252" y="426" text-anchor="middle" class="t2">驻留时间</text>
+        <text x="40" y="452" class="t3">不同形状、取向和运动速度都可能改变波形。</text>
+      </svg>
+    </div>
+    <div class="hw">
+      <div class="cap"><b>测试硬件</b>芯片分隔两个液腔，检测仪记录经过纳米孔的离子电流。</div>
+      <div class="tiles">
+        <div class="stagebox"><img src="img/chip.webp" alt="固态纳米孔芯片渲染"><div class="lab">① 固态纳米孔芯片<small>氮化硅悬空膜</small></div></div>
+        <div class="stagebox"><img src="img/cell_old_explode.webp" alt="流道池拆解渲染"><div class="lab">② 流道池<small>固定芯片并容纳溶液</small></div></div>
+        <div class="stagebox"><img src="img/alpha.webp" alt="Spect Alpha 外观渲染"><div class="lab">③ 单分子检测仪<small>Spect Alpha</small></div></div>
+      </div>
+      <svg class="sch" viewBox="0 0 810 196" role="img" aria-label="芯片、流道池、单分子检测仪与上位机的连接示意">
+        <defs><marker id="np-a" viewBox="0 0 6 6" refX="5.4" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L6,3 L0,6z" class="ah"/></marker></defs>
+        
+        <rect x="20" y="52" width="118" height="112" rx="3" class="acr"/><rect x="152" y="52" width="118" height="112" rx="3" class="acr"/>
+        <rect x="44" y="84" width="94" height="52" class="liq"/><rect x="152" y="84" width="94" height="52" class="liq"/>
+        <rect x="138" y="74" width="5" height="72" class="gk"/><rect x="147" y="74" width="5" height="72" class="gk"/>
+        <rect x="143" y="62" width="4" height="46" class="chipb"/><rect x="143" y="112" width="4" height="46" class="chipb"/>
+        <line x1="92" y1="30" x2="92" y2="118" class="elec"/><line x1="198" y1="30" x2="198" y2="118" class="elec"/>
+        <rect x="84" y="44" width="16" height="12" rx="2" class="plug"/><rect x="190" y="44" width="16" height="12" rx="2" class="plug"/>
+        <circle cx="145" cy="110" r="9" class="ring"/>
+        <text x="145" y="184" text-anchor="middle" class="s2 am">① 芯片与纳米孔</text>
+        <text x="58" y="158" text-anchor="middle" class="s3">顺侧液腔</text><text x="232" y="158" text-anchor="middle" class="s3">反侧液腔</text>
+        <text x="20" y="18" class="s2">② 流道池</text><text x="104" y="18" class="s3">电极分别接触两侧溶液</text>
+        
+        <polyline points="92,30 92,24 330,24 330,62 352,62" class="wire" marker-end="url(#np-a)"/>
+        <polyline points="198,30 198,36 310,36 310,128 352,128" class="wire"/>
+        
+        <rect x="340" y="40" width="300" height="124" rx="4" class="box"/>
+        <text x="352" y="184" class="s2">③ 单分子检测仪</text><text x="474" y="184" class="s3">USB 连接</text>
+        <rect x="354" y="46" width="84" height="34" rx="2" class="blk"/><text x="396" y="68" text-anchor="middle" class="s2">偏置</text>
+        <rect x="354" y="110" width="84" height="38" rx="2" class="blk hi"/><text x="396" y="127" text-anchor="middle" class="s2">前放</text><text x="396" y="143" text-anchor="middle" class="s3">电流 → 电压</text>
+        <rect x="456" y="110" width="76" height="38" rx="2" class="blk"/><text x="494" y="127" text-anchor="middle" class="s2">ADC</text><text x="494" y="143" text-anchor="middle" class="s3">数字化</text>
+        <rect x="550" y="110" width="78" height="38" rx="2" class="blk"/><text x="589" y="127" text-anchor="middle" class="s2">FPGA</text><text x="589" y="143" text-anchor="middle" class="s3">USB</text>
+        <line x1="438" y1="129" x2="456" y2="129" class="wire" marker-end="url(#np-a)"/><line x1="532" y1="129" x2="550" y2="129" class="wire" marker-end="url(#np-a)"/>
+        
+        <line x1="640" y1="129" x2="672" y2="129" class="wire" marker-end="url(#np-a)"/>
+        <rect x="672" y="60" width="126" height="104" rx="4" class="box"/>
+        <path d="M684,96 h20 l4,-3 l4,5 l4,-4 l4,3 v26 l4,-3 l4,4 l4,-3 v-25 l4,3 l4,-4 l4,4 l4,-3 l4,3 h18" class="tr"/>
+        <text x="735" y="148" text-anchor="middle" class="s3">显示与事件分析</text>
+        <text x="672" y="184" class="s2">④ 上位机</text>
+      </svg>
+    </div>
+    <div class="apps">
+      <div class="cap"><b>研究对象</b>不同尺度的对象会产生不同的电流变化。以下为研究方向。</div>
+      <div class="bands">
+        <div><i>分子</i><b>小分子</b><span>分子与孔壁相互作用产生的电流波动</span></div>
+        <div><i>链状</i><b>核酸与肽段</b><span>单链与折叠链在孔内占据的空间不同</span></div>
+        <div><i>构象</i><b>蛋白与复合物</b><span>比较不同形状和取向下的阻断分布</span></div>
+        <div><i>颗粒</i><b>纳米颗粒</b><span>研究颗粒通过时的脉冲幅度和频次</span></div>
+      </div>
+    </div>
+    <div class="adv">
+      <div class="cap"><b>器件特点</b>固态薄膜与电学读出</div>
+      <ul>
+        <li><b>几何尺寸</b>孔径和膜厚都会影响开孔电流</li>
+        <li><b>固态薄膜</b>薄膜边缘由硅框支撑，中部悬空</li>
+        <li><b>半导体工艺</b>同一片晶圆上可以排列许多芯片</li>
+        <li><b>电学读出</b>可直接记录离子电流的变化</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="more">
+    <button class="btn x">关闭</button>
+    <h3>如何读懂阻断事件</h3>
+    <h4>开孔电流</h4><p>图中分子远离孔口时，离子通过孔道产生相对稳定的电流。这段电流的平均水平可作为基线。</p>
+    <h4>阻断深度 ΔI</h4><p>图中电流从基线向下偏移。基线和事件平台之间的差值表示阻断深度。想象把一条长链折叠起来，两段同时进入孔口时，占据的空间可能更大。</p>
+    <h4>驻留时间</h4><p>沿横轴从电流偏离基线读到恢复的位置，这段时间给出事件持续时间。采集带宽也会影响短事件呈现的形状。</p>
+    <h4>一次下陷意味着什么</h4><p>分子进入孔口后退回、在孔壁短暂停留或穿过孔道，都可能引起电流变化。单次波形通常不足以确认分子的身份或去向。</p>
+    <h4>相关条目</h4><p><span class="go" role="link" tabindex="0" data-goto="snr">信号与噪声 ›</span><span class="go" role="link" tabindex="0" data-goto="app">波形显示 ›</span></p>
+  <h4>延伸阅读</h4><p><a href="https://pubs.rsc.org/en/content/articlehtml/2013/cs/c2cs35286a" target="_blank" rel="noopener noreferrer" class="ref">固态纳米孔传感综述 · Miles 等 ↗</a></p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2998632/" target="_blank" rel="noopener noreferrer" class="ref">阻断与穿孔的区别 ↗</a></p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12582014/" target="_blank" rel="noopener noreferrer" class="ref">链的折叠与阻断信号 ↗</a></p></aside>
+</section>
+
+<section class="slide tl" data-key="timeline" data-part="1" data-title="产品沿革">
+  <div class="eyebrow"><b>02</b><span>产品沿革</span></div>
+  <h2><em>产品沿革</em>与研发时间轴</h2>
+  <div class="solved">
+    <div><i>1</i><b>介电击穿造孔</b><span>由单个孔的电学观察扩展到多通道设备。</span></div>
+    <div><i>2</i><b>PoreOne 芯片</b><span>以基线工艺为参照，比较不同批次的薄膜与窗口。</span></div>
+    <div><i>3</i><b>单分子检测仪</b><span>从原型机、单通道 Spect Alpha 到多通道 Spect Ultra。</span></div>
+  </div>
+  <div class="body">
+    <div class="board">
+      <div class="zoom"><span>2026 年 6–11 月 · 右侧时间轴按月展开</span></div>
+      <div class="lane"><div class="ln">产品与仪器</div><div class="track">
+        <i class="ev" style="--x:13%"><b>Spect Beta</b>单通道原型机</i>
+        <i class="ev" style="--x:30.9%"><b>Spect Alpha 单通道</b>量产机型</i>
+        <i class="ev g r" style="--x:85.6%"><b>Spect Alpha 第二代</b>信号质量与兼容性研究</i>
+        <i class="ev g dn r" style="--x:100%"><b>Spect Ultra · 研发中</b>32 / 96 通道平台</i>
+      </div></div>
+      <div class="lane"><div class="ln">芯片与打孔</div><div class="track">
+        <i class="ev" style="--x:3.3%"><b>CBD 原型机</b>溶液中介电击穿造孔</i>
+        <i class="ev" style="--x:22.8%"><b>阵列打孔机</b>早期机型 · 32 通道</i>
+        <i class="ev dn" style="--x:29.3%"><b>PoreOne 芯片</b>固态纳米孔器件</i>
+        <i class="ev g" style="--x:61.6%"><b>第二代流道池与打孔机</b>2026 年 7 月投用</i>
+        <i class="ev g dn" style="--x:74%"><b>光学应用</b>纳米孔设计与制备</i>
+      </div></div>
+      <div class="lane"><div class="ln">软件与信号</div><div class="track">
+        <i class="ev" style="--x:35.8%"><b>PoreXspectApp</b>实时事件分析与统计</i>
+        <i class="ev g dn r" style="--x:80.8%"><b>电磁兼容性研究</b>干扰频谱分析</i>
+        <i class="ev g dn r" style="--x:96.4%"><b>自动化台架</b>示波器与样机联合测量</i>
+        <i class="ev g r" style="--x:97%"><b>波形处理与记录</b>固件与采集软件</i>
+      </div></div>
+      <div class="lane"><div class="ln">研发工具</div><div class="track">
+        <i class="ev g dn" style="--x:64.5%"><b>总线 · 光罩 · 归因</b>协作工具原型</i>
+        <i class="ev g" style="--x:75%"><b>AI4S 数据治理</b>首批归档 1,592 个文件</i>
+        <i class="ev g dn r" style="--x:96.5%"><b>电镜计量 · 渲染管线</b>9–10 月</i>
+      </div></div>
+      <div class="axis"><div class="ln"></div><div class="track">
+        <span style="--x:0%">2023.10</span><span style="--x:13%">2024.06</span><span style="--x:24.4%">2025.01</span><span style="--x:35.8%">2025.08</span>
+        <span class="g" style="--x:52%">6 月</span><span class="g" style="--x:61.6%">7 月</span><span class="g" style="--x:71.2%">8 月</span><span class="g" style="--x:80.8%">9 月</span><span class="g" style="--x:90.4%">10 月</span><span class="g r" style="--x:100%">11 月</span>
+      </div></div>
+    </div>
+  </div>
+  <div class="lev">
+    <b>项目统计</b>
+    <div><em>155 天</em>17 个研发工具、599 次提交、796 个测试函数</div>
+    <div><em>4 类</em>仪器、芯片、软件和研发工具</div>
+    <div><em>协作</em>工程师与智能体共同研发</div>
+  </div>
+  <p class="foot">时间轴标示各项目的大致阶段。统计截至 2026 年 11 月，Spect Ultra 处于研发阶段。<span class="go" role="link" tabindex="0" data-goto="harness">研发工具总览 ›</span></p>
+</section>
+
+<section class="slide tp" data-key="tapeout" data-snr="nd" data-snr-note="窗口和薄膜影响芯片电容及信号" data-part="1" data-title="芯片流片与悬空窗口">
+  <div class="eyebrow"><b>03</b><span>芯片流片与悬空窗口</span></div>
+  <h2>芯片流片与<em>悬空窗口</em></h2>
+  <p class="lede">硅框支撑薄膜，窗口使膜的两面都能接触溶液。</p>
+  <div class="body" id="tp">
+    <svg id="tp-flow" viewBox="0 0 1416 114" role="img" aria-label="十二幅剖面图"></svg>
+    <div class="row">
+      <div class="figs">
+        <div class="pair">
+          <figure><svg id="tp-xs" viewBox="0 0 600 352" role="img" aria-label="二维剖面示意"></svg><figcaption>二维剖面</figcaption></figure>
+          <figure><svg id="tp-3d" viewBox="0 0 600 352" role="img" aria-label="三维示意"></svg><figcaption>三维剖视 · 沿窗口中线</figcaption></figure>
+        </div>
+        <div class="capline"><span id="tp-cap"></span><span class="nav"><button class="btn" id="tp-prev" aria-label="上一步">‹</button><button class="btn" id="tp-next" aria-label="下一步">›</button></span></div>
+      </div>
+      <div class="info" id="tp-info"></div>
+    </div>
+  </div>
+  <div class="flowx" id="tp-flowx" hidden></div>
+  <p class="foot">选择上方环节可同时查看剖面与立体图。图示不按比例。<span class="go" data-flowx>记录示例 ›</span><span class="go" role="link" tabindex="0" data-goto="tree">工艺树 ›</span><span class="go" role="link" tabindex="0" data-goto="platform">研发数据平台 ›</span></p>
+  <aside class="more">
+    <button class="btn x">关闭</button>
+    <h3>从晶圆到芯片</h3>
+    <h4>晶圆、芯片与窗口</h4><p>一片晶圆上可以重复排列许多芯片。分割后，每颗芯片保留一圈支撑结构和中央的薄膜窗口。</p>
+    <h4>窗口与纳米孔</h4><p>窗口是硅框围出的悬空区域。纳米孔位于这片薄膜上。两者的尺度相差很大，图中放大了纳米孔以便看清。</p>
+    <h4>二维剖面与三维剖视</h4><p>左图显示材料层次和厚度方向，右图显示窗口边界与硅框的空间关系。两幅图随同一环节变化。</p>
+    <h4>流片记录</h4><p>膜厚等记录通常与晶圆有关，单孔电学记录则对应某颗芯片。关联两类记录需要保留芯片在晶圆上的位置。</p>
+    <h4>相关条目</h4><p><span class="go" role="link" tabindex="0" data-goto="mask">光罩版图 ›</span><span class="go" role="link" tabindex="0" data-goto="tree">工艺树与芯片定位 ›</span></p>
+  </aside>
+</section>
+
+<section class="slide cbd" data-key="cbd" data-snr="nd" data-snr-note="孔道几何与表面状态都会影响电流" data-part="1" data-title="介电击穿与阵列打孔机">
+  <div class="eyebrow"><b>04</b><span>介电击穿与阵列打孔机</span></div>
+  <h2>用<em>阵列打孔机</em>为多颗芯片同时制孔</h2>
+  <div class="body">
+    <div class="stagebox">
+      <img src="img/cbd_white_c.webp" alt="96 通道阵列打孔机外观渲染">
+      <div class="lab">96 通道并行打孔机<small>外观渲染 · 上盖打开时可见成排的芯片工位</small></div>
+    </div>
+    <div class="side">
+      <div class="eq">
+        <div><b>薄膜</b><span>芯片上的悬空薄膜分隔两侧溶液。膜的一小块区域发生介电击穿后，可以形成贯通的纳米孔。</span></div>
+        <div><b>打孔机</b><span>打孔机给芯片提供电学连接，并记录成孔前后的电流变化。阵列式设备可以同时容纳多颗芯片。</span></div>
+        <div><b>电解液</b><span>溶液中的离子是电流的载体。溶液和孔壁的相互作用也会影响电流的稳定性。</span></div>
+      </div>
+      <div class="kpis" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="kpi amber"><div class="k">图示机型</div><div class="v">96<small>通道</small></div><div class="s">多颗芯片并行制孔</div></div>
+        <div class="kpi"><div class="k">造孔原理</div><div class="v">CBD<small></small></div><div class="s">受控介电击穿的英文缩写</div></div>
+        <div class="kpi"><div class="k">电学表征</div><div class="v">I–V<small></small></div><div class="s">电流随电压变化的关系</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="more">
+    <button class="btn x">关闭</button>
+    <h3>受控介电击穿</h3>
+    <h4>介电击穿</h4><p>绝缘薄膜在电场作用下可能形成局部导电通路。受控介电击穿（controlled breakdown，CBD）利用这一现象在固态膜中形成纳米孔。</p>
+    <h4>几何孔径与电学孔径</h4><p>电镜照片展示孔口的几何轮廓。电学孔径则是依据导电模型推算出的等效尺寸，受孔形、膜厚和溶液性质等影响。</p>
+    <h4>同一电导下的差异</h4><p>两个孔即使开孔电流相近，基线波动、表面状态和阻断波形也可能不同。孔径只能描述其中一部分性质。</p>
+    <h4>相关条目</h4><p><span class="go" role="link" tabindex="0" data-goto="tapeout">薄膜窗口 ›</span><span class="go" role="link" tabindex="0" data-goto="snr">信号与噪声 ›</span></p>
+  </aside>
+</section>
+
+<section class="slide snr" data-key="snr" data-part="2" data-title="信号与噪声">
+  <div class="eyebrow"><b>05</b><span>信号与噪声</span></div>
+  <h2>阻断信号与<em>基线噪声</em></h2>
+  <div class="body">
+    <div class="scr">
+      <div class="cap"><b>时域指标</b>图中每一项对应电流记录的一种特征。</div>
+      <svg class="tr" viewBox="0 0 660 292" role="img" aria-label="一段电流记录上，各个统计指标量的是什么">
+        <rect x="28" y="84" width="140" height="16" class="band"/>
+        <path d="M28.0,90.2L30.0,93.9L32.0,93.8L34.0,96.0L36.0,91.0L38.0,94.0L40.0,92.1L42.0,88.9L44.0,87.3L46.0,92.8L48.0,95.7L50.0,94.3L52.0,92.9L54.0,92.8L56.0,93.2L58.0,94.6L60.0,95.4L62.0,93.3L64.0,92.5L66.0,94.8L68.0,92.6L70.0,92.2L72.0,89.2L74.0,92.2L76.0,94.5L78.0,92.4L80.0,90.0L82.0,94.2L84.0,90.6L86.0,90.9L88.0,91.1L90.0,88.8L92.0,87.5L94.0,90.4L96.0,93.0L96.0,150.0L103.0,148.8L103.0,93.0L105.0,93.3L107.0,95.7L109.0,92.4L111.0,92.9L113.0,91.4L115.0,90.4L117.0,91.2L119.0,93.0L121.0,91.2L123.0,89.2L125.0,93.1L127.0,93.5L129.0,92.0L131.0,95.5L133.0,93.8L135.0,90.7L137.0,89.6L139.0,93.6L140.0,93.5L140.0,136.0L145.0,136.0L145.0,93.5L147.0,90.6L149.0,90.7L151.0,89.1L153.0,86.9L155.0,90.5L157.0,93.0L159.0,90.1L161.0,91.2L163.0,93.3L165.0,95.4L167.0,93.0L169.0,91.9L171.0,92.9L173.0,94.8L175.0,93.6L177.0,92.7L179.0,94.4L181.0,96.5L183.0,93.3L185.0,95.4L187.0,91.8L189.0,90.3L191.0,94.2L193.0,94.7L195.0,91.5L197.0,72.6L199.0,72.7L201.0,76.5L203.0,78.1L205.0,75.1L207.0,75.6L209.0,77.6L211.0,76.3L213.0,75.0L215.0,74.4L217.0,73.1L219.0,77.0L221.0,74.5L223.0,76.4L225.0,77.6L227.0,76.5L229.0,74.6L231.0,75.4L233.0,74.5L235.0,72.4L236.0,73.2L236.0,126.0L242.0,125.9L242.0,73.2L244.0,76.2L246.0,78.7L248.0,79.4L250.0,76.0L252.0,77.3L254.0,77.3L256.0,73.7L258.0,76.5L260.0,78.5L262.0,77.8L264.0,79.5L266.0,74.8L268.0,77.1L270.0,76.1L270.0,138.0L277.0,139.5L277.0,76.1L279.0,79.0L281.0,75.5L283.0,74.2L285.0,77.4L287.0,79.0L289.0,81.0L291.0,81.9L293.0,76.0L295.0,78.7L297.0,75.6L299.0,79.2L300.0,75.9L300.0,116.0L305.0,117.3L305.0,75.9L307.0,78.3L309.0,78.3L311.0,77.7L313.0,76.0L315.0,73.8L317.0,71.5L319.0,70.1L321.0,70.2L323.0,74.7L325.0,72.4L327.0,73.1L329.0,74.3L331.0,94.5L333.0,91.2L335.0,91.9L337.0,92.0L338.0,92.0L340.0,18.0L362.0,18.0L364.0,92.0L366.0,91.4L368.0,91.9L370.0,88.9L372.0,91.5L374.0,89.9L376.0,90.4L378.0,88.9L380.0,92.0L382.0,93.8L384.0,92.5L386.0,89.6L388.0,93.6L390.0,89.9L392.0,91.5L394.0,89.3L396.0,92.9L398.0,91.6L400.0,92.8L402.0,92.2L404.0,90.5L406.0,90.1L408.0,92.2L410.0,90.7L412.0,87.9L414.0,91.8L416.0,92.3L418.0,92.9L418.0,144.0L424.0,144.8L424.0,92.9L426.0,92.7L428.0,90.9L430.0,89.3L432.0,93.7L434.0,95.0L436.0,90.3L438.0,89.9L440.0,91.0L442.0,88.3L444.0,90.2L446.0,93.9L448.0,92.5L450.0,95.2L452.0,90.3L452.0,158.0L461.0,159.5L461.0,90.3L463.0,89.3L465.0,90.0L467.0,94.0L469.0,91.3L471.0,89.1L473.0,93.5L475.0,90.3L477.0,89.9L479.0,87.6L481.0,89.9L483.0,88.6L485.0,91.4L487.0,94.6L489.0,93.0L491.0,89.5L493.0,93.2L495.0,92.3L497.0,88.8L499.0,90.3L501.0,92.8L503.0,91.0L505.0,90.7L507.0,91.8L509.0,94.4L511.0,96.6L512.0,95.4L512.0,138.0L518.0,136.8L518.0,95.4L520.0,90.5L522.0,89.0L524.0,93.4L526.0,93.4L528.0,94.9L530.0,95.0L532.0,95.3L534.0,91.4L536.0,92.8L538.0,90.5L540.0,88.1L542.0,92.7L544.0,92.8L546.0,91.5L548.0,94.3L550.0,95.6L552.0,94.4L554.0,89.9L556.0,90.2L558.0,93.3L560.0,95.6L560.0,150.0L567.0,150.9L567.0,95.6L569.0,92.5L571.0,95.6L573.0,90.5L575.0,94.5L577.0,91.5L579.0,91.9L581.0,94.6L583.0,92.8L585.0,93.5L587.0,94.4L589.0,95.8L591.0,93.9L593.0,91.4L595.0,90.0L596.0,90.1L596.0,134.0L601.0,133.7L601.0,90.1L603.0,92.4L605.0,94.6L607.0,92.8L609.0,89.8L611.0,92.3L613.0,91.6L615.0,92.9L617.0,94.6L619.0,91.2L621.0,94.2L623.0,95.1L625.0,93.4L627.0,92.2L629.0,91.0L631.0,88.6" class="cur"/>
+        
+        <line x1="34" y1="62" x2="34" y2="84" class="nz"/><text x="40" y="60" class="n">RMS 噪声</text><text x="40" y="44" class="q">短时波动的幅度</text>
+        <path d="M184,92 h8 M184,76 h8 M188,92 V76" class="nz"/><text x="200" y="56" class="n">基线跳变</text><text x="200" y="40" class="q">平均电流突然改变</text>
+        <path d="M644,70 h8 M644,100 h8 M648,70 V100" class="nz"/><text x="638" y="56" text-anchor="end" class="n">基线变化</text><text x="638" y="40" text-anchor="end" class="q">较长时间的漂移</text>
+        <text x="374" y="48" class="n">中断</text><text x="374" y="32" class="q">暂时停止记录</text>
+        
+        <line x1="99.5" y1="178" x2="99.5" y2="186" class="sg"/><line x1="142.5" y1="178" x2="142.5" y2="186" class="sg"/><line x1="239" y1="178" x2="239" y2="186" class="sg"/><line x1="273.5" y1="178" x2="273.5" y2="186" class="sg"/><line x1="302.5" y1="178" x2="302.5" y2="186" class="sg"/><line x1="421" y1="178" x2="421" y2="186" class="sg"/><line x1="456.5" y1="178" x2="456.5" y2="186" class="sg"/><line x1="515" y1="178" x2="515" y2="186" class="sg"/><line x1="563.5" y1="178" x2="563.5" y2="186" class="sg"/><line x1="598.5" y1="178" x2="598.5" y2="186" class="sg"/>
+        <path d="M92,190 V196 H604 V190" class="sg"/><text x="100" y="222" class="s">事件率 E</text><text x="100" y="240" class="q">单位时间内的事件数</text>
+        <rect x="444" y="86" width="26" height="78" class="zoom"/><path d="M470,164 L486,204" class="sg dash"/>
+        <g transform="translate(456,204)"><rect x="0" y="0" width="190" height="84" rx="3" class="inset"/>
+          <text x="10" y="19" class="s">事件形状</text><text x="78" y="19" class="q">阻断深度和时长</text>
+          <path d="M10,34 h36 v32 h48 v-32 h36" class="cur big"/>
+          <path d="M140,34 h8 M140,66 h8 M144,34 V66" class="sg"/><text x="152" y="55" class="s">ΔI</text>
+          <path d="M46,72 v6 M94,72 v6 M46,75 H94" class="sg"/><text x="100" y="80" class="q2">驻留</text>
+        </g>
+      </svg>
+      <div class="two">
+        <div class="sg"><b>事件特征</b><p><span>事件计数</span><span>事件率 E</span><span>事件形状</span><span>孔径 d</span></p></div>
+        <div class="nz"><b>基线特征</b><p><span>基线变化</span><span>记录中断</span><span>基线跳变</span><span>RMS 噪声</span></p></div>
+      </div>
+      <div class="pipe"><span>电流记录</span><i></i><span class="on">提取事件特征</span><i></i><span>比较不同芯片</span><a class="go" data-goto="counts">芯片看板 ›</a></div>
+    </div>
+    <div class="mth">
+      <div class="cap"><b>信号的影响因素</b>孔口附近的环境会影响事件出现的频率与形状。</div>
+      <div class="cards">
+        <figure><svg viewBox="0 0 220 170" role="img" aria-label="浓度差示意"><rect x="10" y="8" width="200" height="66" class="thin"/><rect x="10" y="84" width="200" height="34" class="thick"/><circle cx="73.5" cy="38.1" r="1.8" class="ion"/><circle cx="58.0" cy="51.5" r="1.8" class="ion"/><circle cx="27.2" cy="59.2" r="1.8" class="ion"/><circle cx="201.2" cy="52.2" r="1.8" class="ion"/><circle cx="20.3" cy="46.8" r="1.8" class="ion"/><circle cx="180.4" cy="23.5" r="1.8" class="ion"/><circle cx="164.8" cy="33.4" r="1.8" class="ion"/><circle cx="81.6" cy="92.0" r="1.8" class="ion"/><circle cx="168.6" cy="97.5" r="1.8" class="ion"/><circle cx="17.0" cy="98.8" r="1.8" class="ion"/><circle cx="91.7" cy="100.7" r="1.8" class="ion"/><circle cx="174.8" cy="96.2" r="1.8" class="ion"/><circle cx="149.3" cy="90.0" r="1.8" class="ion"/><circle cx="121.5" cy="100.4" r="1.8" class="ion"/><circle cx="128.9" cy="93.0" r="1.8" class="ion"/><circle cx="59.1" cy="99.4" r="1.8" class="ion"/><circle cx="188.2" cy="110.6" r="1.8" class="ion"/><circle cx="69.9" cy="99.3" r="1.8" class="ion"/><circle cx="49.0" cy="94.5" r="1.8" class="ion"/><circle cx="145.1" cy="110.1" r="1.8" class="ion"/><circle cx="178.0" cy="107.9" r="1.8" class="ion"/><circle cx="199.4" cy="91.6" r="1.8" class="ion"/><circle cx="145.8" cy="106.6" r="1.8" class="ion"/><circle cx="84.3" cy="93.3" r="1.8" class="ion"/><circle cx="154.2" cy="112.3" r="1.8" class="ion"/><circle cx="47.5" cy="100.6" r="1.8" class="ion"/><circle cx="60.4" cy="98.6" r="1.8" class="ion"/><circle cx="22.6" cy="96.4" r="1.8" class="ion"/><circle cx="62.9" cy="113.0" r="1.8" class="ion"/><circle cx="18.4" cy="95.6" r="1.8" class="ion"/><circle cx="162.8" cy="100.4" r="1.8" class="ion"/><circle cx="88.5" cy="103.6" r="1.8" class="ion"/><circle cx="164.6" cy="92.9" r="1.8" class="ion"/><rect x="10" y="74" width="88" height="10" class="mem"/><rect x="122" y="74" width="88" height="10" class="mem"/>
+          <path d="M70,22 C86,40 100,56 108,72 M150,22 C134,40 120,56 112,72 M110,14 V70" class="pull"/>
+          <path d="M110,26 C100,36 120,44 110,54 C102,62 116,70 110,82 C106,90 114,96 110,104" class="mol"/>
+          <text x="16" y="24" class="q2">稀</text><text x="16" y="112" class="q2">浓</text>
+          <line x1="10" y1="128" x2="210" y2="128" class="ax"/><path d="M10,140 h14 v14 h4 v-14 h10 v18 h4 v-18 h8 v12 h4 v-12 h10 v16 h4 v-16 h8 v14 h4 v-14 h10 v18 h4 v-18 h8 v12 h4 v-12 h10 v16 h4 v-16 h8 v14 h4 v-14 h10 v18 h4 v-18 h8 v12 h4 v-12 h12" class="cur "/></svg><figcaption><i>电化学</i><b>浓度差</b><span>两侧离子浓度不同，孔口附近的电场分布可能随之改变。</span></figcaption></figure>
+        <figure><svg viewBox="0 0 220 170" role="img" aria-label="适配体示意"><rect x="10" y="8" width="200" height="110" class="thin"/><rect x="10" y="74" width="88" height="10" class="mem"/><rect x="122" y="74" width="88" height="10" class="mem"/>
+          <circle cx="46" cy="34" r="9" class="tgt"/><path d="M78,22 c10,0 10,12 0,12 c-10,0 -10,12 0,12" class="apt"/><text x="62" y="39" text-anchor="middle" class="q2">＋</text>
+          <path d="M94,34 H104" class="pull"/>
+          <circle cx="110" cy="50" r="9" class="tgt"/><path d="M110,36 c16,0 18,20 4,26 c-8,4 -6,12 -4,20 c2,8 -2,14 0,22" class="apt"/>
+          <text x="16" y="112" class="q2">选择性结合</text>
+          <line x1="10" y1="128" x2="210" y2="128" class="ax"/><path d="M10,140 h34 v8 h10 v12 h18 v-12 h10 v-8 h46 v8 h10 v12 h18 v-12 h10 v-8 h34" class="cur sig"/></svg><figcaption><i>生物</i><b>适配体</b><span>适配体与特定分子结合后，复合物的形状和电荷分布可能改变。</span></figcaption></figure>
+        <figure><svg viewBox="0 0 220 170" role="img" aria-label="特异性修饰示意"><rect x="10" y="8" width="200" height="110" class="thin"/><rect x="10" y="74" width="88" height="10" class="mem"/><rect x="122" y="74" width="88" height="10" class="mem"/>
+          <path d="M30,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M50,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M70,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M88,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M132,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M150,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M170,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/><path d="M190,74 l0,-9 m0,0 l-3,-3 m3,0 l3,-3" class="mod"/>
+          <path d="M98,77 l6,0 m0,0 l3,-3 m0,3 l3,3" class="mod"/><path d="M98,82 l6,0 m0,0 l3,-3 m0,3 l3,3" class="mod"/><path d="M122,77 l-6,0 m0,0 l-3,-3 m0,3 l-3,3" class="mod"/><path d="M122,82 l-6,0 m0,0 l-3,-3 m0,3 l-3,3" class="mod"/>
+          <circle cx="110" cy="62" r="9" class="tgt"/><path d="M110,20 V46" class="pull"/>
+          <text x="16" y="112" class="q2">孔壁与分子</text>
+          <line x1="10" y1="128" x2="210" y2="128" class="ax"/><path d="M10,140 h30 v16 h6 v-16 h34 v16 h62 v-16 h34 v16 h6 v-16 h18" class="cur sig"/><text x="123" y="168" text-anchor="middle" class="q3">短暂相互作用</text></svg><figcaption><i>表面化学</i><b>孔壁性质</b><span>分子与孔壁的相互作用可能延长停留时间。</span></figcaption></figure>
+      </div>
+      <div class="cap" style="margin-top:20px"><b class="bl">噪声的来源</b>可从频率、连接方式和电容三个角度观察。</div>
+      <div class="nzm">
+        <div data-goto="noise"><svg viewBox="0 0 48 32"><path d="M2,26 h8 v-14 h3 v14 h9 v-20 h3 v20 h9 v-9 h3 v9 h9" class="ic"/><path d="M19,3 l9,9 m0,-9 l-9,9" class="ic x"/></svg><b>周期干扰</b><span>周期性波动在频谱中常呈现一组窄峰。</span><i>噪声频谱 ›</i></div>
+        <div data-goto="ultra"><svg viewBox="0 0 48 32"><rect x="3" y="3" width="42" height="26" rx="3" class="ic"/><rect x="11" y="9" width="26" height="14" rx="2" class="ic"/><path d="M20,16 h8" class="ic"/></svg><b>连接结构</b><span>流道池和电极构成检测仪的输入端。</span><i>Ultra 与新流道池 ›</i></div>
+        <div data-goto="noise"><svg viewBox="0 0 48 32"><path d="M4,16 h14 M30,16 h14 M18,5 v22 M30,5 v22" class="ic"/><path d="M38,4 v9 m-4,-4 l4,4 l4,-4" class="ic x"/></svg><b>芯片电容</b><span>电容会把随时间变化的电压耦合到电流读数中。</span><i>电容与噪声 ›</i></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">图中波形为示意。信噪比可用阻断深度 ΔI 与基线噪声标准差 σ 的比值表示。比较时需注明测量带宽。</p>
+</section>
+
+<section class="slide nz" data-key="noise" data-snr="d" data-snr-note="频谱显示基线波动集中在哪些频率" data-part="2" data-title="噪声频谱与仪器部件">
+  <div class="eyebrow"><b>06</b><span>噪声频谱与仪器部件</span></div>
+  <h2>从<em>噪声频谱</em>排查信号干扰</h2>
+  <div class="body" id="nz">
+    <div class="left">
+      <div class="stagebox ex" id="nz-ex">
+        <div class="in" id="nz-in"><img src="img/alpha_explode.webp" alt="Spect Alpha 拆解渲染"><div class="hl" id="nz-hl"></div></div>
+        <div class="lab" id="nz-part">部件索引<small>Spect Alpha · 拆解图</small></div>
+      </div>
+      <svg id="nz-chain" viewBox="0 0 128.4 35" role="img" aria-label="信号链"></svg>
+      <div class="legend"><span><i style="background:var(--fw)"></i>固件</span><span><i style="background:var(--hw)"></i>硬件</span><span><i style="background:var(--sw)"></i>软件</span><span><i style="background:var(--chip)"></i>芯片</span></div>
+    </div>
+    <div class="right">
+      <div class="tabs" id="nz-tabs">
+        <div class="seg"><button data-v="raw" class="on">全频段</button><button data-v="qc">低频段</button></div>
+        <span style="flex:1"></span>
+        <button class="btn on" data-c="before">原始示例</button><button class="btn" data-c="fw">弱化窄峰</button><button class="btn on" data-c="sw">再弱化梳状峰</button>
+      </div>
+      <svg id="nz-spec" viewBox="0 0 136 66" role="img" aria-label="噪声谱"></svg>
+      <p class="src">全部曲线均为合成示意。选择谱峰、信号链方框或部件编号，可互查对应的解释。</p>
+      <div class="info" id="nz-info"></div>
+    </div>
+  </div>
+  <p class="agent"><b>从频率观察干扰</b>细窄的峰表示某一频率附近的波动较强。等间距的峰列称为梳状谱。不同的物理过程也可能形成相近的峰形。<span class="go" data-goto="lab">仪器台架 ›</span></p>
+</section>
+
+<section class="slide ul" data-key="ultra" data-snr="nd" data-snr-note="多通道读出与电学连接" data-part="2" data-title="Spect Ultra 与流道池">
+  <div class="eyebrow"><b>07</b><span>Spect Ultra 与流道池</span><span class="tag">研发中</span></div>
+  <h2><em>Spect Ultra</em> 多通道检测平台与流道池</h2>
+  <div class="body">
+    <figure class="dev">
+      <div class="stagebox" id="ul-dev"><img src="img/frames/ultra/f_47.webp" alt="Spect Ultra U96 拆解渲染"><div class="lab">Spect Ultra U96<small>研发阶段 · 机箱渲染</small></div></div>
+      <figcaption><b>自上而下</b>流道池 → 采集模组 → 主控板 → 机箱</figcaption>
+    </figure>
+    <figure class="cell">
+      <div class="stagebox" id="ul-cell"><img src="img/frames/cell/f_47.webp" alt="新流道池 CELL-I 拆解渲染"><div class="lab">流道池 CELL-I<small>两侧腔体夹持芯片</small></div></div>
+      <figcaption><b>电极连接</b>插接式电极连接流道池和仪器</figcaption>
+    </figure>
+    <div class="txt">
+      <div class="cap"><b>整机</b>Alpha → Ultra</div>
+      <dl>
+        <dt>通道</dt><dd><span>1</span><b>32 / 96 通道设计</b></dd>
+        <dt>结构</dt><dd><span>整机一体</span><b>多个采集模组</b></dd>
+        <dt>记录</dt><dd><b>各通道分别对应一组电流记录</b></dd>
+        <dt>采集</dt><dd><span>单路电流</span><b>多路电流</b></dd>
+        <dt>数据</dt><dd><span>单路波形</span><b>按通道索引</b></dd>
+      </dl>
+      <div class="cap" style="margin-top:20px"><b>流道池</b>第一代 → 新一代</div>
+      <dl>
+        <dt>外形</dt><dd><span>成对平板</span><b>紧凑池体</b></dd>
+        <dt>夹紧</dt><dd><span>螺钉固定</span><b>两半池体夹持</b></dd>
+        <dt>电极</dt><dd><span>独立电极</span><b>插接式电极</b></dd>
+      </dl>
+    </div>
+  </div>
+  <p class="foot">拖动两幅图下方的滑杆，可对照装配和拆解状态。通道数是平台的设计规模，渲染图展示研发阶段的结构。</p>
+</section>
+
+<section class="slide app" data-key="app" data-snr="n" data-snr-note="显示分辨率会改变短事件的可见性" data-part="2" data-title="PoreXspectApp 与波形显示">
+  <div class="eyebrow"><b>08</b><span>PoreXspectApp 与波形显示</span></div>
+  <h2><em>PoreXspectApp</em> 的事件检测与波形显示</h2>
+  <div class="body">
+    <svg class="loop" viewBox="0 0 1416 206" role="img" aria-label="上位机与数据库之间的数据关系">
+      <defs><marker id="ap-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ah"/></marker></defs>
+      
+      <g class="nd"><rect x="1" y="8" width="296" height="124" rx="4"/>
+        <text x="20" y="38" class="k">命名服务</text><text x="20" y="66" class="t">统一记录名称</text>
+        <text x="20" y="92" class="s">芯片、实验类型和条件</text><text x="20" y="112" class="s">分别从字典中选择</text></g>
+      <g class="nd hi"><rect x="373" y="8" width="296" height="124" rx="4"/>
+        <text x="392" y="38" class="k">上位机 · 录制</text><text x="392" y="66" class="t">文件与记录关联</text>
+        <rect x="392" y="78" width="258" height="22" rx="2" class="fn"/><text x="400" y="94" class="m">芯片 · 类型 · 条件 · 时间</text>
+        <text x="392" y="120" class="s">元数据描述这一段记录</text></g>
+      <g class="nd"><rect x="745" y="8" width="296" height="124" rx="4"/>
+        <text x="764" y="38" class="k">研发数据库</text><text x="764" y="66" class="t">按芯片检索</text>
+        <text x="764" y="92" class="s">原始文件与测量记录关联，</text><text x="764" y="112" class="s">入库时检查一致性</text></g>
+      <g class="nd"><rect x="1117" y="8" width="296" height="124" rx="4"/>
+        <text x="1136" y="38" class="k">服务器分析</text><text x="1136" y="66" class="t">统一分析电流记录</text>
+        <text x="1136" y="92" class="s">提取事件与基线特征，</text><text x="1136" y="112" class="s">按芯片汇总</text></g>
+      
+      <line x1="297" y1="70" x2="369" y2="70" class="ln" marker-end="url(#ap-a)"/><text x="333" y="60" text-anchor="middle" class="lb">选项</text>
+      <line x1="669" y1="70" x2="741" y2="70" class="ln" marker-end="url(#ap-a)"/><text x="705" y="60" text-anchor="middle" class="lb">数据</text>
+      <line x1="1041" y1="70" x2="1113" y2="70" class="ln" marker-end="url(#ap-a)"/><text x="1077" y="60" text-anchor="middle" class="lb">取数</text>
+      
+      <path d="M1265,132 V172 H521 V138" class="ln back" marker-end="url(#ap-a)"/>
+      <rect x="640" y="158" width="506" height="28" rx="14" class="pill"/>
+      <text x="893" y="177" text-anchor="middle" class="bk">事件表保存时间位置，选中一条记录可回到相应波形。</text>
+    </svg>
+    <div class="row">
+      <div class="demo" id="dm">
+        <div class="scope"><canvas id="dm-cv"></canvas></div>
+        <div class="ctl">
+          <div class="seg"><button data-m="mm" class="on">每像素列取 首 / 最小 / 最大 / 末</button><button data-m="pick">每 N 点取 1</button></div>
+          <label>缩放<input id="dm-zoom" type="range" min="0" max="3" step="0.05" value="0"></label>
+          <button class="btn" id="dm-next">下一个事件 ›</button><button class="btn on" id="dm-mk">事件回标</button>
+        </div>
+        <div class="stat">
+          <div><div class="v" id="dm-n">—</div><div class="k">窗口内原始点</div></div>
+          <div><div class="v" id="dm-per">—</div><div class="k">每像素列点数</div></div>
+          <div><div class="v" id="dm-draw">—</div><div class="k">实际画出的点</div></div>
+          <div><div class="v" id="dm-vis">—</div><div class="k">看得见 / 窗口内事件</div></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="cap"><b>录制信息</b>文件名称与实验记录相互关联</div>
+        <ul class="pts">
+          <li><b>采集设置</b>量程和滤波设置随记录保存</li>
+          <li><b>电学表征</b>电流与电压的关系反映孔的导电特性</li>
+          <li><b>有效时长</b>事件率的分母只包含有效记录时段</li>
+          <li><b>波形显示与事件检测</b>屏幕像素有限，检测仍可使用完整数据。</li>
+        </ul>
+        <p class="hint">切换到“每 N 点取 1”后，红色三角标记图中遗漏的事件。合成记录共有  <b id="dm-det">—</b>  个事件。<span class="go" data-goto="platform">研发数据平台 ›</span></p>
+      </div>
+    </div>
+  </div>
+  <p class="foot">图中为浏览器生成的模拟波形。调整缩放比例，可观察同一段短脉冲在两种显示方式下的差异。</p>
+  <aside class="more">
+    <button class="btn x">关闭</button>
+    <h3>波形显示中的抽点</h3>
+    <h4>像素与采样点</h4><p>当一段记录包含的采样点远多于屏幕的像素列时，一个像素列需要代表一小段时间。</p>
+    <h4>等间隔抽点</h4><p>只取每组的第一个点时，短暂的脉冲可能恰好落在两个取样位置之间，屏幕上便看不到它。</p>
+    <h4>保留极值</h4><p>每列保留起点、最小值、最大值和终点，能让短暂的偏移仍然可见。一个像素列内多个事件的先后顺序仍需放大查看。</p>
+    <h4>事件回标</h4><p>时间戳或采样点位置将事件表与原始记录联系起来。缩放只改变视图，事件表的内容保持不变。</p>
+    <h4>相关条目</h4><p><span class="go" role="link" tabindex="0" data-goto="snr">事件特征 ›</span><span class="go" role="link" tabindex="0" data-goto="registry">记录名称 ›</span></p>
+  </aside>
+</section>
+
+<section class="slide hn" data-key="harness" data-part="3" data-title="研发工具总览">
+  <div class="eyebrow"><b>09</b><span>研发工具总览</span></div>
+  <h2>研发工具与 <em>Agent 协作</em></h2>
+  <div class="body">
+    <div class="layers">
+      <div class="grp-t">研发应用</div>
+      <div class="ly"><div class="l"><b>L5</b>交付<small>产品展示与项目交付</small></div><div class="chips">
+        <span class="chip">产品渲染管线</span><span class="chip">项目管理界面</span><span class="chip go" data-goto="infra">远程接入安装工具</span></div></div>
+      <div class="ly"><div class="l"><b>L4</b>数据<small>实验记录与分析依据</small></div><div class="chips">
+        <span class="chip go" data-goto="platform">研发数据平台</span><span class="chip go" data-goto="attr">物理模型与归因</span></div></div>
+      <div class="ly"><div class="l"><b>L3</b>计算<small>芯片与仪器的专业计算</small></div><div class="chips">
+        <span class="chip go" data-goto="mask">光罩版图平台</span><span class="chip go" data-goto="lab">仪器工程工具链</span><span class="chip go" data-goto="aperture">纳米孔制备与表征</span><span class="chip">远程无界面仿真</span><span class="chip">器件与薄膜光学仿真</span></div></div>
+      <div class="grp-t" style="margin-top:14px">协作工具</div>
+      <div class="ly own"><div class="l"><b>L2</b>协作<small>任务分配与协作记录</small></div><div class="chips">
+        <span class="chip go" data-goto="infra">Agent Bus 多机总线</span><span class="chip">Skills 技能库</span><span class="chip">协作记录分析</span><span class="chip">模型评估</span></div></div>
+      <div class="ly own"><div class="l"><b>L1</b>通道<small>远程访问与状态监测</small></div><div class="chips">
+        <span class="chip go" data-goto="infra">远程接入与线路面板</span></div></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi amber"><div class="v">17</div><div class="k">个工具 · 5 层</div></div>
+      <div class="kpi"><div class="v">599</div><div class="k">次提交</div></div>
+      <div class="kpi"><div class="v">796</div><div class="k">个测试函数</div></div>
+      <div class="kpi"><div class="v">155</div><div class="k">天 · 截至 2026-11-16</div></div>
+    </div>
+  </div>
+  <div class="xag">
+    <b>文档复核中的角色示例</b>
+    <div class="lanes"><span><i>规范、条款</i>智能体 A</span><span><i>证据、实现</i>智能体 B</span><span><i>数值核对</i>智能体 C</span><span><i>原则、裁决</i>人</span></div>
+    <p>一方起草，另外两方独立复核。检查程序汇总未解决的问题，由复核方和负责人确认是否结束。</p>
+    <span class="go" data-goto="route">多 Agent 文档复核 ›</span>
+  </div>
+  <p class="foot">统计期为 2026 年 6 月 15 日至 11 月 16 日，计入项目中 17 个工具的代码提交和已提交的测试函数。图中列出主要工具，带 › 的条目可展开阅读。</p>
+  <aside class="more">
+    <button class="btn x">关闭</button>
+    <h3>研发中的 Agent 与 Harness</h3>
+    <h4>Agent</h4><p>这里指能读取资料、调用软件工具并根据结果继续处理任务的智能体。在一次复核中，它可以整理证据、运行检查或起草文字。</p>
+    <h4>Harness</h4><p>智能体周围的工具、任务记录和约束共同构成执行环境。例如，程序核对文件摘要，评审记录把某条意见与对应的文档版本相连。</p>
+    <h4>分层读图</h4><p>底层提供通信和任务分派，中间层处理仿真、版图与计量，数据层关联原始记录，最上层展示产品和结论。一项工作可能跨越多层。</p>
+    <h4>例子</h4><p>分析一条异常谱线时，仪器工具留下波形，数据平台保存来源，分析程序生成频谱，复核者据此检查解释是否成立。</p>
+    <h4>相关条目</h4><p><span class="go" role="link" tabindex="0" data-goto="infra">Agent Bus ›</span><span class="go" role="link" tabindex="0" data-goto="lab">仪器台架 ›</span><span class="go" role="link" tabindex="0" data-goto="route">文档复核 ›</span></p>
+  </aside>
+</section>
+
+<section class="slide cr" data-key="route" data-part="3" data-title="多 Agent 文档复核">
+  <div class="eyebrow"><b>10</b><span>多 Agent 文档复核</span></div>
+  <h2>多 Agent 文档复核与<em>停止条件</em></h2>
+  <div class="body">
+    <div class="rt">
+      <div class="cap"><b>路由</b>根据文档类型和任务阶段分配工作。</div>
+      <div class="q3"><span><i>输入</i></span><span>对象<small>文档类型</small></span><span>阶段<small>当前进度</small></span><span>输出<small>结论或修订稿</small></span></div>
+      <div class="lay">
+        <div><b>①</b><strong>流程</strong><span>讨论、起草、独立复核、修订与确认</span></div>
+        <div><b>②</b><strong>角色</strong><span>起草方、复核方与负责人</span></div>
+        <div><b>③</b><strong>方式</strong><span>交互审阅、委派或批量核对</span></div>
+        <div><b>④</b><strong>配置</strong><span>任务所需的模型与工具</span></div>
+      </div>
+      <p class="inv">路由决定使用哪种流程。事实争议需要核对来源，编辑问题则可以直接进入文字修订。</p>
+      <div class="who">
+        <div><i>规范、条款</i><b>智能体 A</b><span>核对规则之间的一致性</span></div>
+        <div><i>证据、实现</i><b>智能体 B</b><span>计数、索引、脚本化核对</span></div>
+        <div><i>数值核对</i><b>智能体 C</b><span>独立复算与措辞检查</span></div>
+        <div><i>原则、裁决</i><b>人</b><span>确定范围、处理争议</span></div>
+      </div>
+      <div class="gates"><i>责任边界</i><span>外发</span><span>签字</span><span>回查</span><small>程序可以记录检查结果，文档负责人决定是否签署和发布。</small></div>
+    </div>
+    <div class="lp">
+      <div class="cap"><b>复核周期</b>每轮记录意见、修订和复查结果。曲线展示两份不同文档的变化。</div>
+      <div class="figs">
+      <svg viewBox="0 0 400 318" role="img" aria-label="收敛环每轮四个阶段">
+        <defs><marker id="cr-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ah"/></marker></defs>
+        <path d="M184,62 H214" class="ln" marker-end="url(#cr-a)"/><path d="M298,100 V152" class="ln" marker-end="url(#cr-a)"/>
+        <path d="M216,190 H186" class="ln" marker-end="url(#cr-a)"/><path d="M100,152 V102" class="ln back" marker-end="url(#cr-a)"/>
+        <text x="108" y="131" class="bk">尚有未决问题</text>
+        <g class="nd"><rect x="14" y="24" width="170" height="76" rx="5"/><text x="28" y="52" class="t"><tspan class="k">A</tspan> 独立审</text><text x="28" y="74" class="s">两方分别审阅</text><text x="28" y="91" class="s">分节记录意见</text></g>
+        <g class="nd"><rect x="216" y="24" width="170" height="76" rx="5"/><text x="230" y="52" class="t"><tspan class="k">B</tspan> 修订</text><text x="230" y="74" class="s">按问题清单修订</text><text x="230" y="91" class="s">保留变更记录</text></g>
+        <g class="nd"><rect x="216" y="154" width="170" height="76" rx="5"/><text x="230" y="182" class="t"><tspan class="k">C</tspan> 交叉验证</text><text x="230" y="204" class="s">由独立复核方查证</text><text x="230" y="221" class="s">记录处理结果</text></g>
+        <g class="nd pg"><rect x="14" y="154" width="170" height="76" rx="5"/><text x="28" y="182" class="t"><tspan class="k">D</tspan> 判定</text><text x="28" y="204" class="s">汇总停止条件</text><text x="28" y="221" class="s">负责人核对未决意见</text></g>
+        <path d="M100,232 V262" class="ln ok" marker-end="url(#cr-a)"/><text x="110" y="252" class="okt">条件满足</text>
+        <g class="stop"><rect x="14" y="264" width="372" height="46" rx="5"/><text x="200" y="284" class="t2">满足条件后，由复核方和负责人确认。</text><text x="200" y="301" class="s2">时间或轮次用尽时，仍需说明未解决的问题。</text></g>
+      </svg>
+      <svg viewBox="0 0 380 322" role="img" aria-label="两件已停止任务的收敛曲线">
+        <text x="120" y="16" class="lg"><tspan class="ka">━</tspan> 分析报告 · 未决实质问题</text><text x="120" y="36" class="lg"><tspan class="kb">━</tspan> 技术规范 · 本轮新增问题</text>
+        <line x1="40" x2="362" y1="246" y2="246" class="gr"/><text x="34" y="250" class="ax" text-anchor="end">0</text><line x1="40" x2="362" y1="204" y2="204" class="gr"/><text x="34" y="208" class="ax" text-anchor="end">5</text><line x1="40" x2="362" y1="162" y2="162" class="gr"/><text x="34" y="166" class="ax" text-anchor="end">10</text><line x1="40" x2="362" y1="120" y2="120" class="gr"/><text x="34" y="124" class="ax" text-anchor="end">15</text><line x1="40" x2="362" y1="78" y2="78" class="gr"/><text x="34" y="82" class="ax" text-anchor="end">20</text><text x="46" y="264" class="ax" text-anchor="middle">1</text><text x="96" y="264" class="ax" text-anchor="middle">2</text><text x="146" y="264" class="ax" text-anchor="middle">3</text><text x="196" y="264" class="ax" text-anchor="middle">4</text><text x="246" y="264" class="ax" text-anchor="middle">5</text><text x="296" y="264" class="ax" text-anchor="middle">6</text><text x="346" y="264" class="ax" text-anchor="middle">7</text><text x="362" y="282" class="ax" text-anchor="end">轮次 →</text><rect x="278" y="224.16" width="86" height="27.840000000000003" rx="4" class="clean"/><text x="321" y="217.16" class="cl" text-anchor="middle">连续两轮无改动</text><polyline points="46,69.6 96,178.8 146,229.2 196,246.0 246,246.0" class="sb"/><polyline points="46,162.0 96,178.8 146,220.8 196,237.6 246,237.6 296,246.0 346,246.0" class="sa"/><circle cx="46" cy="69.6" r="3.6" class="db"/><text x="55" y="74.6" class="vb">21</text><circle cx="96" cy="178.8" r="3.6" class="db"/><circle cx="146" cy="229.2" r="3.6" class="db"/><text x="139" y="244.2" class="vb" text-anchor="end">2</text><circle cx="196" cy="246" r="3.6" class="db"/><circle cx="246" cy="246" r="3.6" class="db"/><circle cx="46" cy="162" r="3.6" class="da"/><text x="53" y="154" class="va">10</text><circle cx="96" cy="178.8" r="3.6" class="da"/><text x="103" y="170.8" class="va">8</text><circle cx="146" cy="220.8" r="3.6" class="da"/><text x="153" y="212.8" class="va">3</text><circle cx="196" cy="237.6" r="3.6" class="da"/><text x="203" y="229.6" class="va">1</text><circle cx="246" cy="237.6" r="3.6" class="da"/><text x="253" y="229.6" class="va">1</text><circle cx="296" cy="246" r="3.6" class="da"/><circle cx="346" cy="246" r="3.6" class="da"/>
+        <text x="40" y="300" class="nt"><tspan class="ka">金线</tspan> 7 轮，未决问题 10 → 0</text><text x="40" y="318" class="nt"><tspan class="kb">蓝线</tspan> 5 轮，新增问题 21 → 0</text>
+      </svg>
+      </div>
+      <div class="rules">
+        <div><b>作者回避</b><span>起草方回避验收自己的改动</span></div>
+        <div><b>交叉复查</b><span>由另一方核对问题的处理结果</span></div>
+        <div><b>结束确认</b><span>独立复核方确认当前文档版本</span></div>
+        <div><b>意见依据</b><span>记录原文位置与支持材料</span></div>
+        <div><b>版本关联</b><span>审阅记录绑定文档摘要和实际使用的模型</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="lesson"><b>路由与收敛的区别</b>文稿的措辞可能已经稳定，支撑结论的证据仍有争议。路由先界定需要作出的决定，停止条件再说明本轮审阅何时结束。</p>
+  <p class="foot">两条曲线统计的对象不同。未决问题是累计剩余量，新增问题是每轮新发现的数量。图中角色分配是一种项目实例。</p>
+  <aside class="more">
+    <button class="btn x">关闭</button>
+    <h3>复核记录的读法</h3>
+    <h4>问题清单</h4><p>意见包含原文位置、观察到的差异、依据和处理状态。涉及结论的事实问题与表达偏好分开记录。</p>
+    <h4>独立复核</h4><p>独立复核者回到原始材料验证改动。若多方只是沿用同一个摘要，意见一致也可能源于同一处错误。</p>
+    <h4>版本与回执</h4><p>回执关联当轮文件版本。文档变动后，上一轮针对旧版本给出的结论还需要复查。</p>
+    <h4>停止条件</h4><p>实质问题已有处理结果，未决异议得到裁决，检查记录和独立复核意见对应同一版文档。连续多轮无改动是稳定性的一种证据。</p>
+    <h4>适用范围</h4><p>这里的曲线仅描述两份文档的审阅过程，不能用于比较模型性能。</p>
+  <h4>延伸阅读</h4><p><a href="https://github.com/rxdage/convergent-review-loop" target="_blank" rel="noopener noreferrer" class="ref">多模型文稿复核 · Convergent Review Loop ↗</a></p></aside>
+</section>
+
+<section class="slide pf" data-key="platform" data-snr="m" data-snr-note="按芯片关联信号和噪声记录" data-part="3" data-title="研发数据平台">
+  <div class="eyebrow"><b>11</b><span>研发数据平台</span></div>
+  <h2>研发数据平台与<em>实验记录归档</em></h2>
+  <div class="body">
+    <div class="team">
+      <div class="cap"><b>数据来源</b>各类记录与数据字典的对应关系 · 2026 年 11 月 4 日快照</div>
+      <div class="ppl">
+        <div class="p"><div class="h"><b>流片工艺</b><i>工艺</i></div><p>晶圆流程、膜厚与窗口测量</p>
+          <div class="r"><span>类型<b>5</b></span><span>类别<b>32</b></span><span>编码<b>102</b></span></div><small>工艺记录以晶圆为单位</small></div>
+        <div class="p"><div class="h"><b>纳米孔电学</b><i>器件</i></div><p>造孔记录、电流与噪声统计</p>
+          <div class="r"><span>类型<b>14</b></span><span>类别<b>4</b></span><span>编码<b>8</b></span></div><small>通过芯片编号关联测量通道</small></div>
+        <div class="p"><div class="h"><b>湿实验</b><i>应用</i></div><p>样品记录与数据分析</p>
+          <div class="r"><span>类型<b>9</b></span><span>类别<b>4</b></span><span>编码<b>21</b></span></div><small>样品和采集条件使用统一的编码</small></div>
+        <div class="p"><div class="h"><b>芯片质量控制</b><i>质控</i></div><p>质量检查与操作规程</p>
+          <div class="r"><span>类型<b>0</b></span><span>类别<b>2</b></span><span>编码<b>7</b></span></div><small>部分术语与实验记录共用</small></div>
+        <div class="p"><div class="h"><b>软件与算法</b><i>分析</i></div><p>分析结果关联到原始记录</p>
+          <div class="r nil"><span>工具维护</span></div><small>管理处理程序及结果版本</small></div>
+        <div class="p me"><div class="h"><b>表征与计量</b><i>表征</i></div><p>电镜、能谱与表面表征报告</p>
+          <div class="r"><span>类型<b>13</b></span><span>类别<b>5</b></span><span>编码<b>7</b></span></div><small>测量结果与样品身份关联</small></div>
+      </div>
+    </div>
+    <div class="flow">
+      <div class="cap"><b>归档</b>从原始文件到可检索的记录</div>
+      <div class="pipe">
+        <div><b>工作目录</b><span>区分原始记录、分析结果和工作草稿</span></div>
+        <div class="ai"><b>文件自查</b><span>核对名称和编码，生成交付清单</span></div>
+        <div class="ai"><b>程序归档</b><span>接收检查通过的批次</span></div>
+        <div class="hu"><b>异常复核</b><span>核对异常原因，记录接收或退回的决定</span></div>
+        <div class="db"><b>主库</b><span>只读归档，清单记录每个文件的摘要</span></div>
+      </div>
+      <div class="key"><span><i class="ai"></i>Agent 或程序执行</span><span><i class="hu"></i>人工确认</span><span class="go" data-goto="registry">实验文件与编码注册 ›</span></div>
+    </div>
+    <div class="side">
+      <div class="cap"><b>自动化与人工复核</b></div>
+      <dl class="who">
+        <dt class="ai">Agent 辅助</dt><dd>对照字典检查记录名称，列出未登记的编码或重复文件。修订建议与原始文件分开保存。</dd>
+        <dt class="no">原始记录</dt><dd>保留测量数据的初始版本，派生文件另行记录。</dd>
+        <dt class="bot">归档程序</dt><dd>程序核对交付清单、文件摘要与字典版本。文件名用于查找实验，文件摘要用于核对内容是否发生变化。</dd>
+        <dt class="hu">人工复核</dt><dd>负责人确认新编码的含义，并判断异常记录是否有足够的依据归档。</dd>
+      </dl>
+      <div class="kpis">
+        <div class="kpi"><div class="k">首次盘点</div><div class="v">175<small>万文件</small></div><div class="s">其中 17,909 个为原始记录</div></div>
+        <div class="kpi amber"><div class="k">首批归档</div><div class="v">1,592<small>个</small></div><div class="s">截至 2026 年 11 月 4 日，主库共有 6,765 个文件</div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="more">
+    <button class="btn x">关闭</button>
+    <h3>数据字典与归档</h3>
+    <h4>原始记录</h4><p>仪器生成的波形、测量表和图像构成原始记录。同一颗芯片可以对应多份文件，每份文件对应一次具体测量。</p>
+    <h4>派生记录</h4><p>事件表、频谱和统计图由原始记录计算得到。保留输入文件及算法版本，才能判断图上差异来自样品还是处理方式。</p>
+    <h4>文件摘要</h4><p>SHA-256 可以为文件内容生成摘要。两份文件名称不同而内容相同时，其摘要仍然相同。</p>
+    <h4>字典版本</h4><p>实验术语随时间变化。将记录关联到当时的字典版本，有助于恢复旧记录中各字段的含义。</p>
+    <h4>相关条目</h4><p><span class="go" role="link" tabindex="0" data-goto="registry">编码注册 ›</span><span class="go" role="link" tabindex="0" data-goto="attr">物理模型与归因 ›</span></p>
+  <h4>延伸阅读</h4><p><a href="https://github.com/rxdage/ai4s-governance" target="_blank" rel="noopener noreferrer" class="ref">科研数据治理工具 · AI4S Governance ↗</a></p></aside>
+</section>
+
+<article class="slide reg" data-key="registry" data-part="3" data-title="实验文件与编码注册">
+  <div class="eyebrow"><b>12</b><span>实验文件与编码注册</span></div>
+  <h2>实验文件的<em>命名与编码</em></h2>
+  <div class="body">
+    <svg class="arch" viewBox="0 0 1416 610" role="img" aria-label="实验文件示例、编码登记与数据归档">
+      <defs><marker id="rg-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ah"/></marker></defs>
+
+      
+      <g class="hier">
+        <rect x="150" y="12" width="58" height="32" rx="5"/><text x="179" y="34">批次</text>
+        <text x="217" y="34" class="gt">›</text>
+        <rect x="226" y="12" width="58" height="32" rx="5"/><text x="255" y="34">晶圆</text>
+        <text x="293" y="34" class="gt">›</text>
+        <rect x="302" y="12" width="58" height="32" rx="5" class="k"/><text x="331" y="34" class="k">芯片</text>
+        <text x="372" y="34" class="tag">= 身份</text>
+      </g>
+      <path d="M275,46 V78" class="cn"/>
+      <g class="clock"><circle cx="932" cy="28" r="14"/><path d="M932,19 V28 L939,32"/></g>
+      <text x="956" y="34" class="anno">时间与运行序号</text>
+      <path d="M1033,46 V78" class="cn"/>
+
+      
+      <g class="blk z1"><rect x="110" y="80" width="330" height="56" rx="6"/><text x="275" y="117" class="mono">LOT_A_W01_D001</text></g>
+      <text x="463" y="117" class="mono sep">__</text>
+      <g class="blk z2"><rect x="486" y="80" width="150" height="56" rx="6"/><text x="561" y="117" class="mono">TRACE</text></g>
+      <text x="659" y="117" class="mono sep">__</text>
+      <g class="blk z3"><rect x="682" y="80" width="110" height="56" rx="6"/><text x="737" y="117" class="mono"><tspan>SET</tspan><tspan class="n1">A</tspan></text></g>
+      <text x="815" y="117" class="mono sep">__</text>
+      <g class="blk z4"><rect x="838" y="80" width="390" height="56" rx="6"/><text x="1033" y="117" class="mono">DAY01_RUN02</text></g>
+      <text x="1271" y="117" class="mono sep">.csv</text>
+
+      
+      <text x="275" y="166" class="zl a">① 身份</text>
+      <text x="561" y="166" class="zl b">② 类型</text>
+      <text x="737" y="166" class="zl b">③ 条件</text>
+      <text x="1033" y="166" class="zl">④ 时序</text>
+      <path d="M561,138 V148 M561,174 V194" class="cn"/>
+      <path d="M722,138 V148 M737,174 V194" class="cn"/>
+      <path d="M786,138 V180 H927 V194" class="cn"/>
+
+      
+      <g class="card"><rect x="486" y="196" width="150" height="86" rx="6" class="bg"/>
+        <g class="ico"><ellipse cx="514" cy="219" rx="11" ry="4"/><path d="M503,219 V237 A11,4 0 0 0 525,237 V219"/></g>
+        <text x="538" y="226" class="t">类型表</text><text x="538" y="266" class="v num">41</text></g>
+      <g class="card"><rect x="662" y="196" width="150" height="86" rx="6" class="bg"/>
+        <g class="ico"><ellipse cx="690" cy="219" rx="11" ry="4"/><path d="M679,219 V237 A11,4 0 0 0 701,237 V219"/></g>
+        <text x="714" y="226" class="t">类别表</text><text x="714" y="266" class="v num">47</text></g>
+      <path d="M813,239 H849" class="ar" marker-end="url(#rg-a)"/><text x="831" y="229" class="sm">下设</text>
+      <g class="card"><rect x="852" y="196" width="150" height="86" rx="6" class="bg"/>
+        <g class="ico"><ellipse cx="880" cy="219" rx="11" ry="4"/><path d="M869,219 V237 A11,4 0 0 0 891,237 V219"/></g>
+        <text x="904" y="226" class="t">编码表</text><text x="904" y="266" class="v num">145</text></g>
+      <path d="M1003,239 H1039" class="ar" marker-end="url(#rg-a)"/><text x="1021" y="229" class="sm">指向</text>
+      <g class="card pa"><rect x="1042" y="196" width="150" height="86" rx="6" class="bg"/>
+        <g class="ico"><path d="M1060,212 H1074 L1082,220 V242 H1060 Z M1074,212 V220 H1082"/></g>
+        <text x="1094" y="226" class="t">参考文件</text><text x="1094" y="266" class="v num">112</text></g>
+      <path d="M486,292 V300 H1192 V292" class="brk"/>
+      <text x="839" y="322" class="note">数据字典 · 2026 年 11 月快照</text>
+
+      
+      <g class="ppl">
+        <path d="M63 459H47V376H109L118 385M80 471H63V389H124L134 399"/>
+        <g class="me"><path d="M80 402H130L149 421V481H80Z M130 402V421H149 M94 434H135 M94 448H135 M94 462H119"/></g>
+      </g>
+      <text x="98" y="500" class="pl">研发团队</text>
+      <text x="98" y="522" class="pl b">协作记录</text>
+      <path d="M190,446 H228" class="ar" marker-end="url(#rg-a)"/>
+
+      <g class="fold"><rect x="232" y="340" width="96" height="20" rx="5"/><rect x="232" y="352" width="264" height="248" rx="8"/></g>
+      <text x="250" y="384" class="ft">个人目录</text>
+      <g class="chip rg"><rect x="250" y="398" width="228" height="42" rx="5"/><text x="266" y="425" class="nm">词条建议</text><text x="466" y="425" class="ds">提案</text></g>
+      <g class="chip on"><rect x="250" y="448" width="228" height="42" rx="5"/><text x="266" y="475" class="nm">测量记录</text><text x="466" y="475" class="ds">交付</text></g>
+      <g class="chip dim"><rect x="250" y="498" width="228" height="42" rx="5"/><text x="266" y="525" class="nm">工作文档</text><text x="466" y="525" class="ds">不归档</text></g>
+      <g class="chip dim"><rect x="250" y="548" width="228" height="42" rx="5"/><text x="266" y="575" class="nm">个人草稿</text><text x="466" y="575" class="ds">不归档</text></g>
+
+      
+      <path d="M479,419 H532" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st"><rect x="536" y="394" width="100" height="52" rx="5"/><text x="586" y="417" class="k">初审</text><text x="586" y="436" class="w">程序</text></g>
+      <path d="M637,420 H652" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st hu"><rect x="656" y="394" width="100" height="52" rx="5"/><text x="706" y="417" class="k">复核</text><text x="706" y="436" class="w">负责人</text></g>
+      <path d="M757,420 H772" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st"><rect x="776" y="394" width="100" height="52" rx="5"/><text x="826" y="417" class="k">并入</text><text x="826" y="436" class="w">程序</text></g>
+      <path d="M877,420 H892" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st hu"><rect x="896" y="394" width="100" height="52" rx="5"/><text x="946" y="417" class="k">签字</text><text x="946" y="436" class="w">负责人</text></g>
+      <path d="M997,420 H1012" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st"><rect x="1016" y="394" width="100" height="52" rx="5"/><text x="1066" y="417" class="k">发版</text><text x="1066" y="436" class="w">程序</text></g>
+      <path d="M1066,392 V306" class="ar up" marker-end="url(#rg-a)"/>
+      <text x="1078" y="356" class="sync">同步字典版本</text>
+
+      
+      <path d="M479,469 H502 V546 H532" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st"><rect x="536" y="520" width="150" height="52" rx="5"/><text x="611" y="543" class="k">自查</text><text x="611" y="562" class="w">根据字典核对文件名</text></g>
+      <path d="M687,546 H722" class="ar" marker-end="url(#rg-a)"/>
+      <g class="st"><rect x="726" y="520" width="150" height="52" rx="5"/><text x="801" y="543" class="k">归档</text><text x="801" y="562" class="w">异常记录由人工复查</text></g>
+      <path d="M877,546 H1146" class="ar" marker-end="url(#rg-a)"/>
+      <g class="db"><path d="M1150,482 A120,12 0 0 1 1390,482 V588 A120,12 0 0 1 1150,588 Z" class="body"/><path d="M1150,482 A120,12 0 0 0 1390,482" class="rim"/>
+        <text x="1270" y="514" class="dt">主库 · 只读</text>
+        <text x="1172" y="542" class="dm">记录</text><text x="1368" y="542" class="dr">原始</text>
+        <text x="1172" y="564" class="dm">结果</text><text x="1368" y="564" class="dr">派生 · 标明来源</text>
+        <text x="1172" y="586" class="dm">清单</text><text x="1368" y="586" class="dr">文件内容摘要</text></g>
+    </svg>
+  </div>
+  <p class="foot">图上方为虚构文件名。四个区域分别标示测量对象、记录类别、实验条件和先后顺序。<span class="go" role="link" tabindex="0" data-goto="platform">研发数据平台 ›</span></p>
+  <aside class="more">
+    <button class="btn x">关闭</button>
+    <h3>文件名与数据字典</h3>
+    <h4>身份</h4><p>LOT_A、W01 和 D001 分别表示示例批次、晶圆和芯片。一颗芯片的多次测量可以共用这一段。</p>
+    <h4>类型</h4><p>TRACE 表示电流随时间变化的记录。类型标明文件包含什么，扩展名则说明文件采用哪种存储格式。</p>
+    <h4>条件</h4><p>SETA 代表字典中的一组条件。将定义单独存放，可以让使用相同术语的记录保持一致。</p>
+    <h4>时序</h4><p>DAY01_RUN02 代表示例中第一天的第二次记录。运行序号可以区分同一对象在相同条件下的多次测量。</p>
+    <h4>注册过程</h4><p>新增条目要说明名称、含义与适用范围。通过复核后纳入字典，历史记录仍可以查阅当时的定义。</p>
+  </aside>
+</article>
+
+<section class="slide at" data-key="attr" data-snr="m" data-snr-note="物理模型连接结构与电流变化" data-part="3" data-title="物理模型与归因">
+  <div class="eyebrow"><b>13</b><span>物理模型与归因</span></div>
+  <h2>芯片履历与<em>物理模型</em></h2>
+  <div class="body">
+    <div class="flow">
+      <div class="in">
+        <div><b>反推 · 芯片履历</b><span>比较不同批次的芯片记录，寻找与电学差异同时出现的因素。</span></div>
+        <div><b>正推 · 物理模型</b><span>用物理方程推导可观察的变化，再与记录比较。</span></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="cand"><b>候选解释</b><span>相关性与因果性</span></div>
+      <div class="arrow">→</div>
+      <div class="gates">
+        <div><i>1</i><b>历史证据</b><span>查阅既往解释与反例</span></div>
+        <div><i>2</i><b>计算检查</b><span>检验模型能否识别已知反例</span></div>
+        <div><i>3</i><b>独立复核</b><span>从原始记录复算并核对假设</span></div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="out"><b>综合判断</b><span>标明适用范围、反例和待验证的问题</span></div>
+    </div>
+    <div class="fam">
+      <div class="cap"><b>控制方程</b>项目中的 37 个有限元模型按控制方程归为四类</div>
+      <div class="cols">
+        <div><div class="h"><b>电容与阻抗谱</b><i>18</i></div>
+          <code>∇·[(σ + jωε)∇V] = 0</code>
+          <span>频域电流守恒。描述外加电压随时间变化时，芯片和周围介质的电学响应。</span></div>
+        <div><div class="h"><b>孔电导与阻断信号</b><i>6</i></div>
+          <code>∇·(σ∇V) = 0</code>
+          <span>稳态电流守恒。描述孔道形状及孔内可导电空间的变化对电流的影响。</span></div>
+        <div><div class="h"><b>输运与捕获</b><i>9</i></div>
+          <code>∇·(ε∇V) = −ρ<br>∇·(−D∇c − zμc∇V + uc) = 0<br>∇p = η∇²u + ρE</code>
+          <span>泊松–能斯特–普朗克方程与斯托克斯方程。描述电场、离子分布和液体流动的相互影响。</span></div>
+        <div><div class="h"><b>悬空膜力学</b><i>4</i></div>
+          <code>∇·σ + f = 0<br>(K + λK<sub>σ</sub>)φ = 0</code>
+          <span>弹性平衡与屈曲方程。描述薄膜在应力作用下的挠曲和失稳。</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="next"><span class="tg">模型的适用范围</span><p>两颗芯片的电流差异可能对应多种解释。模型给出特定假设下的预测，实测记录用于判断这些解释能否区分。</p></div>
+  <p class="foot">图中为模型分类和验证思路。模型尚未用项目芯片的实测数据完成标定。<span class="go" role="link" tabindex="0" data-goto="tree">工艺树 ›</span><span class="go" role="link" tabindex="0" data-goto="counts">事件计数 ›</span></p>
+  <aside class="more">
+    <button class="btn x">关闭</button>
+    <h3>模型、证据与归因</h3>
+    <h4>正向模型</h4><p>给定材料、几何和边界条件，模型计算可观察量。例如在其他条件相同时，导电通路变窄通常会使电阻增大。</p>
+    <h4>反向推断</h4><p>相同的电流变化可能来自孔径、膜厚或溶液性质。只凭一个电流值，通常无法唯一确定是哪一项发生了变化。</p>
+    <h4>符号说明</h4><p>电学式中的 σ 表示电导率，ε 表示介电常数，V 表示电势。力学式中的 σ 表示应力张量。在波形分析中，σ 又常代表噪声标准差。</p>
+    <h4>验证与标定</h4><p>计算结果符合已知极限情况，有助于检查模型实现。模型能否描述具体器件，还取决于输入参数和独立测量之间的对应关系。</p>
+    <h4>相关条目</h4><p><span class="go" role="link" tabindex="0" data-goto="nanopore">阻断电流 ›</span><span class="go" role="link" tabindex="0" data-goto="snr">信号与噪声 ›</span></p>
+  </aside>
+</section>
+
+<section class="slide tr" data-key="tree" data-snr="m" data-snr-note="按批次和位置比较测量结果" data-part="3" data-title="工艺树与芯片定位">
+  <div class="eyebrow"><b>14</b><span>工艺树与芯片定位</span></div>
+  <h2><em>工艺树</em>与芯片位置索引</h2>
+  <div class="body">
+    <div class="left">
+      <div class="cap"><b>工艺树</b>树枝汇集工艺记录相似的晶圆，末端颜色代表批次。</div>
+      <svg id="wt" viewBox="0 0 840 500" role="img" aria-label="晶圆工艺树"></svg>
+      <div class="under">
+        <div class="legend" id="wt-legend"></div>
+        <div class="say" id="wt-say">悬停或选中分叉，查看晶圆数与批次数。</div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="cap"><b>位置索引</b>示意图将单颗芯片对应到晶圆上的位置。</div>
+      <div class="paper"><img src="img/positions.svg" alt="晶圆位置索引示意图"></div>
+      <div class="rows">
+        <div style="grid-template-columns:118px 1fr"><b>晶圆与芯片</b><span>每个格子代表一颗芯片，圆形边界对应晶圆边缘。</span></div>
+        <div style="grid-template-columns:118px 1fr"><b>定位贴纸</b><span>贴纸按原有的行列排列，便于分割后查找相邻芯片。</span></div>
+        <div style="grid-template-columns:118px 1fr"><b>抽检位置</b><span>黄色格子标出示例位置，便于比较不同晶圆的同一区域。</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">工艺树表示记录之间的相似程度。分支不代表生产先后或因果关系。右图为位置索引示意。</p>
+</section>
+
+<section class="slide bp" data-key="counts" data-snr="m" data-snr-note="事件计数需结合有效记录时长解读" data-part="3" data-title="事件计数与芯片看板">
+  <div class="eyebrow"><b>15</b><span>事件计数与芯片看板</span></div>
+  <h2><em>事件计数</em>与芯片看板</h2>
+  <div class="body">
+    <div class="calc" id="counts">
+      <div class="cap"><b>计数差</b>三段等时长的模拟记录。拖动滑杆，比较各段检出的事件数。</div>
+      <div class="grid">
+        <div class="ins">
+          <label><span><b>A</b>参照</span><input id="counts-b" type="range" min="0" max="100" step="1"><output id="counts-bv"></output></label>
+          <label><span><b>B</b>记录乙</span><input id="counts-p" type="range" min="0" max="100" step="1"><output id="counts-pv"></output></label>
+          <label><span><b>C</b>记录丙</span><input id="counts-n" type="range" min="0" max="100" step="1"><output id="counts-nv"></output></label>
+          <div class="presets" id="counts-presets">
+            <button class="btn" data-v="15,30,45">逐段增加</button><button class="btn" data-v="15,45,45">后两段相同</button><button class="btn" data-v="30,30,30">三段相同</button><button class="btn" data-v="25,10,55">先降后升</button>
+          </div>
+        </div>
+        <div class="gates">
+          <div class="gate"><div class="nm"><b>乙与参照</b>B − A</div><div class="bar"><i id="counts-g1"></i></div><output id="counts-s1"></output></div>
+          <div class="gate"><div class="nm"><b>丙与乙</b>C − B</div><div class="bar"><i id="counts-g2"></i></div><output id="counts-s2"></output></div>
+          <div class="gate"><div class="nm"><b>丙与参照</b>C − A</div><div class="bar"><i id="counts-g3"></i></div><output id="counts-s3"></output></div>
+          <div class="scale"><span>−100 次</span><span>0</span><span>+100 次</span></div>
+        </div>
+        <div class="out">
+          <div class="k">首尾差值</div>
+          <div class="v" id="counts-s">—</div>
+          <div class="g" id="counts-grade">—</div>
+          <div class="w" id="counts-weak"></div>
+        </div>
+      </div>
+      <p class="hint">即使首尾差值相同，<b>中间一段也可能不同。</b>例如第三段比第一段多 30 次，既可能是事件数逐段增加，也可能是第二段先减少、第三段再增加。比较多段记录时，保留各段的原始计数有助于区分这两种变化。</p>
+      <div class="fx"><span>差值 = C − A</span><span>事件率 = 事件数 ÷ 有效时长</span><i></i><small>计数差只描述数量变化，不能据此判断芯片是否合格。记录长度不同时应比较事件率。</small></div>
+    </div>
+    <div class="board">
+      <div class="cap"><b>芯片看板</b>每个格子代表一颗芯片</div>
+      <div class="paper"><img src="img/diemap.png" alt="芯片看板里的一片晶圆"></div>
+      <div class="lg"><span><i style="background:#2E7D5B"></i>第一类</span><span><i style="background:#C57A1D"></i>第二类</span><span><i style="background:#B34430"></i>第三类</span><span><i class="w"></i>无分类</span></div>
+      <div class="mini"><span><b>25</b>片晶圆</span><span><b>709</b>颗有记录</span><span><b>108</b>颗有分类</span></div>
+    </div>
+  </div>
+  <p class="foot">左图使用合成计数，只比较差值。右图为项目看板的独立示例，统计截至 2026 年 11 月 6 日。两图不联动。</p>
+</section>
+
+<section class="slide mk" data-key="mask" data-snr="d" data-snr-note="窗口面积与电容有关" data-part="3" data-title="光罩版图平台">
+  <div class="eyebrow"><b>16</b><span>光罩版图平台</span></div>
+  <h2><em>光罩版图</em>与晶圆排布</h2>
+  <div class="body">
+    <div class="figs">
+      <figure class="big"><img src="img/mask_render.jpg" alt="平台生成的版图渲染"><figcaption>版图平台生成的整片视图 · 亮点代表重复排列的窗口</figcaption></figure>
+      
+    </div>
+    <div class="side">
+      <div class="cap"><b>设计流程</b>设计 → 光罩 → 流片 → 测量 → 数据归档</div>
+      <div class="steps">
+        <div><i>1</i><div><b>设计输入</b><span>晶圆规格限定了可用区域，芯片外形和窗口决定了每个重复单元的布局。</span></div></div>
+        <div><i>2</i><div><b>版图生成</b><span>平台将芯片单元排布到圆形晶圆上。越靠近边缘，可容纳的完整单元越少。</span></div></div>
+        <div><i>3</i><div><b>制版文件</b><span>版图文件描述图形，规格书说明制版要求。两者共同对应一次设计版本。</span></div></div>
+        <div><i>4</i><div><b>流片与测量</b><span>测量数据按晶圆与芯片位置归档，以便对照设计图形和成品。</span></div></div>
+      </div>
+      <div class="kpis" style="grid-template-columns:1fr 1fr">
+        <div class="kpi amber"><div class="v">6</div><div class="k">英寸 · 示例晶圆直径</div></div>
+        <div class="kpi"><div class="v">1,778</div><div class="k">颗芯片 · 该版图的排布数量</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot">光罩承载用于光刻转移的图形。图中展示整片排布，器件剖面见<span class="go" role="link" tabindex="0" data-goto="tapeout">芯片流片 ›</span><span class="go" role="link" tabindex="0" data-goto="tree">芯片位置索引 ›</span></p>
+</section>
+
+<section class="slide op" data-key="aperture" data-part="3" data-title="光学应用与纳米孔定制">
+  <div class="eyebrow"><b>17</b><span>光学应用与纳米孔定制</span></div>
+  <h2>你的实验需要怎样的<em>纳米孔</em>？</h2>
+  <p class="lede">我是 rxdage，在洞察科技负责芯片设计、制孔与表征。我会根据你的实验目标选择制孔方法，再用电镜或电学测量核对结果。</p>
+  <div class="body">
+    <figure id="op-figure" data-view="light" aria-live="polite">
+      <div class="illustration">
+        <svg viewBox="0 0 700 440" aria-hidden="true">
+          <defs>
+            <linearGradient id="op-top" x1="0" y1=".1" x2=".83" y2=".92">
+              <stop stop-color="#a2b7cf"/><stop offset=".3" stop-color="#58748c"/><stop offset=".68" stop-color="#334959"/><stop offset="1" stop-color="#536b7d"/>
+            </linearGradient>
+            <linearGradient id="op-left" x1="0" x2="1">
+              <stop stop-color="#3c5267"/><stop offset="1" stop-color="#172637"/>
+            </linearGradient>
+            <linearGradient id="op-right" x1="0" x2="1">
+              <stop stop-color="#0d1826"/><stop offset="1" stop-color="#283e53"/>
+            </linearGradient>
+            <linearGradient id="op-film" x1=".1" y1=".14" x2=".65" y2="1">
+              <stop stop-color="#162534"/><stop offset=".55" stop-color="#34495c"/><stop offset="1" stop-color="#152534"/>
+            </linearGradient>
+            <linearGradient id="op-beam">
+              <stop stop-color="#ffb137" stop-opacity="0"/><stop offset=".25" stop-color="#ffc25e" stop-opacity=".18"/><stop offset=".5" stop-color="#fff6bf" stop-opacity=".93"/><stop offset=".75" stop-color="#ffc25e" stop-opacity=".18"/><stop offset="1" stop-color="#ffb137" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="op-fade" x2="0" y2="1">
+              <stop stop-color="white" stop-opacity="0"/><stop offset=".4" stop-color="white"/><stop offset="1" stop-color="white"/>
+            </linearGradient>
+            <mask id="op-beammask"><rect x="240" y="12" width="220" height="201" fill="url(#op-fade)"/></mask>
+            <radialGradient id="op-glint">
+              <stop stop-color="#fffadf"/><stop offset=".16" stop-color="#ffcf73" stop-opacity=".88"/><stop offset=".5" stop-color="#ffae3b" stop-opacity=".18"/><stop offset="1" stop-color="#ffad38" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="op-ball" cx=".34" cy=".26" r=".73">
+              <stop stop-color="#e5f9ff"/><stop offset=".45" stop-color="#8edbff"/><stop offset="1" stop-color="#2f7fc0"/>
+            </radialGradient>
+            <g id="op-chip" stroke-linejoin="round">
+              <path d="M68 208L350 340L632 208L632 235L350 367L68 235Z" fill="#050b12" transform="translate(0 11)" opacity=".35"/>
+              <path d="M68 208L350 340V366L68 234Z" fill="url(#op-left)" stroke="#3d5369"/>
+              <path d="M350 340L632 208V234L350 366Z" fill="url(#op-right)" stroke="#334354"/>
+              <path d="M68 208L350 76L632 208L350 340Z" fill="url(#op-top)" stroke="#91a5b9" stroke-width="1.6"/>
+              <path d="M159 208L350 119L541 208L350 297Z" fill="url(#op-film)" stroke="#9baebf" stroke-width="1.3"/>
+              <path d="M159 208L350 119L541 208L527 208L350 127L173 208Z" fill="#102031" opacity=".85"/>
+              <path d="M164 210L350 297L536 210" fill="none" stroke="#b5cadb" stroke-width="1.7"/>
+              <ellipse cx="350" cy="208" rx="27" ry="12.6" fill="#07111b" stroke="#ebac4e" stroke-width="3"/>
+              <path d="M325 206Q350 196 375 206" fill="none" stroke="#d89139" opacity=".58" stroke-width="3"/>
+            </g>
+          </defs>
+          <g class="v-light">
+            <use href="#op-chip"/>
+            <ellipse cx="350" cy="208" rx="146" ry="66" fill="url(#op-glint)"/>
+            <g mask="url(#op-beammask)">
+              <path d="M294 12H406L389 208H311Z" fill="url(#op-beam)"/>
+              <path d="M349 12V208M337 12L343 208M362 12L357 208" stroke="#fff2ba" stroke-width="1.4" opacity=".7"/>
+            </g>
+            <ellipse cx="350" cy="208" rx="26" ry="11.5" fill="#ffe0a0" opacity=".65" stroke="#fff2bf" stroke-width="2"/>
+            <ellipse cx="350" cy="207" rx="13" ry="6" fill="#fffae4"/>
+            <g fill="none" stroke="#f2c47b" stroke-width="1.4"><path d="M370 202L484 100H580"/><circle cx="370" cy="202" r="3" fill="#ffe1ae"/></g>
+            <text x="580" y="88" text-anchor="end">纳米孔</text>
+            <path d="M290 235L184 322H96" fill="none" stroke="#c3d0dc" stroke-width="1.4"/>
+            <circle cx="290" cy="235" r="3" fill="#c3d0dc"/>
+            <text x="96" y="351">薄膜</text>
+          </g>
+          <g class="v-ion">
+            <use href="#op-chip" transform="translate(0 -30)"/>
+            <g stroke="#9fdfff" stroke-width="2" stroke-dasharray="5 7" fill="none">
+              <path d="M250 46Q350 59 350 178V379"/>
+            </g>
+            <path d="M342 373L350 386L358 373" fill="none" stroke="#9fdfff" stroke-width="2.5"/>
+            <g fill="url(#op-ball)">
+              <circle cx="248" cy="46" r="10"/><circle cx="311" cy="71" r="9"/><circle cx="341" cy="112" r="9"/><circle cx="350" cy="165" r="8"/>
+              <circle cx="433" cy="121" r="9"/><circle cx="221" cy="133" r="8"/><circle cx="285" cy="153" r="7"/><circle cx="396" cy="55" r="7"/>
+              <circle cx="350" cy="220" r="7" opacity=".5"/><circle cx="350" cy="279" r="7" opacity=".5"/><circle cx="350" cy="349" r="9"/>
+              <circle cx="447" cy="327" r="9"/><circle cx="282" cy="357" r="8"/><circle cx="497" cy="287" r="7"/><circle cx="209" cy="306" r="7"/>
+            </g>
+            <path d="M444 115L507 63H586M362 351H521" fill="none" stroke="#9fdfff" stroke-width="1.4"/>
+            <text x="586" y="51" text-anchor="end">离子</text><text x="521" y="379" text-anchor="end">离子电流</text>
+          </g>
+          <g class="v-multi">
+            <g fill="none" stroke="#7494b2" stroke-dasharray="4 7" stroke-width="1.4">
+              <path d="M350 123L169 208L350 293L531 208Z"/>
+              
+            </g>
+            <use href="#op-chip" transform="translate(175 19) scale(.5)"/>
+            <use href="#op-chip" transform="translate(-6 104) scale(.5)"/>
+            <use href="#op-chip" transform="translate(356 104) scale(.5)"/>
+            <use href="#op-chip" transform="translate(175 189) scale(.5)"/>
+            <g fill="url(#op-glint)">
+              <ellipse cx="350" cy="123" rx="44" ry="20"/><ellipse cx="169" cy="208" rx="44" ry="20"/>
+              <ellipse cx="531" cy="208" rx="44" ry="20"/><ellipse cx="350" cy="293" rx="44" ry="20"/>
+            </g>
+            <path d="M533 203L566 125H648" fill="none" stroke="#ebbd75" stroke-width="1.4"/>
+            <text x="648" y="113" text-anchor="end">独立芯片</text>
+          </g>
+        </svg>
+        <small>原理示意 · 不按比例</small>
+      </div>
+      <figcaption class="v-light"><b>孔开在哪里？</b><span>孔径相同的两颗芯片，透过的光也可能不同。孔的位置一旦偏离光束中心，进入孔内的光就可能减少。</span></figcaption>
+      <figcaption class="v-ion"><b>离子通过时，电流有多稳定？</b><span>纳米孔连通薄膜两侧的溶液。记录开孔时的电流及其波动，有助于判断能否分辨短暂的分子信号。</span></figcaption>
+      <figcaption class="v-multi"><b>怎样同时比较多颗芯片？</b><span>每个通道连接独立的芯片。把各通道的测量结果对应到具体芯片，就能比较同一批芯片之间的差异。</span></figcaption>
+    </figure>
+    <div class="choices" role="group" aria-label="按应用场景切换示意图">
+      <div class="op-head"><b>应用与制备方法</b><span>选择场景切换左图</span></div>
+      <button type="button" aria-pressed="true" aria-controls="op-figure" data-scene="light">
+        <i>01</i><b>光学实验</b><span>已有光路，需要把孔开在指定位置？可用聚焦离子束（FIB）定点制孔，再用电镜核对孔位。</span>
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="op-figure" data-scene="ion">
+        <i>02</i><b>单分子电学检测</b><span>想分辨短暂的分子信号？可用受控介电击穿（CBD）制孔，再结合孔道电导和噪声评估芯片是否适用。</span>
+      </button>
+      <button type="button" aria-pressed="false" aria-controls="op-figure" data-scene="multi">
+        <i>03</i><b>多通道并行实验</b><span>想同时比较多颗芯片？可按现有平台设计芯片，用微机电系统（MEMS）工艺制作薄膜窗口，再用阵列打孔机并行制孔。</span>
+      </button>
+    </div>
+  </div>
+  <div class="foot"><span class="go talk" data-goto="end">聊聊你的定制需求 ›</span><span class="go" data-goto="tapeout">芯片流片 ›</span><span class="go" data-goto="cbd">阵列打孔机 ›</span><span class="go" data-goto="nanopore">传感原理 ›</span></div>
+</section>
+
+<section class="slide lb" data-key="lab" data-snr="d" data-snr-note="测量设备从不同角度观察噪声" data-part="3" data-title="仪器台架与自动化测试">
+  <div class="eyebrow"><b>18</b><span>仪器台架与自动化测试</span></div>
+  <h2>仪器台架与<em>自动化测试</em></h2>
+  <div class="body">
+    <div class="half">
+      <div class="cap"><b>测量设备</b>各台仪器分别记录同一测试中的不同物理量。</div>
+      <svg viewBox="0 0 640 532" role="img" aria-label="台架设备及其用途">
+        <defs><marker id="lb-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ah"/></marker></defs>
+        <g class="cl"><rect x="196" y="8" width="248" height="78" rx="6"/><text x="320" y="42" class="t">研发智能体</text><text x="320" y="68" class="s">资料检索 · 任务编排 · 结果整理</text></g>
+        <path d="M320,86 V128" class="ln"/><path d="M68.5,128 H572.5" class="bus"/>
+        <text x="68.5" y="116" class="bt">仪器接口 · 记录按测试任务关联</text>
+        <path d="M68.5,128 V156" class="ln"/><circle cx="68.5" cy="128" r="3.4" class="jt"/>
+        <g class="dv"><rect x="9" y="156" width="119" height="150" rx="5"/><g transform="translate(68.5,194) scale(1.25)"><path d="M-17,-10 h34 v20 h-34z" class="ic"/><path d="M-13,2 c4,-14 7,-14 10,0 s6,14 10,0 s3,-8 6,-6" class="ic sg"/></g>
+          <text x="68.5" y="244" class="n">示波器</text><text x="68.5" y="268" class="s">电压波形</text><text x="68.5" y="288" class="s">观察时序和纹波</text></g>
+        <path d="M194.5,128 V156" class="ln"/><circle cx="194.5" cy="128" r="3.4" class="jt"/>
+        <g class="dv"><rect x="135" y="156" width="119" height="150" rx="5"/><g transform="translate(194.5,194) scale(1.25)"><path d="M-17,-10 h34 v20 h-34z" class="ic"/><path d="M-11,-4 l4,9 l4,-9 M4,-4 v9 M1,-4 h6 M1,5 h6" class="ic sg"/></g>
+          <text x="194.5" y="244" class="n">外部源表</text><text x="194.5" y="268" class="s">提供参考量</text><text x="194.5" y="288" class="s">比较输入与读数</text></g>
+        <path d="M320.5,128 V156" class="ln"/><circle cx="320.5" cy="128" r="3.4" class="jt"/>
+        <g class="dv"><rect x="261" y="156" width="119" height="150" rx="5"/><g transform="translate(320.5,194) scale(1.25)"><path d="M-10,-10 h20 v20 h-20z" class="ic"/><path d="M-10,-5 h-6 M-10,0 h-6 M-10,5 h-6 M10,-5 h6 M10,0 h6 M10,5 h6" class="ic"/><path d="M-4,-1 l4,5 l5,-8" class="ic sg"/></g>
+          <text x="320.5" y="244" class="n">开发工具</text><text x="320.5" y="268" class="s">版本与配置</text><text x="320.5" y="288" class="s">关联测试记录</text></g>
+        <path d="M446.5,128 V156" class="ln"/><circle cx="446.5" cy="128" r="3.4" class="jt"/>
+        <g class="dv"><rect x="387" y="156" width="119" height="150" rx="5"/><g transform="translate(446.5,194) scale(1.25)"><path d="M-18,-8 h36 v16 h-36z" class="ic"/><circle cx="-10" cy="0" r="2.6" class="ic sg"/><path d="M-2,3 h4 l2,-7 l3,10 l2,-6 h5" class="ic sg"/></g>
+          <text x="446.5" y="244" class="n">Spect Alpha</text><text x="446.5" y="268" class="s">单通道样机</text><text x="446.5" y="288" class="s">电流记录与频谱</text></g>
+        <path d="M572.5,128 V156" class="ln"/><circle cx="572.5" cy="128" r="3.4" class="jt"/>
+        <g class="dv"><rect x="513" y="156" width="119" height="150" rx="5"/><g transform="translate(572.5,194) scale(1.25)"><path d="M-18,0 h6 l3,-8 l5,16 l5,-16 l5,16 l3,-8 h9" class="ic sg"/><path d="M-18,-12 v24 M18,-12 v24" class="ic"/></g>
+          <text x="572.5" y="244" class="n">测试负载</text><text x="572.5" y="268" class="s">模拟输入</text><text x="572.5" y="288" class="s">便于重复比较</text></g>
+        <path d="M162,308 V346" class="ln" marker-end="url(#lb-a)"/><path d="M478,308 V346" class="ln" marker-end="url(#lb-a)"/>
+        <g class="out"><rect x="9" y="348" width="306" height="176" rx="5"/><text x="27" y="386" class="t">参考读数</text>
+          <text x="27" y="420" class="s">源表提供已知的参考量。</text><text x="27" y="444" class="s">与样机记录比较，可以观察量程内的读数变化。</text>
+          <text x="27" y="492" class="k">示波器补充电压随时间变化的细节。</text></g>
+        <g class="out am"><rect x="325" y="348" width="306" height="176" rx="5"/><text x="343" y="386" class="t">自动化测试</text>
+          <text x="343" y="420" class="s">同一组读数可以按时间或频率显示。</text><text x="343" y="444" class="s">程序汇总各次记录，</text>
+          <text x="343" y="492" class="k">工程师结合连接状态解释差异。</text></g>
+      </svg>
+    </div>
+    <div class="half">
+      <div class="cap"><b>测试记录</b>资料、版本、设备与读数互相关联</div>
+      <div class="loop">
+        <div><i>查</i><b>技术资料</b><span>记录仪器用途、量程与测量对象</span></div>
+        <div><i>记</i><b>软硬件版本</b><span>记录样机和采集程序对应的版本</span></div>
+        <div><i>联</i><b>设备状态</b><span>将测试对象与参考设备的记录对应起来</span></div>
+        <div><i>比</i><b>波形与频谱</b><span>比较重复记录中的差异与共性</span></div>
+      </div>
+      <div class="back">同一处周期波动在时域中会重复出现，在频域中则表现为窄峰。</div>
+      <div class="one"><div class="v">2<small>种视图</small></div><p>时域图保留事件的先后，频谱图突出周期成分。<span class="go" data-goto="noise">噪声频谱 ›</span></p></div>
+      <div class="lessons">
+        <div class="cap"><b>读图提示</b></div>
+        <ul>
+          <li><b>时间尺度</b><span>时间轴过长时，短暂波动可能挤在同一像素列里。</span></li>
+          <li><b>记录版本</b><span>相同文件名可能对应不同版本，比较时需核对数据来源。</span></li>
+          <li><b>测量环境</b><span>不同的连接和屏蔽状态可能改变频谱。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p class="foot">图中依据设备功能分组，展示自动化台架中的信息关系。<span class="go" role="link" tabindex="0" data-goto="app">波形显示 ›</span></p>
+  <aside class="more">
+    <button class="btn x">关闭</button>
+    <h3>台架记录中的常用术语</h3>
+    <h4>示波器</h4><p>用时间轴展示电压变化。可用来观察突变发生的时刻和重复波形的周期。</p>
+    <h4>源表</h4><p>能提供电压或电流并测量相应的电学响应。在台架中可以作为参考设备使用。</p>
+    <h4>测试负载</h4><p>以可重复的电学响应代表某种输入，有助于区分仪器自身的波动和测试对象的变化。</p>
+    <h4>可比性</h4><p>采样时间、显示带宽以及连接状态都会影响图形。比较两个版本的记录时，应先确认这些背景是否一致。</p>
+  </aside>
+</section>
+
+<section class="slide inf" data-key="infra" data-part="3" data-title="Agent Bus 与远程接入">
+  <div class="eyebrow"><b>19</b><span>Agent Bus 与远程接入</span></div>
+  <h2><em>Agent Bus</em> 与远程协作</h2>
+  <div class="body">
+    <div class="half">
+      <div class="cap"><b>Agent Bus 多机总线</b>通过统一的消息和任务记录连接不同的智能体。</div>
+      <svg viewBox="0 0 640 346" role="img" aria-label="Agent Bus 结构图">
+        <defs><marker id="if-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ah"/></marker></defs>
+        <g class="pa"><rect x="14" y="8" width="170" height="76" rx="5"/><circle cx="40" cy="34" r="8" class="hd"/><path d="M26,66 c0,-16 28,-16 28,0" class="hd"/>
+          <text x="64" y="38" class="n">工程师甲</text><text x="64" y="62" class="a">智能体 A</text></g>
+        <path d="M89,86 V128" class="ln" marker-end="url(#if-a)"/><path d="M109,128 V86" class="ln" marker-end="url(#if-a)"/>
+        <g class="pa"><rect x="198" y="8" width="170" height="76" rx="5"/><circle cx="224" cy="34" r="8" class="hd"/><path d="M210,66 c0,-16 28,-16 28,0" class="hd"/>
+          <text x="248" y="38" class="n">工程师乙</text><text x="248" y="62" class="a">智能体 C</text></g>
+        <path d="M273,86 V128" class="ln" marker-end="url(#if-a)"/><path d="M293,128 V86" class="ln" marker-end="url(#if-a)"/>
+        <g class="pa"><rect x="382" y="8" width="170" height="76" rx="5"/><circle cx="408" cy="34" r="8" class="hd"/><path d="M394,66 c0,-16 28,-16 28,0" class="hd"/>
+          <text x="432" y="38" class="n">工程师丙</text><text x="432" y="62" class="a">智能体 B</text></g>
+        <path d="M457,86 V128" class="ln" marker-end="url(#if-a)"/><path d="M477,128 V86" class="ln" marker-end="url(#if-a)"/>
+        <text x="564" y="40" class="etc">其他成员</text><text x="564" y="62" class="etc">协作工具</text>
+        <text x="120" y="112" class="lb">MCP</text>
+        <g class="bx"><rect x="14" y="130" width="612" height="126" rx="6"/><text x="26" y="150" class="bt">Agent Bus · 协作服务</text></g>
+        <g class="cp"><rect x="26" y="160" width="113" height="84" rx="4"/><text x="82.5" y="186" class="n">信箱</text><text x="82.5" y="209" class="s">消息收发</text><text x="82.5" y="228" class="s">频道与话题</text></g>
+        <g class="cp"><rect x="145" y="160" width="113" height="84" rx="4"/><text x="201.5" y="186" class="n">任务</text><text x="201.5" y="209" class="s">登记 → 认领 → 交付</text><text x="201.5" y="228" class="s">显示当前负责人</text></g>
+        <g class="cp"><rect x="264" y="160" width="113" height="84" rx="4"/><text x="320.5" y="186" class="n">注册表</text><text x="320.5" y="209" class="s">在线成员与能力</text><text x="320.5" y="228" class="s">关联工具和模型</text></g>
+        <g class="cp ap"><rect x="383" y="160" width="113" height="84" rx="4"/><text x="439.5" y="186" class="n">审批单</text><text x="439.5" y="209" class="s">待确认的操作</text><text x="439.5" y="228" class="s">由负责人审阅</text></g>
+        <g class="cp"><rect x="502" y="160" width="113" height="84" rx="4"/><text x="558.5" y="186" class="n">审计</text><text x="558.5" y="209" class="s">时间、操作与结果</text><text x="558.5" y="228" class="s">查阅历史记录</text></g>
+        <path d="M429.5,246 V292" class="ln am" marker-end="url(#if-a)"/><path d="M449.5,292 V246" class="ln am" marker-end="url(#if-a)"/>
+        <g class="hm"><rect x="230" y="294" width="396" height="46" rx="5"/><text x="246" y="323" class="n">网页看板</text><text x="330" y="323" class="s">显示任务状态和等待人工确认的事项</text></g>
+      </svg>
+      <p>总线统一记录消息、任务和审批状态。图中以三类协作为例。</p>
+      <div class="use"><div><b>消息</b><span>按频道组织讨论，保留任务上下文。</span></div><div><b>任务</b><span>认领后标明负责人，交付时关联工作结果。</span></div><div><b>审批</b><span>需要人工判断的事项集中显示在看板上。</span></div></div>
+      <div class="mini"><span><b>17</b>个 MCP 工具</span><span><b>215</b>个测试</span><span><b>3 类</b>协作记录</span></div>
+    </div>
+    <div class="half">
+      <div class="cap"><b>远程接入</b>示意图以两个站点说明不同连接方式的用途。</div>
+      <svg viewBox="0 0 640 296" role="img" aria-label="远程接入四条线路的拓扑">
+        <path d="M142,128 L250,44 M390,44 L498,128" class="l1"/>
+        <path d="M142,158 L230,244 M410,244 L498,158" class="l2"/>
+        <path d="M142,143 H498" class="l3"/>
+        <path d="M104,174 L230,268 M410,268 L536,174" class="l4"/>
+        <g class="vps"><rect x="250" y="10" width="140" height="62" rx="5"/><text x="320" y="36" class="n">节点甲</text><text x="320" y="57" class="s">协作服务</text></g>
+        <g class="vps"><rect x="230" y="224" width="180" height="62" rx="5"/><text x="320" y="250" class="n">节点乙</text><text x="320" y="271" class="s">备用服务</text></g>
+        <g class="site"><rect x="14" y="112" width="128" height="62" rx="5"/><text x="78" y="139" class="n">站点甲</text><text x="78" y="160" class="s">任务发起方</text></g>
+        <g class="site"><rect x="498" y="112" width="128" height="62" rx="5"/><text x="562" y="139" class="n">站点乙</text><text x="562" y="160" class="s">任务处理方</text></g>
+        <text x="184" y="70" class="t1" text-anchor="end">① 服务连接</text><text x="320" y="134" class="t3">③ 站点间连接</text>
+        <text x="204" y="192" class="t2">② 备用连接</text><text x="148" y="246" class="t4" text-anchor="end">④ 中继连接</text>
+      </svg>
+      <div class="lgd"><span><i class="k1"></i>① 服务连接 · 访问协作服务</span><span><i class="k2"></i>② 备用连接 · 提供另一条路径</span><span><i class="k3"></i>③ 站点间连接 · 连接工作环境</span><span><i class="k4"></i>④ 中继连接 · 经中间节点转发</span></div>
+      <table>
+        <tr><td>可用性</td><td>服务是否能响应请求</td></tr>
+        <tr><td>时延</td><td>请求发出到收到响应的时间</td></tr>
+        <tr><td>稳定性</td><td>一段时间内连接状态的变化</td></tr>
+      </table>
+      <div class="panel"><b>线路面板</b><span><i class="on"></i>服务</span><span><i class="on"></i>备用</span><span><i class="on"></i>站点间</span><span><i></i>中继</span><small>面板汇总不同连接的可用性和响应时间。服务响应、网络连通与任务执行状态分别记录。</small></div>
+    </div>
+  </div>
+  <p class="foot">左图说明任务由谁处理，右图说明协作工具如何跨站点使用。连接关系为概念示意。</p>
+</section>
+
+<section class="slide end" data-key="end" data-part="4" data-title="联系与交流">
+  <div class="eyebrow"><b>WIKI</b><span>固态纳米孔工程　·　联系与交流</span></div>
+  <div class="end-wrap">
+    <div class="people">
+      <h2>聊聊你的<em>实验</em></h2>
+      <p>还没确定孔径？可以先说说你想测什么，<br>在用什么设备，遇到了什么难题。</p>
+      <div class="invite">想了解更多，欢迎联系 rxdage 或洞察科技。</div>
+      <div class="direct">
+        <a href="mailto:rxdage@gmail.com"><span>邮箱</span><strong>rxdage@gmail.com</strong></a>
+        <a href="tel:+8613710042117"><span>手机</span><strong>+86 137 1004 2117</strong></a>
+      </div>
+      <a href="https://github.com/rxdage" target="_blank" rel="noopener noreferrer">
+        <b>rxdage</b><span>讨论制孔方法、信号分析与开源工具</span>
+        <small>github.com/rxdage</small><i aria-hidden="true">↗</i>
+      </a>
+      <a href="https://www.porespect.com/" target="_blank" rel="noopener noreferrer">
+        <b>洞察科技</b><span>咨询芯片定制、检测仪器与科研合作</span>
+        <small>www.porespect.com</small><i aria-hidden="true">↗</i>
+      </a>
+    </div>
+    <figure>
+      <img src="img/chip.webp" alt="中央带有薄膜窗口的固态纳米孔芯片渲染图">
+      <figcaption>固态纳米孔芯片<span>洞察科技</span></figcaption>
+    </figure>
+  </div>
+  <nav aria-label="继续阅读"><span class="go" data-goto="toc">条目索引 ›</span><span class="go" data-goto="aperture">光学应用与纳米孔定制 ›</span><span class="go" data-goto="cover">返回封面 ›</span></nav>
+</section>
+</div>
+<div id="rail">
+  <div class="where" id="where"></div>
+  <div id="ticks"></div>
+  <div class="ver" title="固态纳米孔工程">WIKI</div>
+  <div class="cnt" id="cnt"></div>
+  <div class="ctl">
+    <button id="b-prev" aria-label="上一页">‹</button><button id="b-next" aria-label="下一页">›</button>
+    <button id="lang-switch" lang="en" aria-label="切换到英文">EN</button><button id="b-index" title="条目索引">索引</button><button id="b-more">详解<kbd>D</kbd></button><button id="b-ov">总览<kbd>O</kbd></button><button id="b-theme">浅色<kbd>T</kbd></button>
+  </div>
+</div>
+<script src="js/deck.js"></script>
+<script src="js/cover.js"></script>
+<script src="js/spectra_data.js"></script>
+<script src="js/explode.js"></script>
+<script src="js/noise.js"></script>
+<script src="js/ultra.js"></script>
+<script src="js/decim.js"></script>
+<script src="js/tapeout.js"></script>
+<script src="js/tree_data.js"></script>
+<script src="js/attr.js"></script>
+</body>
+</html>
